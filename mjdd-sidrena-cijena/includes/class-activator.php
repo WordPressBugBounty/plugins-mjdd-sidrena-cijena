@@ -247,11 +247,11 @@ class Sidrena_Cijena_Activator {
 
 		if ( (int) $stats['eligible'] < 1 ) {
 			$messages[] = __(
-				'U bazi nema stavki s unesenom redovnom cijenom (_regular_price). Bez redovne cijene sidrena se ne može popuniti.',
+				'U bazi nema stavki s unesenom redovnom cijenom (_regular_price). Bez redovne cijene bazna se ne može popuniti.',
 				'mjdd-sidrena-cijena'
 			);
 		} elseif ( (int) $stats['missing'] < 1 && $written_in_run < 1 ) {
-			$messages[] = __( 'Sve podobne stavke već imaju sidrenu cijenu - nema praznih polja za popuniti.', 'mjdd-sidrena-cijena' );
+			$messages[] = __( 'Sve podobne stavke već imaju baznu cijenu - nema praznih polja za popuniti.', 'mjdd-sidrena-cijena' );
 		} elseif ( $after_run && $written_in_run < 1 && (int) $stats['missing'] > 0 ) {
 			if ( $parents_total < 1 ) {
 				$messages[] = __(
@@ -261,7 +261,7 @@ class Sidrena_Cijena_Activator {
 			}
 			$messages[] = sprintf(
 				/* translators: 1: number of catalog rows still missing sidrena, 2: WP-CLI command */
-				__( 'Nijedna stavka nije upisana, a u bazi još nedostaje sidrena cijena na %1$d stavki. Brži SQL put: %2$s. Ako i dalje piše 0, provjerite ima li proizvoda redovnu cijenu u WooCommerceu.', 'mjdd-sidrena-cijena' ),
+				__( 'Nijedna stavka nije upisana, a u bazi još nedostaje bazna cijena na %1$d stavki. Brži SQL put: %2$s. Ako i dalje piše 0, provjerite ima li proizvoda redovnu cijenu u WooCommerceu.', 'mjdd-sidrena-cijena' ),
 				(int) $stats['missing'],
 				'wp sidrena-cijena fill --dry-run'
 			);
@@ -279,7 +279,7 @@ class Sidrena_Cijena_Activator {
 		if ( $after_run && $written_in_run > 0 && $parents_total < 1 ) {
 			$messages[] = sprintf(
 				/* translators: %d: rows written */
-				__( 'Woo nije vratio roditeljske proizvode u listu; sidrene cijene upisane su SQL putem (%d stavki, isto kao wp sidrena-cijena fill).', 'mjdd-sidrena-cijena' ),
+				__( 'Woo nije vratio roditeljske proizvode u listu; bazne cijene upisane su SQL putem (%d stavki, isto kao wp sidrena-cijena fill).', 'mjdd-sidrena-cijena' ),
 				$written_in_run
 			);
 		}
@@ -303,7 +303,7 @@ class Sidrena_Cijena_Activator {
 			'catalog'        => $stats,
 			'catalog_line'   => sprintf(
 				/* translators: 1: eligible, 2: filled, 3: missing, 4: Woo parent count for the button walk */
-				__( 'U bazi: %1$d podobnih stavki, %2$d već ima sidrenu cijenu, %3$d još prazno; Woo roditeljskih proizvoda u obradi: %4$d.', 'mjdd-sidrena-cijena' ),
+				__( 'U bazi: %1$d podobnih stavki, %2$d već ima baznu cijenu, %3$d još prazno; Woo roditeljskih proizvoda u obradi: %4$d.', 'mjdd-sidrena-cijena' ),
 				(int) $stats['eligible'],
 				(int) $stats['filled'],
 				(int) $stats['missing'],

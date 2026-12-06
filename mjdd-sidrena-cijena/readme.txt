@@ -1,11 +1,11 @@
 === MJDD Sidrena i bazna cijena ===
 Contributors: juremjdd
 Donate link: https://mjdd.hr
-Tags: woocommerce, croatia, sidrena cijena, bazna cijena, consumer protection
+Tags: woocommerce, croatia, bazna cijena, bazna cijena, consumer protection
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.29.12
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Croatian bazna (sidrena) cijena and a public pricelist. Croatian UI, plus Englis
 
 == Description ==
 
-With WooCommerce active, MJDD Sidrena i bazna cijena stores each product and variation regular price in its own field and shows it next to the current price. The statutory name from 17 November 2026 is bazna cijena. Sidrena cijena is the same amount. The default label is Bazna cijena, and the prefix stays editable. The first tab, **Dodatne stavke**, is the same row repeater for services and made-to-order items that are not Woo products. Those rows are appended to the end of the public XML/CSV. Without WooCommerce, that repeater is the whole pricelist (**Proizvodi**) plus a public HTML page at `/sidrena-cjenik`.
+With WooCommerce active, MJDD Sidrena i bazna cijena stores each product and variation regular price in its own field and shows it next to the current price. The statutory name from 17 November 2026 is bazna cijena. Bazna cijena is the same amount. The default label is Bazna cijena, and the prefix stays editable. The first tab, **Dodatne stavke**, is the same row repeater for services and made-to-order items that are not Woo products. Those rows are appended to the end of the public XML/CSV. Without WooCommerce, that repeater is the whole pricelist (**Proizvodi**) plus a public HTML page at `/sidrena-cjenik`.
 
 The prefix is text only; the date is added automatically in one of two formats:
 
@@ -27,11 +27,11 @@ The line under the product price has the CSS class `sidrena-cijena` so you can s
 = Features =
 
 * Works with WooCommerce, or standalone on a plain WordPress site
-* Activation does not fill empty sidrena prices. Use the fill buttons or WP-CLI when you want that copy
+* Activation does not fill empty base prices. Use the fill buttons or WP-CLI when you want that copy
 * Display follows WooCommerce tax settings (same VAT treatment as the regular price)
 * Filter `sidrena_cijena_price_to_display` when MPC is calculated outside WooCommerce Tax
 * Field below the sale price on simple products and on every variation
-* WooCommerce → Sidrena cijena tabs: Dodatne stavke, Settings, Import/Export, Public feed (top-level menu when Woo is not active; the first tab is then Proizvodi)
+* WooCommerce → Bazna cijena tabs: Dodatne stavke, Settings, Import/Export, Public feed (top-level menu when Woo is not active; the first tab is then Proizvodi)
 * With Woo: **Dodatne stavke** repeater for services and made-to-order items. Each row has a type (proizvod or usluga), its own sidrena date, and, with several outlets, a webshop or poslovnica. Shortcode `[sidrena-cijena id="d1"]`
 * Without Woo: product repeater (name, SKU, URL, regular, sale, sidrena, Dostupno/Nedostupno) feeding the same export; each row has `[sidrena-cijena id="x"]` for pages
 * Public HTML pricelist at `/sidrena-cjenik` (always without Woo; on a shop only after **HTML stranica /sidrena-cjenik** is turned on)
@@ -39,7 +39,7 @@ The line under the product price has the CSS class `sidrena-cijena` so you can s
 * Default reference date plus an optional per-product date (FMCG 02.05.2025. vs other goods 10.09.2026.)
 * Tooltip on hover of the whole row (switch, on by default)
 * Prefix and tooltip translations in WPML, Polylang, TranslatePress, or Loco Translate
-* Export of the client pricelist (CSV or XML, same columns as the public feed) and of products missing a sidrena price
+* Export of the client pricelist (CSV or XML, same columns as the public feed) and of products missing a base price
 * Bulk import CSV/XML by SKU or catalog/product ID, with price column mapping (creates catalog rows when Woo is off)
 * Public price lists at `/sidrena-cijena-robe.xml` and `/sidrena-cijena-usluge.xml` (or `.csv`). `/sidrena-cijena.xml` stays an alias of the goods file, or of the services file when there are no goods
 * Goods columns: `naziv`, `sifra`, `marka`, `neto_kolicina`, `jedinica_mjere`, `maloprodajna_cijena`, `poseban_oblik` (`DA`/`NE`), `cijena_jedinice_mjere`, `barkod`, `ean_barkod`, `bazna_cijena`. Services: `naziv`, `maloprodajna_cijena`, `poseban_oblik`, `bazna_cijena`. A virtual product with no saved Vrsta is a service. **Isključi iz javnog cjenika** on the product (and in bulk edit) leaves that row out of the public files
@@ -49,14 +49,24 @@ The line under the product price has the CSS class `sidrena-cijena` so you can s
 * Optional unit of measure (CJM). When the setting is on, each Woo product and each manual row (Proizvodi / Dodatne stavke) can append a unit to the prefix, e.g. "za kg/l"
 * Public feed publishes one retail price. While a sale price is active `poseban_oblik` is `DA`, otherwise `NE`. The action name stays on the HTML table only
 * Automatic display below the price (can be turned off; the shortcode remains)
-* Shortcode `[sidrena-cijena]` for product loops and custom templates. `prikaz="redovna"`, `prikaz="akcijska"`, or `prikaz="sidrena"` prints only that amount
+* Shortcode `[sidrena-cijena]` (alias `[bazna-cijena]`) for product loops and custom templates. `prikaz="redovna"`, `prikaz="akcijska"`, `prikaz="sidrena"` or `prikaz="bazna"` prints only that amount
 * Universal hook: `do_action( 'sidrena_cijena' );` or `sidrena_cijena();`
 * WooCommerce CSV product import / export columns
 * HPOS compatibility
 
+= Najniža cijena u zadnjih 30 dana =
+
+ZZP čl. 19: a price in a special form of sale is lower than the lowest price applied in the 30 days before the reduction, and that lowest price is shown together with the sale price. From 2.0.0 Sidrena records price history on its own. The storefront line stays off until you turn it on under WooCommerce → Bazna cijena → Najniža cijena (30 dana).
+
+Defaults: recording on, display off, unmarked price drops count as a reduction, strike-through alignment off (recommended on). The line is „Najniža cijena u zadnjih 30 dana: X €”. A product offered for fewer than 30 days is not given a shortened window. Coupons offered to everyone are out of scope.
+
+Shortcodes: `[sidrena-najniza-cijena]` and `[sidrena_najniza_cijena]`. `id` is a product or variation (empty uses the current product). `prikaz="iznos"` prints only the amount. `label=""` overrides the label for that use. The shortcode still prints when automatic display is off, if the 30-day reference is provable.
+
+The merchant remains responsible for the prices that are published. Open points are marked provjeriti in the tab help and should be checked before display is enabled. Trgovac odgovara za objavljene cijene; otvorene točke treba provjeriti prije uključivanja prikaza.
+
 Development: MJDD / Jure Zadravec - https://mjdd.hr
 
-Sidrena cijena is free software, offered as-is and without warranty, and without responsibility for the prices you publish, to the extent the law allows. It is a tool for showing and publishing prices, not legal advice. Please check that the prices you publish are the ones you intend, and that they follow the rules that apply to your shop.
+Bazna cijena is free software, offered as-is and without warranty, and without responsibility for the prices you publish, to the extent the law allows. It is a tool for showing and publishing prices, not legal advice. Please check that the prices you publish are the ones you intend, and that they follow the rules that apply to your shop.
 
 == Installation ==
 
@@ -65,9 +75,9 @@ Sidrena cijena is free software, offered as-is and without warranty, and without
 
 **With WooCommerce**
 
-3. WooCommerce → Sidrena cijena → **Dodatne stavke** (first tab): optional rows for services and made-to-order items that are not Woo products. They are added at the end of the public XML/CSV. Copy `[sidrena-cijena id="d1"]` from a row onto a page.
+3. WooCommerce → Bazna cijena → **Dodatne stavke** (first tab): optional rows for services and made-to-order items that are not Woo products. They are added at the end of the public XML/CSV. Copy `[sidrena-cijena id="d1"]` from a row onto a page.
 4. **Settings**: prefix, date format, default date, tooltip.
-5. Edit the sidrena price, date, Vrsta, and **Isključi iz javnog cjenika** on a Woo product if needed (below the sale price). A virtual product with no saved Vrsta is treated as a service.
+5. Edit the base price, date, Vrsta, and **Isključi iz javnog cjenika** on a Woo product if needed (below the sale price). A virtual product with no saved Vrsta is treated as a service.
 6. **Import/Export**: export the price list or bulk-import CSV/XML by SKU.
 7. **Public feed**: choose XML or CSV. Goods and services are separate files, `/sidrena-cijena-robe.xml` and `/sidrena-cijena-usluge.xml`. A file is replaced only when its content changes. The archive keeps the replaced file for 15 days. A catch-up runs at 10:00.
 8. **Several outlets**: on **Poslovnice**, enter the OIB or personal identification number. Each outlet gets `/sidrena-cijena-robe-001.xml` and `/sidrena-cijena-usluge-001.xml`. Tick the same-cjenik box to publish one file for every place (`ZA_SVA_PRODAJNA_MJESTA`).
@@ -75,7 +85,7 @@ Sidrena cijena is free software, offered as-is and without warranty, and without
 
 **Without WooCommerce**
 
-3. Sidrena cijena → **Proizvodi**: add rows (name, SKU, URL, regular price, sale price, sidrena price, Dostupno/Nedostupno) or import CSV/XML. Copy `[sidrena-cijena id="x"]` from a row onto any page so prices stay in admin. Paste `[sidrena-cjenik]` where you want the full searchable table.
+3. Bazna cijena → **Proizvodi**: add rows (name, SKU, URL, regular price, sale price, base price, Dostupno/Nedostupno) or import CSV/XML. Copy `[sidrena-cijena id="x"]` from a row onto any page so prices stay in admin. Paste `[sidrena-cjenik]` where you want the full searchable table.
 4. **Settings**: prefix, date format, default date, tooltip. Turn on **Više poslovnica?** if you have more than one sales outlet.
 5. Public HTML pricelist: `/sidrena-cjenik`. XML/CSV feed and 30-day archive work the same as with Woo.
 
@@ -94,43 +104,63 @@ Default fill is a SQL copy of `_regular_price` into empty `_sidrena_cijena` (doe
 
 `wp sidrena-cijena fill --safe` uses WooCommerce product objects (same as the admin button, slower). Fallback: `wp eval-file wp-content/plugins/sidrena-cijena/bin/fill.php`
 
+History and the 30-day lowest price:
+
+`wp sidrena history status`
+`wp sidrena history import --from=borko --dry-run`
+`wp sidrena history export`
+`wp sidrena history export --file=history.csv --product=123`
+`wp sidrena lowest status`
+`wp sidrena lowest get 123`
+`wp sidrena lowest get 123 --format=json`
+`wp sidrena lowest recompute 123`
+`wp sidrena lowest recompute --all`
+`wp sidrena lowest sweep`
+`wp sidrena lowest display status`
+`wp sidrena lowest display on`
+`wp sidrena lowest display off`
+
+Aliases: `wp bazna-cijena` is the same as `wp sidrena-cijena`; `wp bazna history` and `wp bazna lowest` are the same as `wp sidrena history` and `wp sidrena lowest`.
+
+`history export` prints CSV on stdout, or writes `--file`. Times are ISO-8601 in the site timezone; an open interval has an empty `valid_to`. `lowest status` prints the readiness counts from the lowest-price panel (products with history, coverage of at least 30 days, currently reduced, reduced without a provable reference, display on or off). `lowest recompute` clears the `_sidrena_najnizi_30` cache and recalculates; `--all` walks the catalog in batches of 200. `lowest sweep` runs one history sweep step, the same step as the daily cron. `lowest display` reads or sets storefront display.
+
 = Tax (VAT) =
 
-The sidrena price is stored in the same form as the WooCommerce regular price. On the storefront the plugin uses `wc_get_price_to_display()`, so the display follows WooCommerce → Settings → Tax (entered including or excluding tax, shop display with or without VAT). You do not need to re-enter prices after an update.
+The base price is stored in the same form as the WooCommerce regular price. On the storefront the plugin uses `wc_get_price_to_display()`, so the display follows WooCommerce → Settings → Tax (entered including or excluding tax, shop display with or without VAT). You do not need to re-enter prices after an update.
 
 If the shop shows MPC with a custom VAT calculation (not WooCommerce Tax), hook `sidrena_cijena_price_to_display` so the sidrena amount matches the regular price. See **Hook and shortcode**.
 
 = Settings =
 
-Sidrena cijena settings (WooCommerce submenu, or a top-level menu without Woo).
+Bazna cijena settings (WooCommerce submenu, or a top-level menu without Woo).
 
 The admin and storefront text is Croatian when the site language is Croatian (or when WordPress has no other match). English, German, and Slovenian are included for en_US, en_GB, de_DE, and sl_SI. A saved prefix and tooltip stay as you typed them.
 
-* **Automatic sidrena price display** - Woo only; below the current price; when off, only `[sidrena-cijena]` / `[sidrena-cijena id="x"]` remain
-* **Prefix** - words only, e.g. `Bazna cijena` (do not type the date here). `Sidrena cijena` is accepted and is not rewritten. If the saved prefix is only `Cijena`, an admin notice offers the statutory label.
-* **Date format** - `Prefix (date)` or `Prefix date` (e.g. put `Sidrena cijena na` in the prefix). Leave the prefix empty with `Prefix date` to print only the date and the amount, with no colon
+* **Automatic base price (bazna cijena) display** - Woo only; below the current price; when off, only `[sidrena-cijena]` / `[sidrena-cijena id="x"]` remain
+* **Prefix** - words only, e.g. `Bazna cijena` (do not type the date here). `Bazna cijena` is accepted and is not rewritten. If the saved prefix is only `Cijena`, an admin notice offers the statutory label.
+* **Date format** - `Prefix (date)` or `Prefix date` (e.g. put `Bazna cijena na` in the prefix). Leave the prefix empty with `Prefix date` to print only the date and the amount, with no colon
 * **Default reference date** - e.g. `10.09.2026.` (used for every product without its own date)
 * **Per-product reference date** - Woo only; leave empty for the default; for FMCG enter `02.05.2025.`
 * **Tooltip** - switch and text (translate in WPML / Polylang / Loco)
 * **Marka** - taxonomy dropdown (Woo) plus a manual brand. The feed uses the product's term, then the manual brand. Each row on Proizvodi / Dodatne stavke has its own Marka field.
 * **Cijena za jedinicu mjere (CJM)** - off by default. When on, Woo products and every manual row get a CJM switch plus a unit phrase (e.g. `za kg/l`). The phrase is added only to that row's sidrena label. The public feed uses separate fields: `jedinica_mjere` and `cijena_jedinice_mjere`, entered on the product or the manual row.
 * **Poslovnice** - each saved outlet gets its own legal filename (store type, address, object code, storage sequence) and its own feed. An outlet with no products does not publish a file. Without WooCommerce there is no extra webshop file. With one outlet, manual rows that have no outlet go into that file.
-* **Dodatne stavke** (Woo, first tab) - same repeater for services and made-to-order items. Required: name, regular price, sidrena price. Each row has a type (proizvod or usluga), its own sidrena date (empty keeps the shop default), and a Dostupno/Nedostupno dropdown. With several outlets, choose Webshop or a poslovnica. A service is written only into that feed. Shortcode `[sidrena-cijena id="d1"]`.
+* **Dodatne stavke** (Woo, first tab) - same repeater for services and made-to-order items. Required: name, regular price, base price. Each row has a type (proizvod or usluga), its own sidrena date (empty keeps the shop default), and a Dostupno/Nedostupno dropdown. With several outlets, choose Webshop or a poslovnica. A service is written only into that feed. Shortcode `[sidrena-cijena id="d1"]`.
 * **Products** tab (without Woo) - the same repeater for the whole public pricelist, including the availability dropdown. Saved as one JSON field to avoid `max_input_vars` limits.
 * **HTML stranica /sidrena-cjenik** - on the Public feed tab, Woo only, off by default. When on, `/sidrena-cjenik` publishes the full HTML pricelist. The shortcode `[sidrena-cjenik]` works either way.
-* At the bottom of the Woo settings tab: **Fill empty fields from the regular price** - empty fields only; existing sidrena values are left alone. The date stays the shop default (e.g. 10.09.2026.). **Fill empty sidrena prices with today's date** - same fill, plus today's date on products that have no date yet (new products after the reference day). Activation does not fill prices. The buttons walk the catalog in short steps, including each variation, show a progress bar, and resume if a request is cut off. An admin notice points at these two buttons until you run one or dismiss it. For large catalogs use WP-CLI: `wp sidrena-cijena fill` or `wp sidrena-cijena fill --today` (see **WP-CLI**).
-* **Delete all data and deactivate** - removes sidrena prices, standalone catalog, settings, public XML and archive, then deactivates the plugin. Cannot be undone.
+* At the bottom of the Woo settings tab: **Fill empty fields from the regular price** - empty fields only; existing base prices are left alone. The date stays the shop default (e.g. 10.09.2026.). **Fill empty base prices with today's date** - same fill, plus today's date on products that have no date yet (new products after the reference day). Activation does not fill prices. The buttons walk the catalog in short steps, including each variation, show a progress bar, and resume if a request is cut off. An admin notice points at these two buttons until you run one or dismiss it. For large catalogs use WP-CLI: `wp sidrena-cijena fill` or `wp sidrena-cijena fill --today` (see **WP-CLI**).
+* **Delete all data and deactivate** - removes base prices, standalone catalog, settings, public XML and archive, then deactivates the plugin. Cannot be undone.
 
 = Import / export =
 
 **Import/Export** tab:
 
-* **Bulk import** - CSV or XML. Rows match first by SKU, then by ID. With Woo: a matching Woo product is updated (including stock on the webshop). If neither SKU nor ID hits a product, or the row is vrsta usluga, it is saved as a manual row (Dodatne stavke), not as a new Woo product. The template has one product example and one service example, including type, date, and outlet. Regular, sale, and sidrena prices are mapped separately; the default is **Do not import**. Without Woo: rows with a matching SKU or ID in that catalog are updated, other rows are appended (name, regular, and sidrena are required for new rows). Empty cells are skipped. The progress bar uses AJAX batches.
+* **Bulk import** - CSV or XML. Rows match first by SKU, then by ID. With Woo: a matching Woo product is updated (including stock on the webshop). If neither SKU nor ID hits a product, or the row is vrsta usluga, it is saved as a manual row (Dodatne stavke), not as a new Woo product. The template has one product example and one service example, including type, date, and outlet. Regular, sale, and base prices are mapped separately; the default is **Do not import**. Without Woo: rows with a matching SKU or ID in that catalog are updated, other rows are appended (name, regular, and sidrena are required for new rows). Empty cells are skipped. The progress bar uses AJAX batches.
 * **Export price list** - the client cjenik, same CSV/XML columns as the public feed: `id`, `vrsta`, `naziv`, `sku`, `marka`, `url`, `jedinica_mjere`, `cijena_jedinice_mjere`, `maloprodajna_cijena`, `naziv_posebnog_oblika`, `sidrena_cijena`, `sidrena_datum`, `barkod`, `dostupnost`. Published products only. Variations are separate rows. Dodatne stavke are at the end. A file that contains only services leaves out SKU, brand, unit, barcode, and availability.
-* **Export products without a sidrena price** - internal columns `naziv`, `sku`, `cijena_redovna`, `cijena_akcijska`, `sidrena_cijena`, including unpublished products, only where sidrena is empty
-* Sidrena price, date, and CJM remain columns in WooCommerce **Products → Import/Export** (for the catalog, not for the price list itself)
+* **Export products without a base price** - internal columns `naziv`, `sku`, `cijena_redovna`, `cijena_akcijska`, `sidrena_cijena`, including unpublished products, only where sidrena is empty
+* Base price, date, and CJM remain columns in WooCommerce **Products → Import/Export** (for the catalog, not for the price list itself)
 
-After importing sidrena prices, regenerate the public feed if you use it.
+After importing base prices, regenerate the public feed if you use it.
 
 = Public feed =
 
@@ -144,7 +174,7 @@ The legal download name is `{OIB or personal number}_{sales-place class}_{addres
 
 **Several outlets.** Each outlet is published at `/sidrena-cijena-robe-001.xml` and `/sidrena-cijena-usluge-001.xml` (or `.csv`). With the same-cjenik option there are no per-outlet files. `/sidrena-cjenik` stays one mixed HTML table. Each outlet HTML page is `https://shop.example/sidrena-cjenik/001/`.
 
-**Table shortcode.** `[sidrena-cjenik]` prints only the searchable table (plugin design) on any page or in an Oxygen shortcode element. `[sidrena-cjenik oznaka="001"]` limits the rows to one outlet. Columns follow the public feed: name, SKU, brand, barcode, unit, unit price, retail price, sale-form name, sidrena price, availability. The name links to the product URL when one is set. The Public feed tab lists these shortcodes with a copy button.
+**Table shortcode.** `[sidrena-cjenik]` prints only the searchable table (plugin design) on any page or in an Oxygen shortcode element. `[sidrena-cjenik oznaka="001"]` limits the rows to one outlet. Columns follow the public feed: name, SKU, brand, barcode, unit, unit price, retail price, sale-form name, base price, availability. The name links to the product URL when one is set. The Public feed tab lists these shortcodes with a copy button.
 
 **Archive shortcode.** `[sidrena-arhiva]` prints only the archived filenames and dates, in the same light-blue list. `[sidrena-arhiva oznaka="001"]` limits the list to one object code. The public archive page groups files by outlet when several are on. The Public feed tab shows these shortcodes with a copy button.
 
@@ -159,7 +189,7 @@ In settings, enable **Cijena za jedinicu mjere (CJM)**. On each Woo product and 
 
 = Compatibility =
 
-Works alongside the Croatian 30-day Omnibus plugins **WooCommerce Lowest Price** by Igor Kovačić (1.x) and Media X / Borko Livić (2.x). Sidrena cijena is the fixed reference price; those plugins show the lowest price in the last 30 days while a product is on sale. When both are active the storefront order is: current price → sidrena cijena → 30-day lowest price, without a duplicate sidrena line. WPML and Polylang store each translation as its own product and do not copy the sidrena field, so the storefront uses the default-language sidrena when the translated product has none.
+Works alongside the Croatian 30-day Omnibus plugins **WooCommerce Lowest Price** by Igor Kovačić (1.x) and Media X / Borko Livić (2.x). Bazna cijena is the fixed reference price; those plugins show the lowest price in the last 30 days while a product is on sale. When both are active the storefront order is: current price → bazna cijena → 30-day lowest price, without a duplicate base-price line. WPML and Polylang store each translation as its own product and do not copy the sidrena field, so the storefront uses the default-language sidrena when the translated product has none.
 
 The core filter is `woocommerce_get_price_html` (priority 9999). It covers Storefront, Astra, GeneratePress, OceanWP, Kadence, Blocksy, and most themes that call `$product->get_price_html()`.
 
@@ -196,7 +226,7 @@ For custom product loops (Elementor, page builder, custom PHP) use:
 
 `[sidrena-arhiva]` prints only the archive file list: each legal filename and its date. It does not add a title or a back link. `oznaka` keeps one object code. Older filenames that have no object code stay in the list only when `oznaka` is omitted.
 
-Without WooCommerce, `[sidrena-cijena id="123"]` prints that catalog row's current price and sidrena line. On a shop, `[sidrena-cijena id="d1"]` does the same for a row on **Dodatne stavke**. Add `prikaz="redovna"`, `prikaz="akcijska"`, or `prikaz="sidrena"` to print only that amount, for example `120,00 €`. Without `prikaz`, the full line with the label and tooltip stays. An empty sale price prints nothing. A variable product with a price range prints `od` plus the amount. Paste it once and change prices in Sidrena cijena, not on the page.
+Without WooCommerce, `[sidrena-cijena id="123"]` prints that catalog row's current price and base-price line. On a shop, `[sidrena-cijena id="d1"]` does the same for a row on **Dodatne stavke**. Add `prikaz="redovna"`, `prikaz="akcijska"`, or `prikaz="sidrena"` to print only that amount, for example `120,00 €`. Without `prikaz`, the full line with the label and tooltip stays. An empty sale price prints nothing. A variable product with a price range prints `od` plus the amount. Paste it once and change prices in Bazna cijena, not on the page.
 
 In a PHP template:
 
@@ -213,9 +243,9 @@ add_filter( 'sidrena_cijena_price_to_display', function( $amount, $product, $raw
 }, 10, 3 );
 ```
 
-= Kako prikazati sidrenu cijenu za dostavu? =
+= Kako prikazati baznu cijenu za dostavu? =
 
-Dostavu postavite kao uslugu (kartica Dodatne stavke ili Proizvodi, vrsta Usluga) te koristite shortcode za programatski ispis, npr. `[sidrena-cijena id="d1" prikaz="sidrena"]`. Na trgovini s WooCommerceom ručni redak ide s prefiksom `d`. Integracija sidrenih cijena za dostave nije dio plugina zbog raznih dostupnih načina kalkulacije i prikaza istih.
+Dostavu postavite kao uslugu (kartica Dodatne stavke ili Proizvodi, vrsta Usluga) te koristite shortcode za programatski ispis, npr. `[sidrena-cijena id="d1" prikaz="sidrena"]`. Na trgovini s WooCommerceom ručni redak ide s prefiksom `d`. Integracija baznih cijena za dostave nije dio plugina zbog raznih dostupnih načina kalkulacije i prikaza istih.
 
 = Custom CSS =
 
@@ -233,7 +263,7 @@ Classes:
 * `.sidrena-cijena` - the whole row under the product price (main class for styling)
 * `.sidrena-cijena__prefix` - prefix text with the date (e.g. Bazna cijena (10.09.2026.))
 * `.sidrena-cijena__sep` - colon between prefix and amount, or a space when the prefix is empty and the date format is plain
-* `.sidrena-cijena__amount` - sidrena price amount
+* `.sidrena-cijena__amount` - base price amount
 * `.sidrena-cijena__tooltip` - tooltip text (hover/focus on the whole row, no icon)
 * `.sidrena-cijena--variable` - variable product while no variation is selected
 
@@ -242,7 +272,20 @@ Example:
 `.sidrena-cijena { font-size: 14px; color: #555; }`
 `.sidrena-cijena__amount { font-weight: 700; color: #111; }`
 
+== Privacy ==
+
+The dashboard widget can include an optional MJDD newsletter sign-up. Nothing is sent unless an administrator ticks the consent box and submits the form. Only then does the plugin send one plain-text message to hello@mjdd.hr containing the entered e-mail address, the site URL, the site name, the date and time, and the plugin version. Nothing else is sent, and the widget makes no other remote call.
+
+Opcionalna prijava na newsletter u widgetu nadzorne ploče šalje unesenu e-mail adresu, URL stranice, naziv stranice, datum i verziju plugina na hello@mjdd.hr tek nakon što korisnik označi privolu. Ništa drugo se ne šalje.
+
 == Changelog ==
+
+= 2.0.0 =
+* Natpisi koje vidi trgovac i kupac koriste zakonski naziv „bazna cijena” (Pravilnik NN 132/2026). Tehnički identifikatori, shortcodeovi [sidrena-cijena] i naredbe wp sidrena ostaju; dodani su aliasi [bazna-cijena] i wp bazna. User-facing labels use the statutory name bazna cijena (NN 132/2026). Identifiers and existing shortcodes/CLI stay; [bazna-cijena] and wp bazna are aliases.
+* Najniža cijena u zadnjih 30 dana (ZZP čl. 19). Bilježenje povijesti kreće samo. Prikaz na izlogu ostaje isključen dok ga ne uključite na kartici Najniža cijena.
+* Precrtana redovna cijena i postotak oznake mogu pratiti referentnu cijenu (postavka, zadano isključeno). Ručna potvrda referentne cijene na Spremnosti i na proizvodu, samo za isti početak sniženja.
+* 30-day lowest price before a reduction. Recording starts automatically on upgrade. The storefront line stays off until the Najniža cijena tab enables it.
+* Nadzorna ploča: widget „MJDD Sidrena cijena” sa stanjem usklađenosti i opcionalnom prijavom na newsletter. Dashboard widget with compliance status and an optional newsletter sign-up.
 
 = 1.29.12 =
 * Bez WooCommercea i uz poslovnice: `/sidrena-cjenik` i `[sidrena-cjenik]` bez oznake više ne vrti „Cjenik se priprema” — prikazuju se poveznice na cjenik po poslovnici.
@@ -299,7 +342,7 @@ Example:
 * Javni cjenik/XML: WPML upit za proizvode koristi lang=all (kao popunjavanje), pa generiranje više ne završava s count=0 kad je aktivan WPML.
 
 = 1.28.2 =
-* WooCommerce product and variation editor: Vrsta dropdown (Proizvod or Usluga) under sidrena cijena; value goes into the public feed vrsta column.
+* WooCommerce product and variation editor: Vrsta dropdown (Proizvod or Usluga) under bazna cijena; value goes into the public feed vrsta column.
 * Products list bulk edit can set Sidrena vrsta (variable products apply to all variations).
 
 = 1.28.1 =
@@ -320,7 +363,7 @@ Example:
 * Croatian is also shipped as hr, so a Croatian site does not fall back to an empty translation.
 
 = 1.25.0 =
-* The default storefront label is Bazna cijena. A saved prefix of Sidrena cijena is left as typed. If the label is only Cijena, an admin notice offers the switch and can be dismissed.
+* The default storefront label is Bazna cijena. A saved prefix of Bazna cijena is left as typed. If the label is only Cijena, an admin notice offers the switch and can be dismissed.
 * The default tooltip uses the statutory wording: the bazna cijena is the retail price on the reference day, not the sale price and not the lowest price in 30 days.
 * The public XML/CSV is rebuilt about a minute after a product price, sale, or stock change, including trash and delete. The daily run after 00:05 stays.
 * Plugin title includes bazna cijena. The slug is unchanged. Draft pravilnik fields (net quantity, a bazna_cijena column, exemptions, and publishing only when a price changes) wait for a version after 13 November 2026, once the text is in Narodne novine.
@@ -356,7 +399,7 @@ Example:
 
 = 1.24.1 =
 * A CSV/XML row sent to Webshop with an empty SKU, or with vrsta usluga, is saved on Dodatne stavke.
-* The WordPress footer thank-you is hidden on the Sidrena cijena screen.
+* The WordPress footer thank-you is hidden on the Bazna cijena screen.
 
 = 1.24.0 =
 * Manual rows have a type (proizvod or usluga), their own sidrena date, and, when several outlets are on, a choice of webshop or poslovnica. An empty date keeps the shop default. The shortcode uses that row's date.
@@ -495,13 +538,13 @@ Example:
 * Storefront sidrena price uses WooCommerce tax display. If prices are entered without VAT and the shop shows prices with VAT, sidrena no longer stays as a net amount.
 
 = 1.4.0 =
-* Prefix is text only (Sidrena cijena); the date is added from the default or the product date.
+* Prefix is text only (Bazna cijena); the date is added from the default or the product date.
 
 = 1.3.1 =
 * Sidrena price: 14px on desktop, 12px on mobile.
 
 = 1.3.0 =
-* Public XML price list at /sidrena-cijena.xml, regeneration from WooCommerce → Sidrena cijena.
+* Public XML price list at /sidrena-cijena.xml, regeneration from WooCommerce → Bazna cijena.
 
 = 1.2.2 =
 * Sidrena price is no longer bold (Elementor Product Price).
@@ -522,3 +565,8 @@ Example:
 
 = 1.0.0 =
 * First release.
+
+== Upgrade Notice ==
+
+= 2.0.0 =
+History recording starts automatically. The 30-day lowest-price line stays off until you enable it on the Najniža cijena tab. Bilježenje povijesti kreće samo. Prikaz najniže cijene ostaje isključen dok ga ne uključite na kartici Najniža cijena.

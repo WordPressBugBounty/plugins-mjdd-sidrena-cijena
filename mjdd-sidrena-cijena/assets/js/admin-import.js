@@ -207,7 +207,7 @@
 			if (!name || !regular || !sidrena) {
 				fail(
 					i18n.importPricesRequired ||
-						"Za nove stavke mapirajte naziv, redovnu cijenu i sidrena/baznu cijenu (ne \"Ne uvozi\")."
+						"Za nove stavke mapirajte naziv, redovnu cijenu i baznu cijenu (ne \"Ne uvozi\")."
 				);
 				return;
 			}

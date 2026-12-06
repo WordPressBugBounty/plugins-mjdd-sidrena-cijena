@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 		<section class="sidrena-cijena-card sidrena-cijena-import" id="sidrena-cijena-bulk-import">
 			<div class="sidrena-cijena-card__head">
 				<h2><?php echo esc_html__( 'Bulk uvoz', 'mjdd-sidrena-cijena' ); ?></h2>
-				<p><?php echo esc_html( Sidrena_Cijena_Plugin::woocommerce_active() ? __( 'Učitajte CSV ili XML. Retci se spajaju prvo po SKU-u, a ako SKU ne nađe proizvod onda po postojećem stupcu ID. Uvoz u webshop ažurira Woo proizvod, uključujući zalihu. Uvoz u drugu poslovnicu upisuje dostupnost samo na tu poslovnicu. Ako ni SKU ni ID ne pogode postojeći proizvod, redak postaje ručna stavka te poslovnice.', 'mjdd-sidrena-cijena' ) : __( 'Učitajte CSV ili XML. Retci se spajaju prvo po SKU-u u odabranoj poslovnici, zatim po ID-u. Ostali se dodaju u taj cjenik. Naziv, redovna i sidrena cijena su obavezni za nove retke. Prazna polja ne brišu postojeće vrijednosti.', 'mjdd-sidrena-cijena' ) ); ?></p>
+				<p><?php echo esc_html( Sidrena_Cijena_Plugin::woocommerce_active() ? __( 'Učitajte CSV ili XML. Retci se spajaju prvo po SKU-u, a ako SKU ne nađe proizvod onda po postojećem stupcu ID. Uvoz u webshop ažurira Woo proizvod, uključujući zalihu. Uvoz u drugu poslovnicu upisuje dostupnost samo na tu poslovnicu. Ako ni SKU ni ID ne pogode postojeći proizvod, redak postaje ručna stavka te poslovnice.', 'mjdd-sidrena-cijena' ) : __( 'Učitajte CSV ili XML. Retci se spajaju prvo po SKU-u u odabranoj poslovnici, zatim po ID-u. Ostali se dodaju u taj cjenik. Naziv, redovna i bazna cijena su obavezni za nove retke. Prazna polja ne brišu postojeće vrijednosti.', 'mjdd-sidrena-cijena' ) ); ?></p>
 			</div>
 
 			<div class="sidrena-cijena-drop" id="sidrena-import-drop">
@@ -143,7 +143,7 @@ defined( 'ABSPATH' ) || exit;
 		<section class="sidrena-cijena-card">
 			<div class="sidrena-cijena-card__head">
 				<h2><?php echo esc_html__( 'Izvoz cjenika', 'mjdd-sidrena-cijena' ); ?></h2>
-				<p><?php echo esc_html__( 'Izvoz cjenika je isti javni CSV ili XML: vrsta, datum, maloprodajna cijena, marka, naziv posebnog oblika, jedinica mjere, cijena jedinice mjere, sidrena cijena, barkod i dostupnost. Uključeni su samo objavljeni proizvodi. Varijacije su zasebni redovi, a dodatne stavke idu na kraj. Izvoz bez sidrene cijene ostaje interni popis (naziv, SKU, redovna, akcijska i sidrena cijena).', 'mjdd-sidrena-cijena' ); ?></p>
+				<p><?php echo esc_html__( 'Izvoz cjenika je isti javni CSV ili XML: vrsta, datum, maloprodajna cijena, marka, naziv posebnog oblika, jedinica mjere, cijena jedinice mjere, bazna cijena, barkod i dostupnost. Uključeni su samo objavljeni proizvodi. Varijacije su zasebni redovi, a dodatne stavke idu na kraj. Izvoz bez bazne cijene ostaje interni popis (naziv, SKU, redovna, akcijska i bazna cijena).', 'mjdd-sidrena-cijena' ); ?></p>
 			</div>
 			<form method="post" action="<?php echo esc_url( $this->get_settings_tab_url( 'uvoz-izvoz' ) ); ?>">
 				<?php wp_nonce_field( 'sidrena_cijena_export', 'sidrena_cijena_export_nonce' ); ?>
@@ -161,7 +161,7 @@ defined( 'ABSPATH' ) || exit;
 					</button>
 					<button type="submit" class="button button-secondary" name="sidrena_cijena_action" value="export_missing">
 						<span class="dashicons dashicons-download" aria-hidden="true"></span>
-						<?php echo esc_html__( 'Izvezi proizvode bez sidrene cijene', 'mjdd-sidrena-cijena' ); ?>
+						<?php echo esc_html__( 'Izvezi proizvode bez bazne cijene', 'mjdd-sidrena-cijena' ); ?>
 					</button>
 					<button type="submit" class="button button-secondary" name="sidrena_cijena_action" value="export_template">
 						<span class="dashicons dashicons-media-spreadsheet" aria-hidden="true"></span>

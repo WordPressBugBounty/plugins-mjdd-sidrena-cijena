@@ -281,7 +281,7 @@ class Sidrena_Cijena_Settings {
 	}
 
 	/**
-	 * Whether new products get sidrena cijena and today's date when those fields are empty.
+	 * Whether new products get bazna cijena and today's date when those fields are empty.
 	 *
 	 * @return bool
 	 */
@@ -902,7 +902,7 @@ class Sidrena_Cijena_Settings {
 	/**
 	 * True when the label is only "Cijena", which a shopper can mix up with the selling price.
 	 *
-	 * "Sidrena cijena" is kept. The merchant confirms a switch to the statutory name.
+	 * "Bazna cijena" is kept. The merchant confirms a switch to the statutory name.
 	 *
 	 * @param string $prefix Stored prefix.
 	 * @return bool

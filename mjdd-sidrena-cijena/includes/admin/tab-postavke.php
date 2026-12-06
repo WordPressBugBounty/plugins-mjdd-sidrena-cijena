@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
 				echo esc_html(
 					sprintf(
 						/* translators: %s detected 30-day lowest price plugin name */
-						__( 'Otkriven je %s. Sidrena cijena radi s njim: jedan redak sidrene cijene, između aktualne cijene i retka „Najniža cijena u zadnjih 30 dana“.', 'mjdd-sidrena-cijena' ),
+						__( 'Otkriven je %s. Bazna cijena radi s njim: jedan redak bazne cijene, između aktualne cijene i retka „Najniža cijena u zadnjih 30 dana“.', 'mjdd-sidrena-cijena' ),
 						Sidrena_Cijena_Compat::lowest_price_plugin_label()
 					)
 				);
@@ -51,17 +51,31 @@ defined( 'ABSPATH' ) || exit;
 				<table class="form-table" role="presentation">
 					<?php if ( $woo ) : ?>
 					<tr>
-						<th scope="row"><?php echo esc_html__( 'Automatski prikaz sidrenih cijena', 'mjdd-sidrena-cijena' ); ?></th>
+						<th scope="row"><?php echo esc_html__( 'Automatski prikaz baznih cijena', 'mjdd-sidrena-cijena' ); ?></th>
 						<td>
 							<?php
 							$this->render_toggle(
 								'sidrena_cijena_auto_display',
 								'sidrena_cijena_auto_display',
 								'yes' === $settings->get( 'auto_display' ),
-								__( 'Automatski prikaz sidrenih cijena', 'mjdd-sidrena-cijena' )
+								__( 'Automatski prikaz baznih cijena', 'mjdd-sidrena-cijena' )
 							);
 							?>
-							<p class="description"><?php echo esc_html__( 'Dodatak automatski prikazuje sidrene cijene ispod aktualnih cijena. Ako je isključeno, koristite shortcode [sidrena-cijena] ili [sidrena-cijena id="x"] za prikaz van loopova. Za samo jedan iznos dodajte prikaz="redovna", prikaz="akcijska" ili prikaz="sidrena".', 'mjdd-sidrena-cijena' ); ?></p>
+							<p class="description"><?php echo esc_html__( 'Dodatak automatski prikazuje bazne cijene ispod aktualnih cijena. Ako je isključeno, koristite shortcode [sidrena-cijena] ili [bazna-cijena] (i s id="x") za prikaz van loopova. Za samo jedan iznos dodajte prikaz="redovna", prikaz="akcijska", prikaz="sidrena" ili prikaz="bazna".', 'mjdd-sidrena-cijena' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php echo esc_html__( 'Automatski prikaz najniže cijene u zadnjih 30 dana', 'mjdd-sidrena-cijena' ); ?></th>
+						<td>
+							<?php
+							$this->render_toggle(
+								'sidrena_cijena_lowest_display',
+								'sidrena_cijena_lowest_display',
+								Sidrena_Cijena_Lowest_Settings::instance()->is_display_enabled(),
+								__( 'Automatski prikaz najniže cijene u zadnjih 30 dana', 'mjdd-sidrena-cijena' )
+							);
+							?>
+							<p class="description"><?php echo esc_html__( 'Dodatak prikazuje najnižu cijenu u zadnjih 30 dana ispod cijene tijekom sniženja, kad povijest to dokazuje. Ako je isključeno, koristite shortcode [sidrena-najniza-cijena] ili [sidrena_najniza_cijena]. id je proizvod ili varijacija (prazno = aktualni proizvod). prikaz="iznos" ispisuje samo iznos, label="" mijenja natpis za taj ispis. Ista postavka je i u kartici Najniža cijena (30 dana).', 'mjdd-sidrena-cijena' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -72,10 +86,10 @@ defined( 'ABSPATH' ) || exit;
 								'sidrena_cijena_auto_fill',
 								'sidrena_cijena_auto_fill',
 								'yes' === $settings->get( 'auto_fill' ),
-								__( 'Popuni praznu sidrenu cijenu i datum pri spremanju', 'mjdd-sidrena-cijena' )
+								__( 'Popuni praznu baznu cijenu i datum pri spremanju', 'mjdd-sidrena-cijena' )
 							);
 							?>
-							<p class="description"><?php echo esc_html__( 'Za proizvode i varijacije dodane nakon aktivacije dodatka. Ako su polja prazna, upisuje se trenutna redovna cijena i današnji datum (vremenska zona WordPressa). Već unesena sidrena cijena i datum se ne prepisuju.', 'mjdd-sidrena-cijena' ); ?></p>
+							<p class="description"><?php echo esc_html__( 'Za proizvode i varijacije dodane nakon aktivacije dodatka. Ako su polja prazna, upisuje se trenutna redovna cijena i današnji datum (vremenska zona WordPressa). Već unesena bazna cijena i datum se ne prepisuju.', 'mjdd-sidrena-cijena' ); ?></p>
 						</td>
 					</tr>
 					<?php endif; ?>
@@ -102,7 +116,7 @@ defined( 'ABSPATH' ) || exit;
 									<span><?php echo esc_html__( 'Prefix datum', 'mjdd-sidrena-cijena' ); ?></span>
 								</label>
 							</fieldset>
-							<p class="description"><?php echo esc_html__( 'Primjeri: Bazna cijena (10.09.2026.) ili Bazna cijena 10.09.2026. Ako prefix završava na „na“, dobivate Bazna cijena na 10.09.2026. Možete upisati i Sidrena cijena. Prazan prefix uz „Prefix datum“ ispisuje samo datum i iznos.', 'mjdd-sidrena-cijena' ); ?></p>
+							<p class="description"><?php echo esc_html__( 'Primjeri: Bazna cijena (10.09.2026.) ili Bazna cijena 10.09.2026. Ako prefix završava na „na“, dobivate Bazna cijena na 10.09.2026. Možete upisati i Bazna cijena. Prazan prefix uz „Prefix datum“ ispisuje samo datum i iznos.', 'mjdd-sidrena-cijena' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -123,14 +137,14 @@ defined( 'ABSPATH' ) || exit;
 								__( 'Prikaži tooltip na izlogu', 'mjdd-sidrena-cijena' )
 							);
 							?>
-							<p class="description"><?php echo esc_html__( 'Na prelazak miša preko sidrene cijene.', 'mjdd-sidrena-cijena' ); ?></p>
+							<p class="description"><?php echo esc_html__( 'Na prelazak miša preko bazne cijene.', 'mjdd-sidrena-cijena' ); ?></p>
 						</td>
 					</tr>
 					<tr class="sidrena-cijena-tooltip-fields">
 						<th scope="row"><label for="sidrena_cijena_tooltip"><?php echo esc_html__( 'Tekst tooltipa', 'mjdd-sidrena-cijena' ); ?></label></th>
 						<td>
 							<textarea class="large-text" rows="5" id="sidrena_cijena_tooltip" name="sidrena_cijena_tooltip"><?php echo esc_textarea( $settings->get( 'tooltip' ) ); ?></textarea>
-							<p class="description"><?php echo esc_html__( 'Prikazuje se na prelazak miša preko sidrene cijene.', 'mjdd-sidrena-cijena' ); ?></p>
+							<p class="description"><?php echo esc_html__( 'Prikazuje se na prelazak miša preko bazne cijene.', 'mjdd-sidrena-cijena' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -141,10 +155,10 @@ defined( 'ABSPATH' ) || exit;
 								'sidrena_cijena_enable_cjm',
 								'sidrena_cijena_enable_cjm',
 								$settings->is_cjm_enabled(),
-								__( 'Omogući mjernu jedinicu uz sidrenu cijenu', 'mjdd-sidrena-cijena' )
+								__( 'Omogući mjernu jedinicu uz baznu cijenu', 'mjdd-sidrena-cijena' )
 							);
 							?>
-							<p class="description"><?php echo esc_html__( 'Kad je uključeno, uz sidrenu cijenu pojavljuje se CJM: na Woo proizvodu i varijaciji, i na svakom retku kartice Proizvodi ili Dodatne stavke. Uključite ga na retku i upišite nastavak (npr. "za kg/l") pa se prikazuje "Cijena za kg/l (10.09.2026.)". Ista mjerna jedinica ide u javni XML/CSV i u HTML tablicu.', 'mjdd-sidrena-cijena' ); ?></p>
+							<p class="description"><?php echo esc_html__( 'Kad je uključeno, uz baznu cijenu pojavljuje se CJM: na Woo proizvodu i varijaciji, i na svakom retku kartice Proizvodi ili Dodatne stavke. Uključite ga na retku i upišite nastavak (npr. "za kg/l") pa se prikazuje "Cijena za kg/l (10.09.2026.)". Ista mjerna jedinica ide u javni XML/CSV i u HTML tablicu.', 'mjdd-sidrena-cijena' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -184,7 +198,7 @@ defined( 'ABSPATH' ) || exit;
 		<section class="sidrena-cijena-card">
 			<div class="sidrena-cijena-card__head">
 				<h2><?php echo esc_html__( 'Popunjavanje praznih polja', 'mjdd-sidrena-cijena' ); ?></h2>
-				<p><?php echo esc_html__( 'Samo prazna polja se pune trenutnom redovnom cijenom. Već unesena sidrena cijena se nikad ne prepisuje. Novi proizvodi se mogu puniti automatski pri spremanju ako je to uključeno u postavkama.', 'mjdd-sidrena-cijena' ); ?></p>
+				<p><?php echo esc_html__( 'Samo prazna polja se pune trenutnom redovnom cijenom. Već unesena bazna cijena se nikad ne prepisuje. Novi proizvodi se mogu puniti automatski pri spremanju ako je to uključeno u postavkama.', 'mjdd-sidrena-cijena' ); ?></p>
 			</div>
 			<?php
 			$fill_preflight = Sidrena_Cijena_Activator::fill_diagnostics( 0 );
@@ -194,7 +208,7 @@ defined( 'ABSPATH' ) || exit;
 				<?php
 				printf(
 					esc_html__(
-						'Pregled prije pokretanja: %1$d podobnih stavki (s redovnom cijenom), %2$d već ima sidrenu cijenu, %3$d još prazno; Woo roditeljskih proizvoda u obradi gumba: %4$d.',
+						'Pregled prije pokretanja: %1$d podobnih stavki (s redovnom cijenom), %2$d već ima baznu cijenu, %3$d još prazno; Woo roditeljskih proizvoda u obradi gumba: %4$d.',
 						'mjdd-sidrena-cijena'
 					),
 					(int) $fill_catalog['eligible'],
@@ -225,7 +239,7 @@ defined( 'ABSPATH' ) || exit;
 			<p class="sidrena-cijena-actions">
 				<button type="button" class="button button-secondary sidrena-cijena-snapshot-btn" id="sidrena-cijena-run-snapshot-today">
 					<span class="dashicons dashicons-calendar-alt" aria-hidden="true"></span>
-					<?php echo esc_html__( 'Popuni prazne sidrene cijene sa današnjim datumom', 'mjdd-sidrena-cijena' ); ?>
+					<?php echo esc_html__( 'Popuni prazne bazne cijene sa današnjim datumom', 'mjdd-sidrena-cijena' ); ?>
 				</button>
 			</p>
 			<p class="description">
@@ -239,14 +253,14 @@ defined( 'ABSPATH' ) || exit;
 			<p class="sidrena-cijena-snapshot-status" aria-live="polite"></p>
 			<div id="sidrena-snapshot-detail" class="sidrena-cijena-snapshot-detail" hidden></div>
 			<p class="description">
-				<?php echo esc_html__( 'Popunjavanje ide u kratkim koracima, s trakom napretka. Ako poslužitelj prekine zahtjev, dodatak nastavlja sam. Već unesena sidrena cijena se ne prepisuje, pa gumb možete ponovno pritisnuti za preostale artikle. Pojedinačnu cijenu i datum možete i ručno upisati na proizvodu, ispod akcijske cijene.', 'mjdd-sidrena-cijena' ); ?>
+				<?php echo esc_html__( 'Popunjavanje ide u kratkim koracima, s trakom napretka. Ako poslužitelj prekine zahtjev, dodatak nastavlja sam. Već unesena bazna cijena se ne prepisuje, pa gumb možete ponovno pritisnuti za preostale artikle. Pojedinačnu cijenu i datum možete i ručno upisati na proizvodu, ispod akcijske cijene.', 'mjdd-sidrena-cijena' ); ?>
 			</p>
 			<p class="description">
 				<?php echo esc_html__( 'Za velike kataloge koristite WP-CLI (puno brže od ovog gumba): wp sidrena-cijena fill --dry-run  pa  wp sidrena-cijena fill. Novi proizvodi: wp sidrena-cijena fill --today', 'mjdd-sidrena-cijena' ); ?>
 			</p>
 			<?php if ( current_user_can( 'activate_plugins' ) ) : ?>
 				<div class="sidrena-cijena-purge-box">
-					<p><?php echo esc_html__( 'Briše sidrene cijene sa svih proizvoda i varijacija, postavke, javni XML i arhivu, zatim deaktivira dodatak. Ovo se ne može poništiti.', 'mjdd-sidrena-cijena' ); ?></p>
+					<p><?php echo esc_html__( 'Briše bazne cijene sa svih proizvoda i varijacija, postavke, javni XML i arhivu, zatim deaktivira dodatak. Ovo se ne može poništiti.', 'mjdd-sidrena-cijena' ); ?></p>
 					<p class="sidrena-cijena-actions">
 						<button type="button" class="button sidrena-cijena-purge" id="sidrena-cijena-purge">
 							<span class="dashicons dashicons-trash" aria-hidden="true"></span>

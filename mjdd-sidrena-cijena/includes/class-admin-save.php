@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin form saves and AJAX writes for Sidrena cijena.
+ * Admin form saves and AJAX writes for Bazna cijena.
  *
  * @package Sidrena_Cijena
  */
@@ -122,6 +122,10 @@ class Sidrena_Cijena_Admin_Save {
 			$payload['brand_taxonomy'] = isset( $_POST['sidrena_cijena_brand_taxonomy'] ) ? sanitize_text_field( wp_unslash( $_POST['sidrena_cijena_brand_taxonomy'] ) ) : '';
 			$payload['auto_display'] = isset( $_POST['sidrena_cijena_auto_display'] ) ? 'yes' : 'no';
 			$payload['auto_fill']    = isset( $_POST['sidrena_cijena_auto_fill'] ) ? 'yes' : 'no';
+
+			$lowest            = Sidrena_Cijena_Lowest_Settings::instance()->all();
+			$lowest['display'] = isset( $_POST['sidrena_cijena_lowest_display'] ) ? 'yes' : 'no';
+			Sidrena_Cijena_Lowest_Settings::instance()->save( $lowest );
 		}
 
 		Sidrena_Cijena_Settings::instance()->save( $payload );
@@ -386,5 +390,199 @@ class Sidrena_Cijena_Admin_Save {
 			Sidrena_Cijena_Plugin::log_exception( $e );
 			wp_send_json_error( array( 'message' => __( 'Brisanje podataka nije uspjelo. Pojedinosti su u zapisniku poslužitelja.', 'mjdd-sidrena-cijena' ) ) );
 		}
+	}
+
+	/**
+	 * Sale-form fields on a simple product.
+	 *
+	 * WooCommerce already checked the product nonce (woocommerce_save_data)
+	 * before woocommerce_admin_process_product_object.
+	 *
+	 * @param WC_Product $product Product.
+	 */
+	public function save_lowest_simple( $product ) {
+		if ( ! $product instanceof WC_Product ) {
+			return;
+		}
+
+		if ( $product->is_type( 'variable' ) || $product->is_type( 'grouped' ) || $product->is_type( 'variable-subscription' ) ) {
+			return;
+		}
+
+		$this->save_lowest_posted( $product->get_id(), null );
+	}
+
+	/**
+	 * Sale-form fields on one variation.
+	 *
+	 * The variation save runs inside the same product request whose nonce
+	 * WooCommerce already checked.
+	 *
+	 * @param int $variation_id Variation ID.
+	 * @param int $index        Loop index.
+	 */
+	public function save_lowest_variation( $variation_id, $index ) {
+		$this->save_lowest_posted( absint( $variation_id ), (int) $index );
+	}
+
+	/**
+	 * @param int      $product_id Product or variation ID.
+	 * @param int|null $index      Variation loop index, or null.
+	 */
+	private function save_lowest_posted( $product_id, $index ) {
+		if ( $product_id < 1 ) {
+			return;
+		}
+
+		$this->save_attestation_posted( $product_id, $index );
+
+		$oblik_raw = $this->posted_lowest_value( 'sidrena_oblik_prodaje', $index );
+		$date_raw  = $this->posted_lowest_value( 'sidrena_rok_uporabe', $index );
+		if ( false === $oblik_raw && false === $date_raw ) {
+			return;
+		}
+
+		$changed = false;
+		if ( false !== $oblik_raw ) {
+			$oblik   = $this->sanitize_oblik_prodaje( $oblik_raw );
+			$changed = $this->write_lowest_meta( $product_id, '_sidrena_oblik_prodaje', $oblik ) || $changed;
+			if ( 'kvarljivo' !== $oblik ) {
+				$changed = $this->write_lowest_meta( $product_id, '_sidrena_rok_uporabe', '' ) || $changed;
+			} elseif ( false !== $date_raw ) {
+				$changed = $this->write_lowest_meta( $product_id, '_sidrena_rok_uporabe', $this->sanitize_use_by( $date_raw ) ) || $changed;
+			}
+		} elseif ( false !== $date_raw && 'kvarljivo' === (string) get_post_meta( $product_id, '_sidrena_oblik_prodaje', true ) ) {
+			$changed = $this->write_lowest_meta( $product_id, '_sidrena_rok_uporabe', $this->sanitize_use_by( $date_raw ) ) || $changed;
+		}
+
+		if ( $changed && class_exists( 'Sidrena_Cijena_Lowest', false ) ) {
+			Sidrena_Cijena_Lowest::invalidate( $product_id );
+		}
+	}
+
+	/**
+	 * Potvrdi or Opozovi on the product card. WooCommerce already checked its nonce.
+	 *
+	 * @param int      $product_id Product or variation ID.
+	 * @param int|null $index      Variation loop index, or null.
+	 */
+	private function save_attestation_posted( $product_id, $index ) {
+		$confirm = $this->posted_lowest_flag( 'sidrena_potvrda_potvrdi', $index );
+		$revoke  = $this->posted_lowest_flag( 'sidrena_potvrda_opozovi', $index );
+		if ( ! $confirm && ! $revoke ) {
+			return;
+		}
+
+		if ( ! isset( $_POST['sidrena_najnizi_potvrda_nonce'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			return;
+		}
+
+		$nonce = sanitize_text_field( wp_unslash( $_POST['sidrena_najnizi_potvrda_nonce'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( ! wp_verify_nonce( $nonce, 'sidrena_najnizi_potvrda' ) ) {
+			return;
+		}
+
+		if ( ! class_exists( 'Sidrena_Cijena_Lowest_Admin', false ) ) {
+			return;
+		}
+
+		$admin = Sidrena_Cijena_Lowest_Admin::instance();
+		if ( $revoke && ! $confirm ) {
+			$admin->revoke_reference( $product_id );
+			return;
+		}
+
+		$price = $this->posted_lowest_value( 'sidrena_potvrda_cijena', $index );
+		$note  = $this->posted_lowest_value( 'sidrena_potvrda_biljeska', $index );
+		$admin->confirm_reference( $product_id, false === $price ? '' : $price, false === $note ? '' : $note );
+	}
+
+	/**
+	 * True when that submit button was the one clicked.
+	 *
+	 * @param string   $key   Button name.
+	 * @param int|null $index Variation index.
+	 * @return bool
+	 */
+	private function posted_lowest_flag( $key, $index ) {
+		if ( null === $index ) {
+			return isset( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		}
+
+		return isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) && array_key_exists( $index, $_POST[ $key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	}
+
+	/**
+	 * @param string   $key   $_POST key.
+	 * @param int|null $index Variation index.
+	 * @return string|false
+	 */
+	private function posted_lowest_value( $key, $index ) {
+		if ( null === $index ) {
+			if ( ! isset( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+				return false;
+			}
+
+			return (string) wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		}
+
+		if ( ! isset( $_POST[ $key ] ) || ! is_array( $_POST[ $key ] ) || ! array_key_exists( $index, $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			return false;
+		}
+
+		return (string) wp_unslash( $_POST[ $key ][ $index ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	}
+
+	/**
+	 * @param mixed $raw Posted slug.
+	 * @return string Empty deletes the meta (calculator treats that as akcija).
+	 */
+	private function sanitize_oblik_prodaje( $raw ) {
+		$raw     = strtolower( trim( sanitize_text_field( (string) $raw ) ) );
+		$allowed = array( 'akcija', 'rasprodaja', 'sezonsko', 'greska', 'kvarljivo' );
+		if ( ! in_array( $raw, $allowed, true ) ) {
+			return '';
+		}
+
+		return $raw;
+	}
+
+	/**
+	 * @param mixed $raw Posted Y-m-d.
+	 * @return string
+	 */
+	private function sanitize_use_by( $raw ) {
+		$raw = trim( sanitize_text_field( (string) $raw ) );
+		if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $raw, $parts ) ) {
+			return '';
+		}
+
+		if ( ! checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) ) {
+			return '';
+		}
+
+		return $raw;
+	}
+
+	/**
+	 * @param int    $product_id Product ID.
+	 * @param string $key        Meta key.
+	 * @param string $value      New value. Empty deletes.
+	 * @return bool Whether the stored value changed.
+	 */
+	private function write_lowest_meta( $product_id, $key, $value ) {
+		$old = get_post_meta( $product_id, $key, true );
+		$old = is_string( $old ) ? $old : '';
+		if ( $old === $value ) {
+			return false;
+		}
+
+		if ( '' === $value ) {
+			delete_post_meta( $product_id, $key );
+			return true;
+		}
+
+		update_post_meta( $product_id, $key, $value );
+		return true;
 	}
 }

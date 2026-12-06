@@ -34,7 +34,15 @@ class Sidrena_Cijena_Compat {
 	 * Register builder-specific PHP filters.
 	 */
 	private function __construct() {
-		if ( ! Sidrena_Cijena_Settings::instance()->is_auto_display_enabled() ) {
+		if ( is_admin() ) {
+			add_action( 'admin_init', array( $this, 'dismiss_coexistence_notice' ) );
+			add_action( 'admin_notices', array( $this, 'coexistence_notice' ) );
+		}
+
+		$show_bazna   = Sidrena_Cijena_Settings::instance()->is_auto_display_enabled();
+		$show_najniza = class_exists( 'Sidrena_Cijena_Lowest_Settings', false )
+			&& Sidrena_Cijena_Lowest_Settings::instance()->is_display_enabled();
+		if ( ! $show_bazna && ! $show_najniza ) {
 			return;
 		}
 
@@ -49,45 +57,59 @@ class Sidrena_Cijena_Compat {
 	}
 
 	/**
-	 * WooCommerce Lowest Price (Igor Kovačić 1.x or Media X 2.x) is active.
+	 * A plugin that prints the .lowest_price line is active (Media X or Igor).
 	 *
 	 * @return bool
 	 */
 	public static function lowest_price_plugin_active() {
-		if ( defined( 'WPLP_VERSION' ) || defined( 'WPLP_FILE' ) ) {
-			return true;
-		}
-
-		if ( class_exists( 'Lowest_Price', false ) || class_exists( '\Lowest_Price\Frontend\WPLP_Frontend', false ) ) {
-			return true;
-		}
-
-		if ( function_exists( 'lowest_price' ) ) {
-			return true;
+		foreach ( self::detected_lowest_price_plugins() as $plugin ) {
+			if ( in_array( $plugin['key'], array( 'borko3', 'borko2', 'igor' ), true ) ) {
+				return true;
+			}
 		}
 
 		return false;
 	}
 
 	/**
-	 * Human label for the detected 30-day plugin.
+	 * Human label for the detected 30-day plugin that prints .lowest_price.
 	 *
 	 * @return string
 	 */
 	public static function lowest_price_plugin_label() {
-		if ( defined( 'WPLP_VERSION' ) ) {
-			return sprintf(
-				/* translators: %s plugin version */
-				__( 'WooCommerce Lowest Price (Media X %s)', 'mjdd-sidrena-cijena' ),
-				WPLP_VERSION
-			);
+		$plugins = self::detected_lowest_price_plugins();
+		foreach ( array( 'borko3', 'borko2', 'igor' ) as $key ) {
+			foreach ( $plugins as $plugin ) {
+				if ( $plugin['key'] === $key ) {
+					return $plugin['name'];
+				}
+			}
 		}
 
-		if ( class_exists( 'Lowest_Price', false ) || function_exists( 'lowest_price' ) ) {
-			return __( 'WooCommerce Lowest Price (Igor Kovačić)', 'mjdd-sidrena-cijena' );
+		if ( ! empty( $plugins ) ) {
+			return $plugins[0]['name'];
 		}
 
 		return __( 'WooCommerce Lowest Price', 'mjdd-sidrena-cijena' );
+	}
+
+	/**
+	 * Other lowest-price plugins that are loaded. Does not deactivate any of them.
+	 *
+	 * Each item is array{key:string,name:string,version:string}.
+	 * Keys: borko3, borko2, igor, ecijene, devnet.
+	 *
+	 * @return array<int, array{key:string,name:string,version:string}>
+	 */
+	public static function detected_lowest_price_plugins() {
+		static $cached = null;
+		if ( null !== $cached ) {
+			return $cached;
+		}
+
+		$cached = self::find_lowest_price_plugins();
+
+		return $cached;
 	}
 
 	/**
@@ -390,23 +412,248 @@ class Sidrena_Cijena_Compat {
 	 * @return string
 	 */
 	private function insert_into_price_markup( $content ) {
-		if ( ! Sidrena_Cijena_Settings::instance()->is_auto_display_enabled() ) {
-			return $content;
-		}
-
 		if ( ! is_string( $content ) || '' === $content ) {
 			return $content;
 		}
 
-		if ( false !== strpos( $content, 'sidrena-cijena' ) ) {
-			return $content;
+		if ( Sidrena_Cijena_Settings::instance()->is_auto_display_enabled() && false === strpos( $content, 'sidrena-cijena' ) ) {
+			$html = Sidrena_Cijena_Frontend::instance()->get_html_for_context();
+			if ( '' !== $html ) {
+				$content = self::merge_price_html( $content, $html );
+			}
 		}
 
-		$html = Sidrena_Cijena_Frontend::instance()->get_html_for_context();
-		if ( '' === $html ) {
-			return $content;
+		if ( class_exists( 'Sidrena_Cijena_Lowest_Display', false ) ) {
+			$content = Sidrena_Cijena_Lowest_Display::instance()->append_for_product( $content, null, null );
 		}
 
-		return self::merge_price_html( $content, $html );
+		return $content;
+	}
+
+	/**
+	 * User meta that hides the coexistence notice until the set of plugins or the display mode changes.
+	 */
+	const COEXIST_DISMISS_META = 'sidrena_cijena_coexist_dismiss';
+
+	/**
+	 * Forget the notice for this user only. Other plugins stay active.
+	 */
+	public function dismiss_coexistence_notice() {
+		if ( ! isset( $_GET['sidrena_cijena_dismiss_coexist'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		check_admin_referer( 'sidrena_cijena_dismiss_coexist' );
+
+		if ( ! Sidrena_Cijena_Plugin::current_user_can_manage() ) {
+			return;
+		}
+
+		$user_id = get_current_user_id();
+		if ( $user_id < 1 ) {
+			return;
+		}
+
+		update_user_meta( $user_id, self::COEXIST_DISMISS_META, self::coexistence_signature() );
+		wp_safe_redirect( remove_query_arg( array( 'sidrena_cijena_dismiss_coexist', '_wpnonce' ) ) );
+		exit;
+	}
+
+	/**
+	 * Sidrena screens and the plugins screen. Info when Sidrena's own line is off,
+	 * warning when both lines would show. Never deactivates the other plugin.
+	 */
+	public function coexistence_notice() {
+		if ( ! Sidrena_Cijena_Plugin::current_user_can_manage() ) {
+			return;
+		}
+
+		if ( ! $this->is_coexistence_screen() ) {
+			return;
+		}
+
+		$plugins = self::detected_lowest_price_plugins();
+		if ( array() === $plugins ) {
+			return;
+		}
+
+		$user_id = get_current_user_id();
+		$stored  = $user_id > 0 ? (string) get_user_meta( $user_id, self::COEXIST_DISMISS_META, true ) : '';
+		if ( '' !== $stored && $stored === self::coexistence_signature() ) {
+			return;
+		}
+
+		$names = array();
+		foreach ( $plugins as $plugin ) {
+			$names[] = $plugin['name'];
+		}
+		$label   = implode( ', ', $names );
+		$display = class_exists( 'Sidrena_Cijena_Lowest_Settings', false )
+			&& Sidrena_Cijena_Lowest_Settings::instance()->is_display_enabled();
+
+		if ( $display ) {
+			$class = 'notice notice-warning is-dismissible';
+			$text  = sprintf(
+				/* translators: %s: other lowest-price plugin names */
+				__( 'Dvije linije najniže cijene: Sidrena i %s. Isključite prikaz najniže cijene u drugom dodatku.', 'mjdd-sidrena-cijena' ),
+				$label
+			);
+		} else {
+			$class = 'notice notice-info is-dismissible';
+			$text  = sprintf(
+				/* translators: %s: other lowest-price plugin names */
+				__( 'Aktivan je dodatak za najnižu cijenu (%s). Povijest cijena može se uvesti u Sidrenu.', 'mjdd-sidrena-cijena' ),
+				$label
+			);
+		}
+
+		$dismiss = wp_nonce_url(
+			add_query_arg( 'sidrena_cijena_dismiss_coexist', '1' ),
+			'sidrena_cijena_dismiss_coexist'
+		);
+
+		echo '<div class="' . esc_attr( $class ) . '"><p>';
+		echo esc_html( $text );
+		echo ' <a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Sakrij', 'mjdd-sidrena-cijena' ) . '</a>';
+		echo '</p></div>';
+	}
+
+	/**
+	 * @return array<int, array{key:string,name:string,version:string}>
+	 */
+	private static function find_lowest_price_plugins() {
+		$found = array();
+
+		$has_version = defined( 'WPLP_VERSION' );
+		$version     = $has_version ? trim( (string) WPLP_VERSION ) : '';
+		$is_v3       = $has_version && '' !== $version && version_compare( $version, '3', '>=' );
+		$is_older    = $has_version && '' !== $version && version_compare( $version, '3', '<' );
+		$mediax      = $has_version
+			|| defined( 'WPLP_FILE' )
+			|| class_exists( '\Lowest_Price\Frontend\WPLP_Frontend', false );
+
+		$modules = false;
+		if ( $mediax && ! $is_v3 && ! $is_older ) {
+			$modules = null !== get_option( 'wplp_modules', null );
+		}
+
+		if ( $mediax && ( $is_v3 || $modules ) ) {
+			$found[] = array(
+				'key'     => 'borko3',
+				'name'    => __( 'Usklađenost cijena za WooCommerce (Media X)', 'mjdd-sidrena-cijena' ),
+				'version' => $version,
+			);
+		} elseif ( $mediax ) {
+			$found[] = array(
+				'key'     => 'borko2',
+				'name'    => __( 'Najniža cijena (Media X 2.x)', 'mjdd-sidrena-cijena' ),
+				'version' => $version,
+			);
+		} elseif ( class_exists( 'Lowest_Price', false ) || function_exists( 'lowest_price' ) ) {
+			$found[] = array(
+				'key'     => 'igor',
+				'name'    => __( 'Lowest Price (Igor)', 'mjdd-sidrena-cijena' ),
+				'version' => '',
+			);
+		}
+
+		if ( self::ecijene_active() ) {
+			$found[] = array(
+				'key'     => 'ecijene',
+				'name'    => __( 'eCijene', 'mjdd-sidrena-cijena' ),
+				'version' => '',
+			);
+		}
+
+		if ( self::devnet_active() ) {
+			$dev_version = defined( 'PRODUCT_PRICE_HISTORY_VERSION' ) ? (string) PRODUCT_PRICE_HISTORY_VERSION : '';
+			$found[]     = array(
+				'key'     => 'devnet',
+				'name'    => __( 'Product Price History (Devnet)', 'mjdd-sidrena-cijena' ),
+				'version' => $dev_version,
+			);
+		}
+
+		return $found;
+	}
+
+	/**
+	 * @return bool
+	 */
+	private static function ecijene_active() {
+		if ( function_exists( 'ecijene_cijena' ) || class_exists( '\ECijene\Plugin', false ) ) {
+			return true;
+		}
+
+		return self::plugin_basename_active( 'ecijene/ecijene.php' );
+	}
+
+	/**
+	 * @return bool
+	 */
+	private static function devnet_active() {
+		if ( defined( 'PRODUCT_PRICE_HISTORY_VERSION' ) || defined( 'DEVNET_PPH_NAME' ) ) {
+			return true;
+		}
+
+		return self::plugin_basename_active( 'product-price-history/product-price-history.php' )
+			|| self::plugin_basename_active( 'product-price-history-pro/product-price-history.php' );
+	}
+
+	/**
+	 * @param string $basename plugin-dir/plugin-file.php.
+	 * @return bool
+	 */
+	private static function plugin_basename_active( $basename ) {
+		$plugins = get_option( 'active_plugins', array() );
+		if ( is_array( $plugins ) && in_array( $basename, $plugins, true ) ) {
+			return true;
+		}
+
+		if ( ! is_multisite() ) {
+			return false;
+		}
+
+		$network = get_site_option( 'active_sitewide_plugins', array() );
+
+		return is_array( $network ) && isset( $network[ $basename ] );
+	}
+
+	/**
+	 * Changes when display is switched on or another plugin appears, so a dismissed info notice does not hide the warning.
+	 *
+	 * @return string
+	 */
+	private static function coexistence_signature() {
+		$keys = array();
+		foreach ( self::detected_lowest_price_plugins() as $plugin ) {
+			$keys[] = $plugin['key'];
+		}
+		sort( $keys );
+
+		$mode = 'import';
+		if ( class_exists( 'Sidrena_Cijena_Lowest_Settings', false ) && Sidrena_Cijena_Lowest_Settings::instance()->is_display_enabled() ) {
+			$mode = 'display';
+		}
+
+		return $mode . '|' . implode( ',', $keys );
+	}
+
+	/**
+	 * @return bool
+	 */
+	private function is_coexistence_screen() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen ) {
+			return false;
+		}
+
+		if ( 'plugins' === $screen->base || 'plugins' === $screen->id || 'plugins-network' === $screen->id ) {
+			return true;
+		}
+
+		$id = isset( $screen->id ) ? (string) $screen->id : '';
+
+		return false !== strpos( $id, 'sidrena-cijena' );
 	}
 }

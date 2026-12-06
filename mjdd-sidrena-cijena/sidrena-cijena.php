@@ -2,8 +2,8 @@
 /**
  * Plugin Name: MJDD Sidrena i bazna cijena
  * Plugin URI: https://mjdd.hr/sidrena-cijena/
- * Description: MJDD plugin for the Croatian bazna cijena (sidrena cijena) - WooCommerce products or a standalone public pricelist.
- * Version: 1.29.12
+ * Description: MJDD plugin for the Croatian bazna cijena (bazna cijena) - WooCommerce products or a standalone public pricelist.
+ * Version: 2.0.0
  * Author: Jure Zadravec / MJDD
  * Author URI: https://mjdd.hr
  * Text Domain: mjdd-sidrena-cijena
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SIDRENA_CIJENA_VERSION', '1.29.12' );
+define( 'SIDRENA_CIJENA_VERSION', '2.0.0' );
 define( 'SIDRENA_CIJENA_FILE', __FILE__ );
 define( 'SIDRENA_CIJENA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SIDRENA_CIJENA_URL', plugin_dir_url( __FILE__ ) );
@@ -61,5 +61,22 @@ if ( ! function_exists( 'sidrena_cijena' ) ) {
 		}
 
 		echo wp_kses_post( Sidrena_Cijena_Frontend::instance()->get_html_for_context( $product ) );
+	}
+}
+
+/**
+ * 30-day lowest price: sidrena_najniza_cijena(); or sidrena_najniza_cijena( $product );
+ *
+ * Prints nothing unless display is on and the reference is provable.
+ *
+ * @param WC_Product|int|null $product Product, ID, or current product.
+ */
+if ( ! function_exists( 'sidrena_najniza_cijena' ) ) {
+	function sidrena_najniza_cijena( $product = null ) {
+		if ( ! class_exists( 'Sidrena_Cijena_Lowest_Display' ) ) {
+			return;
+		}
+
+		echo wp_kses_post( Sidrena_Cijena_Lowest_Display::instance()->html_for( $product ) );
 	}
 }

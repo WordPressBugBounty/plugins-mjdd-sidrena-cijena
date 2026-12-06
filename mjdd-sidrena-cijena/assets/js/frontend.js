@@ -185,6 +185,77 @@
 		});
 	}
 
+	function najnizaOrder() {
+		return config().najnizaOrder || "after_bazna";
+	}
+
+	function badgeRoot($form) {
+		var $product = $form.closest(".product");
+		if ($product.length) {
+			return $product;
+		}
+
+		return scope($form);
+	}
+
+	function applyVariationBadge($form, variation) {
+		var $badge = badgeRoot($form).find(".onsale").first();
+		if (!$badge.length) {
+			return;
+		}
+
+		var known = typeof $badge.data("sidrenaBadge") !== "undefined";
+		if (!variation || typeof variation.sidrena_sale_percent === "undefined") {
+			if (known) {
+				$badge.html($badge.data("sidrenaBadge"));
+			}
+			return;
+		}
+
+		if (!known) {
+			$badge.data("sidrenaBadge", $badge.html());
+		}
+
+		var percent = parseInt(variation.sidrena_sale_percent, 10);
+		if (isNaN(percent) || percent < 1) {
+			var stripped = String($badge.data("sidrenaBadge")).replace(/-?\d+(?:[.,]\d+)?\s*%/g, "");
+			var text = stripped.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+			if (!text) {
+				$badge.text(config().salePlain || "Akcija");
+			} else {
+				$badge.html(stripped);
+			}
+			return;
+		}
+
+		$badge.text("-" + percent + "%");
+	}
+
+	function applyVariationLowest($form, variation) {
+		var $variationPrice = $form.find(".woocommerce-variation-price");
+		if (!$variationPrice.length) {
+			return;
+		}
+
+		$variationPrice.find(".sidrena-najniza").remove();
+		if (!variation || !variation.sidrena_najniza_html) {
+			return;
+		}
+
+		var html = variation.sidrena_najniza_html;
+		var $bazna = $variationPrice.find(".sidrena-cijena").last();
+		var $lowest = $variationPrice.find(".lowest_price").first();
+		if ($bazna.length && najnizaOrder() === "before_bazna") {
+			$bazna.before(html);
+		} else if ($bazna.length) {
+			$bazna.after(html);
+		} else if ($lowest.length) {
+			$lowest.before(html);
+		} else {
+			$variationPrice.append(html);
+		}
+	}
+
 	function applyVariationSidrena($form, variation) {
 		if (!variation || !variation.sidrena_cijena_html) {
 			return;
@@ -226,7 +297,12 @@
 				window.clearTimeout(pending);
 				pending = null;
 				applyVariationSidrena($form, variation);
+				applyVariationLowest($form, variation);
+				applyVariationBadge($form, variation);
 				injectBuilderPrices();
+				window.setTimeout(function () {
+					applyVariationBadge($form, variation);
+				}, 0);
 			}
 
 			$form.on("show_variation", function (event, variation) {
@@ -246,6 +322,8 @@
 				pending = null;
 				scope($form).find(".sidrena-cijena--variable").show();
 				$form.find(".woocommerce-variation-price .sidrena-cijena").remove();
+				$form.find(".woocommerce-variation-price .sidrena-najniza").remove();
+				applyVariationBadge($form, null);
 				injectBuilderPrices();
 			});
 		});

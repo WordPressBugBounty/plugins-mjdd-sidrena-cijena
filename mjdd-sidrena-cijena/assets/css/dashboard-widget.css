@@ -1,0 +1,458 @@
+#sidrena_cijena_dashboard {
+	position: relative;
+	overflow: hidden;
+}
+
+#sidrena_cijena_dashboard::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(135deg, #0369a1 0%, #0e7490 48%, #0d9488 100%);
+	z-index: 1;
+}
+
+#sidrena_cijena_dashboard .postbox-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 3px;
+}
+
+#dashboard-widgets #sidrena_cijena_dashboard .postbox-header .hndle {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 8px;
+	flex: 1 1 auto;
+	text-align: left;
+	min-width: 0;
+}
+
+#sidrena_cijena_dashboard .postbox-header .handle-actions {
+	flex: 0 0 auto;
+	margin-left: auto;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	flex: 0 0 auto;
+	line-height: 0;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-mark img {
+	display: block;
+	width: 20px;
+	height: 20px;
+	border-radius: 4px;
+}
+
+#sidrena_cijena_dashboard .inside {
+	margin: 0;
+	padding: 12px 16px 16px;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw,
+#sidrena_cijena_dashboard .sidrena-dw * {
+	box-sizing: border-box;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw {
+	color: #0f172a;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #0369a1;
+	margin: 2px 0 12px;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	min-width: 0;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-icon {
+	flex: 0 0 auto;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-icon svg {
+	display: block;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-icon-ok {
+	background: #ecfdf5;
+	color: #047857;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-icon-warn {
+	background: #fffbeb;
+	color: #b45309;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-icon-info {
+	background: #f0f9fb;
+	color: #0369a1;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-title {
+	font-size: 13px;
+	font-weight: 600;
+	color: #0f172a;
+	line-height: 1.3;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-meta {
+	margin-top: 2px;
+	font-size: 12.5px;
+	color: #64748b;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-meta strong {
+	color: #0f172a;
+	font-weight: 600;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	padding: 4px 8px;
+	border-radius: 999px;
+	white-space: nowrap;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-pill-ok {
+	background: #ecfdf5;
+	color: #047857;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-pill-warn {
+	background: #fffbeb;
+	color: #92400e;
+	border: 1px solid #fde68a;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-pill-info {
+	background: #f0f9fb;
+	color: #0369a1;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-progress {
+	margin-top: 7px;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-bar {
+	height: 6px;
+	background: #e8eef2;
+	border-radius: 99px;
+	overflow: hidden;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-bar-fill {
+	height: 100%;
+	width: 0;
+	border-radius: 99px;
+	background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-bar-caption {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 5px;
+	font-size: 11.5px;
+	color: #64748b;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-actions {
+	margin: 12px 0 0;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-row-link {
+	margin: 8px 0 0;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-link {
+	color: #0369a1;
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 13px;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-link:hover {
+	color: #0f766e;
+	text-decoration: underline;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-link-arrow {
+	font-size: 14px;
+	line-height: 1;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-news {
+	margin-top: 14px;
+	padding: 13px 14px 14px;
+	background: #f0f9fb;
+	border: 1px solid #dbe7ee;
+	border-radius: 10px;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-news h3 {
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: #0f172a;
+	margin: 0 0 4px;
+	padding: 0;
+	line-height: 1.3;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-lede,
+#sidrena_cijena_dashboard .sidrena-dw-thanks {
+	margin: 0 0 12px;
+	font-size: 12.5px;
+	color: #64748b;
+	line-height: 1.5;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-thanks {
+	margin: 0;
+	color: #0f172a;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: stretch;
+	position: relative;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-fields input[type="email"] {
+	flex: 1 1 140px;
+	min-width: 0;
+	height: 36px;
+	padding: 0 12px;
+	border: 1px solid #c5d4dc;
+	border-radius: 8px;
+	background: #fff;
+	color: #0f172a;
+	font: inherit;
+	font-size: 13px;
+	outline: none;
+	box-shadow: none;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-fields input[type="email"]:focus {
+	border-color: #0284c7;
+	box-shadow: 0 0 0 1px #0284c7;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-submit {
+	flex: 0 0 auto;
+	height: 36px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 8px;
+	background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+	color: #fff;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
+	white-space: nowrap;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-submit:hover {
+	background: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
+	color: #fff;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-submit:disabled {
+	opacity: 0.7;
+	cursor: default;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 10px;
+	font-size: 12px;
+	color: #475569;
+	line-height: 1.45;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-consent input[type="checkbox"] {
+	flex: 0 0 auto;
+	width: 15px;
+	height: 15px;
+	margin-top: 2px;
+	accent-color: #0d9488;
+	cursor: pointer;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-consent a {
+	color: #0369a1;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-consent a:hover {
+	color: #0f766e;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-dismiss-row {
+	margin: 8px 0 0;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-dismiss {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #64748b;
+	font: inherit;
+	font-size: 12px;
+	line-height: 1.4;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-dismiss:hover {
+	color: #0f172a;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-notice {
+	margin: 8px 0 0;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #92400e;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-notice[hidden] {
+	display: none !important;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-footer {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid #dbe7ee;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-brand {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	min-width: 0;
+	flex: 1 1 180px;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-logo {
+	display: block;
+	height: 18px;
+	width: auto;
+	margin-top: 1px;
+	flex: 0 0 auto;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-help {
+	margin: 0;
+	font-size: 12px;
+	color: #64748b;
+	line-height: 1.45;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-help a {
+	color: #0f766e;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-help a:hover {
+	text-decoration: underline;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-rate {
+	flex: 0 0 auto;
+	align-self: center;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: #64748b;
+	text-decoration: none;
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-rate:hover {
+	color: #b45309;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-star {
+	color: #d97706;
+	font-size: 13px;
+	line-height: 1;
+}
+
+#sidrena_cijena_dashboard .sidrena-dw-submit:focus-visible,
+#sidrena_cijena_dashboard .sidrena-dw-link:focus-visible,
+#sidrena_cijena_dashboard .sidrena-dw-dismiss:focus-visible,
+#sidrena_cijena_dashboard .sidrena-dw-rate:focus-visible,
+#sidrena_cijena_dashboard .sidrena-dw-help a:focus-visible,
+#sidrena_cijena_dashboard .sidrena-dw-consent a:focus-visible {
+	outline: 2px solid #0284c7;
+	outline-offset: 2px;
+}

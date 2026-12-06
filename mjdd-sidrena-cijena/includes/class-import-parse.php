@@ -57,7 +57,7 @@ class Sidrena_Cijena_Import_Parse {
 		}
 
 		$delimiter = $this->detect_delimiter( $lines[0] );
-		$headers   = $this->unique_fields( str_getcsv( $lines[0], $delimiter ) );
+		$headers   = $this->unique_fields( str_getcsv( $lines[0], $delimiter, '"', '\\' ) );
 		$rows      = array();
 
 		for ( $i = 1, $max = count( $lines ); $i < $max; $i++ ) {
@@ -65,7 +65,7 @@ class Sidrena_Cijena_Import_Parse {
 				break;
 			}
 
-			$cells      = str_getcsv( $lines[ $i ], $delimiter );
+			$cells      = str_getcsv( $lines[ $i ], $delimiter, '"', '\\' );
 			$cell_count = count( $cells );
 			$expected   = count( $headers );
 			if ( $cell_count !== $expected ) {

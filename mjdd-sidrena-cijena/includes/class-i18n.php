@@ -118,8 +118,8 @@ class Sidrena_Cijena_I18n {
 		do_action( 'wpml_register_single_string', self::CONTEXT, 'tooltip', $tooltip );
 
 		if ( function_exists( 'pll_register_string' ) ) {
-			pll_register_string( 'prefix', $prefix, 'Sidrena cijena', false );
-			pll_register_string( 'tooltip', $tooltip, 'Sidrena cijena', true );
+			pll_register_string( 'prefix', $prefix, 'Bazna cijena', false );
+			pll_register_string( 'tooltip', $tooltip, 'Bazna cijena', true );
 		}
 	}
 

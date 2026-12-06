@@ -661,6 +661,7 @@ class Sidrena_Cijena_Feed_Rows {
 			$row['neto_kolicina']          = $meta->get_neto( $product->get_id() );
 			$row['cijena_jedinice_mjere']  = $this->format_feed_amount( $meta->get_price_to_display( $product, $meta->get_jedinica_cijena( $product->get_id() ) ) );
 			$row['maloprodajna_cijena']    = $this->format_feed_amount( $meta->get_price_to_display( $product, $this->active_raw_price( $product ) ) );
+			// Non-empty name → DA in the statutory file, including an active lowest-price episode.
 			$row['naziv_posebnog_oblika']  = $meta->public_oblik_name( $product );
 			$row['sidrena_cijena']         = $this->format_feed_amount( $meta->get_price_to_display( $product, $sidrena ) );
 		}

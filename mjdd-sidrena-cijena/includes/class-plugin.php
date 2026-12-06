@@ -55,7 +55,10 @@ final class Sidrena_Cijena_Plugin {
 			require_once SIDRENA_CIJENA_PATH . 'includes/class-activator.php';
 			require_once SIDRENA_CIJENA_PATH . 'includes/class-compat.php';
 			require_once SIDRENA_CIJENA_PATH . 'includes/class-import-export.php';
+			self::load_history_files();
 		}
+
+		require_once SIDRENA_CIJENA_PATH . 'includes/class-dashboard-widget.php';
 
 		self::instance();
 	}
@@ -97,7 +100,7 @@ final class Sidrena_Cijena_Plugin {
 			return;
 		}
 
-		$message = 'Sidrena cijena: ' . $exception->getMessage();
+		$message = 'MJDD Sidrena cijena: ' . $exception->getMessage();
 		if ( function_exists( 'wc_get_logger' ) ) {
 			wc_get_logger()->error( $message, array( 'source' => 'sidrena-cijena' ) );
 			return;
@@ -131,6 +134,7 @@ final class Sidrena_Cijena_Plugin {
 		Sidrena_Cijena_Export::instance();
 		Sidrena_Cijena_Bulk_Import::instance();
 		Sidrena_Cijena_Frontend::instance();
+		Sidrena_Cijena_Dashboard_Widget::instance();
 
 		if ( ! self::woocommerce_active() ) {
 			return;
@@ -142,10 +146,34 @@ final class Sidrena_Cijena_Plugin {
 		Sidrena_Cijena_Compat::instance();
 		Sidrena_Cijena_Import_Export::instance();
 
+		Sidrena_Cijena_History::maybe_upgrade();
+		Sidrena_Cijena_History_Recorder::instance();
+		Sidrena_Cijena_Lowest::instance();
+		Sidrena_Cijena_Lowest_Display::instance();
+		Sidrena_Cijena_Lowest_Admin::instance();
+
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require_once SIDRENA_CIJENA_PATH . 'includes/class-cli.php';
 			WP_CLI::add_command( 'sidrena-cijena', 'Sidrena_Cijena_CLI' );
+			WP_CLI::add_command( 'sidrena history', 'Sidrena_Cijena_History_CLI' );
+			WP_CLI::add_command( 'sidrena lowest', 'Sidrena_Cijena_Lowest_CLI' );
+			WP_CLI::add_command( 'bazna-cijena', 'Sidrena_Cijena_CLI' );
+			WP_CLI::add_command( 'bazna history', 'Sidrena_Cijena_History_CLI' );
+			WP_CLI::add_command( 'bazna lowest', 'Sidrena_Cijena_Lowest_CLI' );
 		}
+	}
+
+	/**
+	 * History classes are loaded only while WooCommerce is active.
+	 */
+	private static function load_history_files() {
+		require_once SIDRENA_CIJENA_PATH . 'includes/class-lowest-settings.php';
+		require_once SIDRENA_CIJENA_PATH . 'includes/class-history.php';
+		require_once SIDRENA_CIJENA_PATH . 'includes/class-history-recorder.php';
+		require_once SIDRENA_CIJENA_PATH . 'includes/class-lowest.php';
+		require_once SIDRENA_CIJENA_PATH . 'includes/class-lowest-display.php';
+		require_once SIDRENA_CIJENA_PATH . 'includes/class-history-import.php';
+		require_once SIDRENA_CIJENA_PATH . 'includes/class-lowest-admin.php';
 	}
 
 	/**
@@ -156,6 +184,12 @@ final class Sidrena_Cijena_Plugin {
 
 		if ( self::woocommerce_active() ) {
 			require_once SIDRENA_CIJENA_PATH . 'includes/class-activator.php';
+			self::load_history_files();
+			Sidrena_Cijena_Lowest_Settings::add_defaults();
+			if ( Sidrena_Cijena_History::install() ) {
+				Sidrena_Cijena_History_Recorder::activate();
+			}
+			Sidrena_Cijena_Lowest::schedule();
 			Sidrena_Cijena_Activator::queue_fill_prompt();
 		}
 
@@ -173,6 +207,9 @@ final class Sidrena_Cijena_Plugin {
 		wp_clear_scheduled_hook( 'sidrena_cijena_snapshot_batch' );
 		wp_clear_scheduled_hook( Sidrena_Cijena_Export::DAILY_HOOK );
 		wp_clear_scheduled_hook( Sidrena_Cijena_Export::GENERATE_HOOK );
+		self::load_history_files();
+		wp_clear_scheduled_hook( Sidrena_Cijena_History_Recorder::SWEEP_HOOK );
+		wp_clear_scheduled_hook( Sidrena_Cijena_Lowest::RECOMPUTE_HOOK );
 		flush_rewrite_rules();
 	}
 
@@ -184,7 +221,7 @@ final class Sidrena_Cijena_Plugin {
 
 		$wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$wpdb->postmeta} WHERE meta_key IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+				"DELETE FROM {$wpdb->postmeta} WHERE meta_key IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
 				SIDRENA_CIJENA_META_PRICE,
 				SIDRENA_CIJENA_META_DATE,
 				SIDRENA_CIJENA_META_CJM,
@@ -194,7 +231,11 @@ final class Sidrena_Cijena_Plugin {
 				SIDRENA_CIJENA_META_JEDINICA_CIJENA,
 				SIDRENA_CIJENA_META_NETO,
 				SIDRENA_CIJENA_META_VRSTA,
-				SIDRENA_CIJENA_META_ISKLJUCI
+				SIDRENA_CIJENA_META_ISKLJUCI,
+				'_sidrena_oblik_prodaje',
+				'_sidrena_rok_uporabe',
+				'_sidrena_najnizi_potvrda',
+				'_sidrena_najnizi_30'
 			)
 		);
 
@@ -213,6 +254,19 @@ final class Sidrena_Cijena_Plugin {
 		delete_option( Sidrena_Cijena_Poslovnice::OPTION_KEY );
 		delete_option( Sidrena_Cijena_Export::REBUILD_LOCK );
 		delete_option( Sidrena_Cijena_Feed_Job::OPTION );
+		delete_option( 'sidrena_cijena_db_version' );
+		delete_option( 'sidrena_najniza_settings' );
+		delete_option( 'sidrena_cijena_history_sweep_offset' );
+		delete_option( 'sidrena_cijena_history_seed_done' );
+		delete_option( 'sidrena_cijena_history_rerecord' );
+		delete_option( 'sidrena_cijena_history_tax_reset' );
+		delete_option( 'sidrena_cijena_newsletter' );
+		delete_option( 'sidrena_cijena_newsletter_dismissed' );
+		delete_transient( 'sidrena_cijena_dash_counts' );
+
+		$table = $wpdb->prefix . 'sidrena_price_history';
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the prefixed plugin table.
+		$wpdb->query( "DROP TABLE IF EXISTS {$table}" );
 
 		$wpdb->query(
 			$wpdb->prepare(
@@ -230,6 +284,9 @@ final class Sidrena_Cijena_Plugin {
 		wp_clear_scheduled_hook( 'sidrena_cijena_snapshot_batch' );
 		wp_clear_scheduled_hook( Sidrena_Cijena_Export::DAILY_HOOK );
 		wp_clear_scheduled_hook( Sidrena_Cijena_Export::GENERATE_HOOK );
+		wp_clear_scheduled_hook( 'sidrena_cijena_history_sweep' );
+		wp_clear_scheduled_hook( 'sidrena_cijena_lowest_recompute' );
+		delete_transient( 'sidrena_cijena_history_sweep_lock' );
 	}
 
 	/**

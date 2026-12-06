@@ -1,6 +1,6 @@
 <?php
 /**
- * Storefront display of sidrena cijena.
+ * Storefront display of bazna cijena.
  *
  * @package Sidrena_Cijena
  */
@@ -40,6 +40,10 @@ class Sidrena_Cijena_Frontend {
 		add_shortcode( 'sidrena_cijena', array( $this, 'shortcode' ) );
 		add_shortcode( 'sidrena-cjenik', array( $this, 'cjenik_shortcode' ) );
 		add_shortcode( 'sidrena_cjenik', array( $this, 'cjenik_shortcode' ) );
+		add_shortcode( 'bazna-cijena', array( $this, 'shortcode' ) );
+		add_shortcode( 'bazna_cijena', array( $this, 'shortcode' ) );
+		add_shortcode( 'bazna-cjenik', array( $this, 'cjenik_shortcode' ) );
+		add_shortcode( 'bazna_cjenik', array( $this, 'cjenik_shortcode' ) );
 		add_shortcode( 'sidrena-arhiva', array( $this, 'arhiva_shortcode' ) );
 		add_shortcode( 'sidrena_arhiva', array( $this, 'arhiva_shortcode' ) );
 
@@ -47,7 +51,11 @@ class Sidrena_Cijena_Frontend {
 			return;
 		}
 
-		if ( Sidrena_Cijena_Settings::instance()->is_auto_display_enabled() ) {
+		$show_bazna   = Sidrena_Cijena_Settings::instance()->is_auto_display_enabled();
+		$show_najniza = class_exists( 'Sidrena_Cijena_Lowest_Settings', false )
+			&& Sidrena_Cijena_Lowest_Settings::instance()->is_display_enabled();
+
+		if ( $show_bazna || $show_najniza ) {
 			add_filter( 'woocommerce_get_price_html', array( $this, 'append_to_price_html' ), 9999, 2 );
 			add_filter( 'render_block_woocommerce/product-price', array( $this, 'append_to_price_block' ), 20, 2 );
 			add_filter( 'elementor/widget/render_content', array( $this, 'append_to_elementor_widget' ), 20, 2 );
@@ -74,7 +82,15 @@ class Sidrena_Cijena_Frontend {
 			$this->enqueue_cjenik_embed_style();
 		}
 
-		if ( ! Sidrena_Cijena_Plugin::woocommerce_active() || ! Sidrena_Cijena_Settings::instance()->is_auto_display_enabled() ) {
+		$woo          = Sidrena_Cijena_Plugin::woocommerce_active();
+		$show_bazna   = $woo && Sidrena_Cijena_Settings::instance()->is_auto_display_enabled();
+		$show_najniza = $woo
+			&& class_exists( 'Sidrena_Cijena_Lowest_Settings', false )
+			&& Sidrena_Cijena_Lowest_Settings::instance()->is_display_enabled();
+		$align_strike = $woo
+			&& class_exists( 'Sidrena_Cijena_Lowest_Settings', false )
+			&& 'yes' === (string) Sidrena_Cijena_Lowest_Settings::instance()->get( 'align_strike' );
+		if ( ! $show_bazna && ! $show_najniza && ! $align_strike ) {
 			return;
 		}
 
@@ -91,10 +107,14 @@ class Sidrena_Cijena_Frontend {
 			'sidrena-cijena',
 			'sidrenaCijenaFront',
 			array(
-				'html'           => $product ? $this->get_html_for_product( $product ) : '',
+				'html'           => ( $show_bazna && $product ) ? $this->get_html_for_product( $product ) : '',
 				'selectors'      => Sidrena_Cijena_Compat::price_selectors(),
 				'watchRoots'     => Sidrena_Cijena_Compat::watch_roots(),
 				'hasLowestPrice' => Sidrena_Cijena_Compat::lowest_price_plugin_active(),
+				'najnizaOrder'   => class_exists( 'Sidrena_Cijena_Lowest_Settings', false )
+					? (string) Sidrena_Cijena_Lowest_Settings::instance()->get( 'order', 'after_bazna' )
+					: 'after_bazna',
+				'salePlain'      => __( 'Akcija', 'mjdd-sidrena-cijena' ),
 			)
 		);
 	}
@@ -107,32 +127,21 @@ class Sidrena_Cijena_Frontend {
 	 * @return string
 	 */
 	public function append_to_price_html( $price_html, $product ) {
-		if ( ! Sidrena_Cijena_Settings::instance()->is_auto_display_enabled() ) {
-			return $price_html;
+		$html = $price_html;
+
+		if ( Sidrena_Cijena_Settings::instance()->is_auto_display_enabled()
+			&& ! ( is_admin() && ! wp_doing_ajax() && ! $this->is_elementor_preview() )
+			&& $product instanceof WC_Product
+			&& '' !== (string) $price_html
+			&& false === strpos( (string) $price_html, 'sidrena-cijena' )
+		) {
+			$bazna = $this->get_html_for_product( $product );
+			if ( '' !== $bazna ) {
+				$html = Sidrena_Cijena_Compat::merge_price_html( $price_html, $bazna );
+			}
 		}
 
-		if ( is_admin() && ! wp_doing_ajax() && ! $this->is_elementor_preview() ) {
-			return $price_html;
-		}
-
-		if ( ! $product instanceof WC_Product ) {
-			return $price_html;
-		}
-
-		if ( '' === $price_html ) {
-			return $price_html;
-		}
-
-		if ( false !== strpos( $price_html, 'sidrena-cijena' ) ) {
-			return $price_html;
-		}
-
-		$html = $this->get_html_for_product( $product );
-		if ( '' === $html ) {
-			return $price_html;
-		}
-
-		return Sidrena_Cijena_Compat::merge_price_html( $price_html, $html );
+		return $this->with_najniza( $html, $product, null );
 	}
 
 	/**
@@ -151,16 +160,19 @@ class Sidrena_Cijena_Frontend {
 			return $content;
 		}
 
-		if ( '' === $content || false !== strpos( $content, 'sidrena-cijena' ) ) {
-			return $content;
+		$html = $content;
+		if ( Sidrena_Cijena_Settings::instance()->is_auto_display_enabled()
+			&& is_string( $content )
+			&& '' !== $content
+			&& false === strpos( $content, 'sidrena-cijena' )
+		) {
+			$bazna = $this->get_html_for_context();
+			if ( '' !== $bazna ) {
+				$html = Sidrena_Cijena_Compat::merge_price_html( $content, $bazna );
+			}
 		}
 
-		$html = $this->get_html_for_context();
-		if ( '' === $html ) {
-			return $content;
-		}
-
-		return Sidrena_Cijena_Compat::merge_price_html( $content, $html );
+		return $this->with_najniza( $html, null, null );
 	}
 
 	/**
@@ -172,38 +184,37 @@ class Sidrena_Cijena_Frontend {
 	 * @return array
 	 */
 	public function add_variation_data( $data, $product, $variation ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
-		$html                         = $this->get_html_for_product( $variation );
-		$data['sidrena_cijena_html'] = $html;
+		if ( Sidrena_Cijena_Settings::instance()->is_auto_display_enabled() ) {
+			$html                         = $this->get_html_for_product( $variation );
+			$data['sidrena_cijena_html'] = $html;
 
-		if ( '' === $html ) {
-			return $data;
+			if ( '' !== $html ) {
+				$price_html = isset( $data['price_html'] ) ? (string) $data['price_html'] : '';
+				if ( false === strpos( $price_html, 'sidrena-cijena' ) ) {
+					/*
+					 * WooCommerce leaves price_html empty when every remaining in-stock
+					 * variation has the same price. Selecting 1000 ml after 200 ml is out
+					 * of stock then rendered an empty variation price, so the sidrena line
+					 * never appeared. The variation's own price HTML already includes it.
+					 */
+					if ( '' === trim( $price_html ) ) {
+						$price_html = $variation->get_price_html();
+					}
+
+					if ( '' === trim( (string) $price_html ) ) {
+						$price_html = $html;
+					} elseif ( false === strpos( $price_html, 'sidrena-cijena' ) ) {
+						$price_html = Sidrena_Cijena_Compat::merge_price_html( $price_html, $html );
+					}
+
+					$data['price_html'] = $price_html;
+				}
+			}
 		}
 
-		$price_html = isset( $data['price_html'] ) ? (string) $data['price_html'] : '';
-		if ( false !== strpos( $price_html, 'sidrena-cijena' ) ) {
-			return $data;
+		if ( class_exists( 'Sidrena_Cijena_Lowest_Display', false ) ) {
+			$data = Sidrena_Cijena_Lowest_Display::instance()->add_variation_data( $data, $product, $variation );
 		}
-
-		/*
-		 * WooCommerce leaves price_html empty when every remaining in-stock
-		 * variation has the same price. Selecting 1000 ml after 200 ml is out
-		 * of stock then rendered an empty variation price, so the sidrena line
-		 * never appeared. The variation's own price HTML already includes it.
-		 */
-		if ( '' === trim( $price_html ) ) {
-			$price_html = $variation->get_price_html();
-		}
-
-		if ( '' === trim( (string) $price_html ) ) {
-			$data['price_html'] = $html;
-			return $data;
-		}
-
-		if ( false === strpos( $price_html, 'sidrena-cijena' ) ) {
-			$price_html = Sidrena_Cijena_Compat::merge_price_html( $price_html, $html );
-		}
-
-		$data['price_html'] = $price_html;
 
 		return $data;
 	}
@@ -216,16 +227,38 @@ class Sidrena_Cijena_Frontend {
 	 * @return string
 	 */
 	public function append_to_price_block( $content, $block ) {
-		if ( '' === $content || false !== strpos( $content, 'sidrena-cijena' ) ) {
-			return $content;
-		}
-
+		$html    = $content;
 		$product = $this->product_from_block( $block );
-		if ( ! $product ) {
-			return $content;
+
+		if ( Sidrena_Cijena_Settings::instance()->is_auto_display_enabled()
+			&& is_string( $content )
+			&& '' !== $content
+			&& false === strpos( $content, 'sidrena-cijena' )
+			&& $product
+		) {
+			$bazna = $this->get_html_for_product( $product );
+			if ( '' !== $bazna ) {
+				$html = Sidrena_Cijena_Compat::merge_price_html( $content, $bazna );
+			}
 		}
 
-		return Sidrena_Cijena_Compat::merge_price_html( $content, $this->get_html_for_product( $product ) );
+		return $this->with_najniza( $html, $product, 'blocks' );
+	}
+
+	/**
+	 * Lowest-price line after the bazna line. Empty when that display is off.
+	 *
+	 * @param string          $html    Price HTML, already including bazna when that display is on.
+	 * @param WC_Product|null $product Product.
+	 * @param string|null     $place   single|loop|blocks|cart, or null to detect.
+	 * @return string
+	 */
+	private function with_najniza( $html, $product, $place ) {
+		if ( ! class_exists( 'Sidrena_Cijena_Lowest_Display', false ) ) {
+			return $html;
+		}
+
+		return Sidrena_Cijena_Lowest_Display::instance()->append_for_product( $html, $product, $place );
 	}
 
 	/**
@@ -492,6 +525,9 @@ class Sidrena_Cijena_Frontend {
 	 */
 	private function normalize_prikaz( $value ) {
 		$value = sanitize_key( (string) $value );
+		if ( 'bazna' === $value ) {
+			$value = 'sidrena';
+		}
 
 		return in_array( $value, array( 'redovna', 'akcijska', 'sidrena' ), true ) ? $value : '';
 	}

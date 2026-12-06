@@ -1,9 +1,12 @@
 <?php
 /**
- * Uninstall Sidrena cijena.
+ * Uninstall Bazna cijena.
  *
- * Product meta is kept on purpose: it is the legal snapshot of the
- * reference-date price and must survive a mistaken uninstall.
+ * Product meta and the price-history table are kept on purpose. They are the
+ * legal record (the reference-date price and the prices actually applied) and
+ * must survive a mistaken uninstall. Only the full data purge
+ * (Sidrena_Cijena_Plugin::purge_all_data) removes the table, its options, and
+ * that meta.
  *
  * @package Sidrena_Cijena
  */
@@ -65,3 +68,9 @@ if ( empty( $sidrena_cijena_uploads['error'] ) && ! empty( $sidrena_cijena_uploa
 wp_clear_scheduled_hook( 'sidrena_cijena_snapshot_batch' );
 wp_clear_scheduled_hook( 'sidrena_cijena_daily_xml' );
 wp_clear_scheduled_hook( 'sidrena_cijena_generate_xml' );
+wp_clear_scheduled_hook( 'sidrena_cijena_history_sweep' );
+wp_clear_scheduled_hook( 'sidrena_cijena_lowest_recompute' );
+delete_transient( 'sidrena_cijena_history_sweep_lock' );
+delete_option( 'sidrena_cijena_newsletter' );
+delete_option( 'sidrena_cijena_newsletter_dismissed' );
+delete_transient( 'sidrena_cijena_dash_counts' );

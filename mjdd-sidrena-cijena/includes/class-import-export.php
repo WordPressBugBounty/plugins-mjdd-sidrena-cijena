@@ -55,10 +55,10 @@ class Sidrena_Cijena_Import_Export {
 	 * @return array<string, string>
 	 */
 	public function export_columns( $columns ) {
-		$columns['sidrena_cijena']            = __( 'Sidrena cijena', 'mjdd-sidrena-cijena' );
-		$columns['sidrena_cijena_datum']      = __( 'Sidrena cijena datum', 'mjdd-sidrena-cijena' );
-		$columns['sidrena_cijena_cjm']                 = __( 'Sidrena cijena CJM', 'mjdd-sidrena-cijena' );
-		$columns['sidrena_cijena_cjm_suffix']          = __( 'Sidrena cijena CJM dodatak', 'mjdd-sidrena-cijena' );
+		$columns['sidrena_cijena']            = __( 'Bazna cijena', 'mjdd-sidrena-cijena' );
+		$columns['sidrena_cijena_datum']      = __( 'Bazna cijena datum', 'mjdd-sidrena-cijena' );
+		$columns['sidrena_cijena_cjm']                 = __( 'Bazna cijena CJM', 'mjdd-sidrena-cijena' );
+		$columns['sidrena_cijena_cjm_suffix']          = __( 'Bazna cijena CJM dodatak', 'mjdd-sidrena-cijena' );
 		$columns['sidrena_naziv_posebnog_oblika']      = __( 'Naziv posebnog oblika prodaje', 'mjdd-sidrena-cijena' );
 		$columns['sidrena_jedinica_mjere']             = __( 'Jedinica mjere', 'mjdd-sidrena-cijena' );
 		$columns['sidrena_cijena_jedinice_mjere']      = __( 'Cijena za jedinicu mjere', 'mjdd-sidrena-cijena' );
@@ -149,10 +149,10 @@ class Sidrena_Cijena_Import_Export {
 	 * @return array<string, string>
 	 */
 	public function import_options( $options ) {
-		$options['sidrena_cijena']            = __( 'Sidrena cijena', 'mjdd-sidrena-cijena' );
-		$options['sidrena_cijena_datum']      = __( 'Sidrena cijena datum', 'mjdd-sidrena-cijena' );
-		$options['sidrena_cijena_cjm']        = __( 'Sidrena cijena CJM', 'mjdd-sidrena-cijena' );
-		$options['sidrena_cijena_cjm_suffix']     = __( 'Sidrena cijena CJM dodatak', 'mjdd-sidrena-cijena' );
+		$options['sidrena_cijena']            = __( 'Bazna cijena', 'mjdd-sidrena-cijena' );
+		$options['sidrena_cijena_datum']      = __( 'Bazna cijena datum', 'mjdd-sidrena-cijena' );
+		$options['sidrena_cijena_cjm']        = __( 'Bazna cijena CJM', 'mjdd-sidrena-cijena' );
+		$options['sidrena_cijena_cjm_suffix']     = __( 'Bazna cijena CJM dodatak', 'mjdd-sidrena-cijena' );
 		$options['sidrena_naziv_posebnog_oblika'] = __( 'Naziv posebnog oblika prodaje', 'mjdd-sidrena-cijena' );
 		$options['sidrena_jedinica_mjere']        = __( 'Jedinica mjere', 'mjdd-sidrena-cijena' );
 		$options['sidrena_cijena_jedinice_mjere'] = __( 'Cijena za jedinicu mjere', 'mjdd-sidrena-cijena' );
@@ -166,14 +166,14 @@ class Sidrena_Cijena_Import_Export {
 	 * @return array<string, string>
 	 */
 	public function import_default_columns( $columns ) {
-		$columns[ __( 'Sidrena cijena', 'mjdd-sidrena-cijena' ) ]            = 'sidrena_cijena';
-		$columns[ __( 'Sidrena cijena datum', 'mjdd-sidrena-cijena' ) ]      = 'sidrena_cijena_datum';
-		$columns[ __( 'Sidrena cijena CJM', 'mjdd-sidrena-cijena' ) ]        = 'sidrena_cijena_cjm';
-		$columns[ __( 'Sidrena cijena CJM dodatak', 'mjdd-sidrena-cijena' ) ] = 'sidrena_cijena_cjm_suffix';
-		$columns['Sidrena cijena']                                     = 'sidrena_cijena';
-		$columns['Sidrena cijena datum']                               = 'sidrena_cijena_datum';
-		$columns['Sidrena cijena CJM']                                 = 'sidrena_cijena_cjm';
-		$columns['Sidrena cijena CJM dodatak']                         = 'sidrena_cijena_cjm_suffix';
+		$columns[ __( 'Bazna cijena', 'mjdd-sidrena-cijena' ) ]            = 'sidrena_cijena';
+		$columns[ __( 'Bazna cijena datum', 'mjdd-sidrena-cijena' ) ]      = 'sidrena_cijena_datum';
+		$columns[ __( 'Bazna cijena CJM', 'mjdd-sidrena-cijena' ) ]        = 'sidrena_cijena_cjm';
+		$columns[ __( 'Bazna cijena CJM dodatak', 'mjdd-sidrena-cijena' ) ] = 'sidrena_cijena_cjm_suffix';
+		$columns['Bazna cijena']                                     = 'sidrena_cijena';
+		$columns['Bazna cijena datum']                               = 'sidrena_cijena_datum';
+		$columns['Bazna cijena CJM']                                 = 'sidrena_cijena_cjm';
+		$columns['Bazna cijena CJM dodatak']                         = 'sidrena_cijena_cjm_suffix';
 		$columns[ __( 'Naziv posebnog oblika prodaje', 'mjdd-sidrena-cijena' ) ] = 'sidrena_naziv_posebnog_oblika';
 		$columns[ __( 'Jedinica mjere', 'mjdd-sidrena-cijena' ) ]                = 'sidrena_jedinica_mjere';
 		$columns[ __( 'Cijena za jedinicu mjere', 'mjdd-sidrena-cijena' ) ]      = 'sidrena_cijena_jedinice_mjere';

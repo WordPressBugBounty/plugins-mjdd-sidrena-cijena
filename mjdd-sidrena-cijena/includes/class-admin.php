@@ -73,7 +73,7 @@ class Sidrena_Cijena_Admin {
 	}
 
 	/**
-	 * Whether the current request is the Sidrena cijena settings screen.
+	 * Whether the current request is the Bazna cijena settings screen.
 	 *
 	 * @return bool
 	 */
@@ -133,7 +133,7 @@ class Sidrena_Cijena_Admin {
 	 */
 	public function register_menu() {
 		$cap   = Sidrena_Cijena_Plugin::manage_capability();
-		$title = __( 'Sidrena cijena', 'mjdd-sidrena-cijena' );
+		$title = __( 'Bazna cijena', 'mjdd-sidrena-cijena' );
 
 		if ( Sidrena_Cijena_Plugin::woocommerce_active() ) {
 			add_submenu_page(
@@ -183,10 +183,10 @@ class Sidrena_Cijena_Admin {
 		?>
 		<div class="wrap sidrena-cijena-settings">
 			<div class="sidrena-cijena-hero">
-				<h1><?php echo esc_html__( 'Sidrena cijena', 'mjdd-sidrena-cijena' ); ?></h1>
+				<h1><?php echo esc_html__( 'Bazna cijena', 'mjdd-sidrena-cijena' ); ?></h1>
 			</div>
 
-			<nav class="sidrena-cijena-tabs" aria-label="<?php echo esc_attr__( 'Sidrena cijena', 'mjdd-sidrena-cijena' ); ?>">
+			<nav class="sidrena-cijena-tabs" aria-label="<?php echo esc_attr__( 'Bazna cijena', 'mjdd-sidrena-cijena' ); ?>">
 				<?php foreach ( $tabs as $key => $item ) : ?>
 					<a
 						class="sidrena-cijena-tabs__item<?php echo $tab === $key ? ' is-active' : ''; ?>"
@@ -240,7 +240,7 @@ class Sidrena_Cijena_Admin {
 			<?php endif; ?>
 
 			<?php if ( $xml_ok && $xml_unchanged ) : ?>
-				<div class="notice notice-info is-dismissible"><p><?php echo esc_html__( 'Cjenik je osvježen (HTML i javne datoteke na fiksnoj adresi). Sadržaj cijena nije promijenjen, pa arhiva nije dopunjena — to je u skladu s pravilima o sidrenoj cijeni.', 'mjdd-sidrena-cijena' ); ?></p></div>
+				<div class="notice notice-info is-dismissible"><p><?php echo esc_html__( 'Cjenik je osvježen (HTML i javne datoteke na fiksnoj adresi). Sadržaj cijena nije promijenjen, pa arhiva nije dopunjena — to je u skladu s pravilima o baznoj cijeni.', 'mjdd-sidrena-cijena' ); ?></p></div>
 			<?php endif; ?>
 
 			<?php do_action( 'sidrena_cijena_settings_notices', $tab ); ?>
@@ -257,6 +257,8 @@ class Sidrena_Cijena_Admin {
 					$this->render_tab_poslovnice();
 				} elseif ( 'postavke' === $tab ) {
 					$this->render_tab_postavke( $settings );
+				} elseif ( 'najniza' === $tab ) {
+					$this->render_tab_najniza();
 				} else {
 					do_action( 'sidrena_cijena_render_settings_tab', $tab );
 				}
@@ -309,6 +311,12 @@ class Sidrena_Cijena_Admin {
 			'label' => __( 'Postavke', 'mjdd-sidrena-cijena' ),
 			'icon'  => 'dashicons-admin-generic',
 		);
+		if ( Sidrena_Cijena_Plugin::woocommerce_active() && class_exists( 'Sidrena_Cijena_Lowest_Admin', false ) ) {
+			$tabs['najniza'] = array(
+				'label' => __( 'Najniža cijena (30 dana)', 'mjdd-sidrena-cijena' ),
+				'icon'  => 'dashicons-chart-line',
+			);
+		}
 		$tabs['uvoz-izvoz'] = array(
 			'label' => __( 'Uvoz/Izvoz', 'mjdd-sidrena-cijena' ),
 			'icon'  => 'dashicons-migrate',
@@ -323,7 +331,7 @@ class Sidrena_Cijena_Admin {
 		);
 
 		/**
-		 * Extra Sidrena cijena settings tabs.
+		 * Extra Bazna cijena settings tabs.
 		 *
 		 * @param array<string, array{label:string, icon:string}> $tabs Tabs.
 		 */
@@ -394,6 +402,18 @@ class Sidrena_Cijena_Admin {
 	 */
 	private function render_tab_postavke( $settings ) {
 		include SIDRENA_CIJENA_PATH . 'includes/admin/tab-postavke.php';
+	}
+
+	/**
+	 * Najniža cijena (30 dana): settings, readiness, and history import.
+	 */
+	private function render_tab_najniza() {
+		if ( ! class_exists( 'Sidrena_Cijena_Lowest_Admin', false ) ) {
+			return;
+		}
+
+		$najniza = Sidrena_Cijena_Lowest_Admin::instance()->panel();
+		include SIDRENA_CIJENA_PATH . 'includes/admin/tab-najniza.php';
 	}
 
 	/**
@@ -610,7 +630,7 @@ class Sidrena_Cijena_Admin {
 		);
 
 		echo '<div class="notice notice-info"><p>';
-		echo esc_html__( 'Sidrena cijena ne upisuje cijene pri aktivaciji. Prazna polja možete popuniti na kartici Postavke: iz redovne cijene (datum ostaje zadani) ili s današnjim datumom.', 'mjdd-sidrena-cijena' );
+		echo esc_html__( 'Bazna cijena ne upisuje cijene pri aktivaciji. Prazna polja možete popuniti na kartici Postavke: iz redovne cijene (datum ostaje zadani) ili s današnjim datumom.', 'mjdd-sidrena-cijena' );
 		echo ' <a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Otvori postavke', 'mjdd-sidrena-cijena' ) . '</a>';
 		echo ' · <a href="' . esc_url( $dismiss_url ) . '">' . esc_html__( 'Sakrij', 'mjdd-sidrena-cijena' ) . '</a>';
 		echo '</p></div>';
@@ -712,7 +732,7 @@ class Sidrena_Cijena_Admin {
 		}
 
 		echo '<div class="notice notice-info"><p>';
-		echo esc_html__( 'Sidrena cijena: u tijeku je spremanje redovnih cijena proizvoda i varijacija. Već unesene sidrene cijene neće se prepisati.', 'mjdd-sidrena-cijena' );
+		echo esc_html__( 'Bazna cijena: u tijeku je spremanje redovnih cijena proizvoda i varijacija. Već unesene bazne cijene neće se prepisati.', 'mjdd-sidrena-cijena' );
 		echo '</p></div>';
 	}
 
@@ -806,10 +826,10 @@ class Sidrena_Cijena_Admin {
 						'doneCount'    => __( 'Gotovo. Upisano %d stavki.', 'mjdd-sidrena-cijena' ),
 						'doneCountToday' => __( 'Gotovo. Upisano %d stavki (s današnjim datumom gdje je bilo prazno).', 'mjdd-sidrena-cijena' ),
 						'fillNothing'  => __( 'Popunjavanje je završilo, ali nijedna stavka nije upisana.', 'mjdd-sidrena-cijena' ),
-						'catalogStats' => __( 'U bazi: %1$d podobnih stavki, %2$d već ima sidrenu cijenu, %3$d još prazno; Woo roditeljskih proizvoda u obradi: %4$d.', 'mjdd-sidrena-cijena' ),
-						'todayConfirm' => __( 'Ovo popunjava prazne sidrene cijene trenutnom redovnom cijenom i upisuje današnji datum kao referentni (samo ako datum još nije unesen). Proizvodi koji su postojali na 10.09.2026. trebaju ostati na zadanom datumu. Nastaviti?', 'mjdd-sidrena-cijena' ),
+						'catalogStats' => __( 'U bazi: %1$d podobnih stavki, %2$d već ima baznu cijenu, %3$d još prazno; Woo roditeljskih proizvoda u obradi: %4$d.', 'mjdd-sidrena-cijena' ),
+						'todayConfirm' => __( 'Ovo popunjava prazne bazne cijene trenutnom redovnom cijenom i upisuje današnji datum kao referentni (samo ako datum još nije unesen). Proizvodi koji su postojali na 10.09.2026. trebaju ostati na zadanom datumu. Nastaviti?', 'mjdd-sidrena-cijena' ),
 						'error'        => __( 'Došlo je do pogreške. Pokušajte ponovno.', 'mjdd-sidrena-cijena' ),
-						'purgeConfirm' => __( 'Ovo će obrisati sve sidrene cijene, ručni cjenik, postavke, javni XML i arhivu, zatim deaktivirati dodatak. Radnja se ne može poništiti. Nastaviti?', 'mjdd-sidrena-cijena' ),
+						'purgeConfirm' => __( 'Ovo će obrisati sve bazne cijene, ručni cjenik, postavke, javni XML i arhivu, zatim deaktivirati dodatak. Radnja se ne može poništiti. Nastaviti?', 'mjdd-sidrena-cijena' ),
 						'purging'      => __( 'Brisanje podataka…', 'mjdd-sidrena-cijena' ),
 						'archiveEmpty' => __( 'Arhiva je prazna.', 'mjdd-sidrena-cijena' ),
 						'archiveDeleteFail' => __( 'Datoteka nije obrisana.', 'mjdd-sidrena-cijena' ),
@@ -819,7 +839,7 @@ class Sidrena_Cijena_Admin {
 						'analyzing'    => __( 'Čitanje datoteke…', 'mjdd-sidrena-cijena' ),
 						'skuRequired'     => __( 'Odaberite stupac/čvor koji sadrži SKU.', 'mjdd-sidrena-cijena' ),
 						'skuOrIdRequired' => __( 'Odaberite stupac za SKU ili ID.', 'mjdd-sidrena-cijena' ),
-						'importPricesRequired' => __( 'Za nove stavke mapirajte naziv, redovnu cijenu i sidrena/baznu cijenu (ne „Ne uvozi“).', 'mjdd-sidrena-cijena' ),
+						'importPricesRequired' => __( 'Za nove stavke mapirajte naziv, redovnu cijenu i baznu cijenu (ne „Ne uvozi“).', 'mjdd-sidrena-cijena' ),
 						'pageStatus'      => __( 'Stranica %1$d od %2$d', 'mjdd-sidrena-cijena' ),
 						'noImport'     => __( 'Ne uvozi', 'mjdd-sidrena-cijena' ),
 						'chooseSku'    => __( 'Odaberite SKU polje', 'mjdd-sidrena-cijena' ),
@@ -955,6 +975,7 @@ class Sidrena_Cijena_Admin {
 	 */
 	public function save_simple_fields( $product ) {
 		Sidrena_Cijena_Fields::save_simple( $product );
+		Sidrena_Cijena_Admin_Save::instance()->save_lowest_simple( $product );
 	}
 
 	/**
@@ -965,6 +986,7 @@ class Sidrena_Cijena_Admin {
 	 */
 	public function save_variation_fields( $variation_id, $i ) {
 		Sidrena_Cijena_Fields::save_variation( $variation_id, $i );
+		Sidrena_Cijena_Admin_Save::instance()->save_lowest_variation( $variation_id, $i );
 	}
 
 	/**

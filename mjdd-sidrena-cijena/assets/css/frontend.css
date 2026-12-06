@@ -148,3 +148,58 @@ p.price .sidrena-cijena .woocommerce-Price-amount.amount,
 .sidrena-cijena-item__price ins {
 	text-decoration: none;
 }
+
+.sidrena-najniza {
+	display: block;
+	margin-top: 0.35em;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.4;
+	color: inherit;
+}
+
+p.price .sidrena-najniza,
+.price .sidrena-najniza,
+span.price .sidrena-najniza,
+.elementor-widget-woocommerce-product-price .sidrena-najniza,
+.et_pb_wc_price .sidrena-najniza,
+.brxe-product-price .sidrena-najniza,
+.oxy-product-price .sidrena-najniza,
+.wd-single-price .sidrena-najniza,
+.fusion-tb-woo-price .sidrena-najniza,
+.jet-single-price .sidrena-najniza,
+.wc-block-components-product-price .sidrena-najniza {
+	display: block;
+	margin-top: 0.4em;
+}
+
+.sidrena-najniza__label,
+.sidrena-najniza__value,
+.sidrena-najniza__rok,
+.sidrena-najniza .woocommerce-Price-amount,
+.sidrena-najniza .amount,
+.sidrena-najniza bdi,
+p.price .sidrena-najniza .woocommerce-Price-amount.amount,
+.elementor-widget-woocommerce-product-price .sidrena-najniza .woocommerce-Price-amount {
+	font-weight: 400 !important;
+	font-size: 14px !important;
+}
+
+@media (max-width: 767px) {
+	.sidrena-najniza,
+	.sidrena-najniza__label,
+	.sidrena-najniza__value,
+	.sidrena-najniza__rok,
+	.sidrena-najniza .woocommerce-Price-amount,
+	.sidrena-najniza .amount,
+	.sidrena-najniza bdi,
+	p.price .sidrena-najniza .woocommerce-Price-amount.amount,
+	.elementor-widget-woocommerce-product-price .sidrena-najniza .woocommerce-Price-amount {
+		font-size: 12px !important;
+	}
+}
+
+.sidrena-najniza__rok {
+	display: block;
+	margin-top: 0.2em;
+}

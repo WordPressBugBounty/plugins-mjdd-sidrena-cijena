@@ -1,6 +1,6 @@
 <?php
 /**
- * Read / write sidrena cijena product meta.
+ * Read / write bazna cijena product meta.
  *
  * @package Sidrena_Cijena
  */
@@ -420,22 +420,79 @@ class Sidrena_Cijena_Product_Meta {
 	}
 
 	/**
-	 * Name written to the public feed while the charged price is the sale price.
+	 * Croatian name of a sale-form slug. Empty when the slug is unknown.
+	 *
+	 * Fixed source strings: the public cjenik must not follow the admin locale.
+	 *
+	 * @param string $slug akcija|rasprodaja|sezonsko|greska|kvarljivo.
+	 * @return string
+	 */
+	public function oblik_prodaje_label( $slug ) {
+		$slug   = strtolower( trim( (string) $slug ) );
+		$labels = array(
+			'akcija'     => 'akcija',
+			'rasprodaja' => 'rasprodaja',
+			'sezonsko'   => 'sezonsko sniženje',
+			'greska'     => 'roba s greškom',
+			'kvarljivo'  => 'brzo kvarljivo',
+		);
+
+		return isset( $labels[ $slug ] ) ? $labels[ $slug ] : '';
+	}
+
+	/**
+	 * Name written to the public feed while a reduction is active.
+	 *
+	 * A non-empty return is the cjenik flag DA (class-feed-files statutory row).
+	 * Empty is NE. Without the lowest-price classes this stays the previous
+	 * rule: Woo sale price only, override or "akcija".
 	 *
 	 * @param WC_Product $product Product or variation.
-	 * @return string akcija, a per-product override, or empty.
+	 * @return string
 	 */
 	public function public_oblik_name( $product ) {
-		if ( ! $product instanceof WC_Product || ! $product->is_on_sale() ) {
+		if ( ! $product instanceof WC_Product ) {
 			return '';
 		}
 
-		if ( '' === (string) $product->get_sale_price() ) {
+		if ( ! class_exists( 'Sidrena_Cijena_Lowest', false ) ) {
+			if ( ! $product->is_on_sale() || '' === (string) $product->get_sale_price() ) {
+				return '';
+			}
+
+			$override = trim( $this->get_oblik( $product->get_id() ) );
+			return '' !== $override ? $override : 'akcija';
+		}
+
+		$on_sale = $product->is_on_sale() && '' !== (string) $product->get_sale_price();
+		$result  = Sidrena_Cijena_Lowest::instance()->get( $product );
+		if ( ! $on_sale && ! $this->lowest_episode_active( $result ) ) {
 			return '';
 		}
 
 		$override = trim( $this->get_oblik( $product->get_id() ) );
-		return '' !== $override ? $override : 'akcija';
+		if ( '' !== $override ) {
+			return $override;
+		}
+
+		$label = $this->oblik_prodaje_label( (string) get_post_meta( $product->get_id(), '_sidrena_oblik_prodaje', true ) );
+		return '' !== $label ? $label : 'akcija';
+	}
+
+	/**
+	 * Reduction episode the cjenik must mark as DA, even without a Woo sale price.
+	 *
+	 * @param array<string, mixed> $result Lowest::get() payload.
+	 * @return bool
+	 */
+	private function lowest_episode_active( $result ) {
+		if ( ! is_array( $result ) || empty( $result['start'] ) ) {
+			return false;
+		}
+
+		$status = isset( $result['status'] ) ? (string) $result['status'] : '';
+
+		return in_array( $status, array( 'ok', 'attested', 'perishable', 'partial_history', 'first_offer_recent', 'basis_changed' ), true );
 	}
 
 	/**
@@ -656,7 +713,7 @@ class Sidrena_Cijena_Product_Meta {
 	/**
 	 * Insert the CJM unit text after the prefix words.
 	 *
-	 * "Sidrena cijena" + "za kg/l" → "Sidrena cijena za kg/l"
+	 * "Bazna cijena" + "za kg/l" → "Bazna cijena za kg/l"
 	 *
 	 * @param string $prefix     Base prefix.
 	 * @param int    $product_id Product or variation ID.

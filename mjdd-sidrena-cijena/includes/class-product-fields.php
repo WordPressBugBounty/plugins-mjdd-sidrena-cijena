@@ -133,6 +133,14 @@ class Sidrena_Cijena_Product_Fields {
 			)
 		);
 
+		if ( class_exists( 'Sidrena_Cijena_Lowest_Admin', false ) && $product ) {
+			if ( $product->is_type( 'variable' ) || $product->is_type( 'variable-subscription' ) ) {
+				echo '<p class="form-field sidrena-najniza-admin__parent-note">' . esc_html__( 'Najniža cijena u zadnjih 30 dana vodi se na svakoj varijaciji.', 'mjdd-sidrena-cijena' ) . '</p>';
+			} elseif ( ! $product->is_type( 'grouped' ) ) {
+				Sidrena_Cijena_Lowest_Admin::instance()->render_product_card( $product_id, null );
+			}
+		}
+
 		echo '</div>';
 	}
 
@@ -234,6 +242,11 @@ class Sidrena_Cijena_Product_Fields {
 				<label><?php echo esc_html__( 'Cijena za jedinicu mjere', 'mjdd-sidrena-cijena' ) . ' (' . esc_html( get_woocommerce_currency_symbol() ) . ')'; ?></label>
 				<input type="text" class="short wc_input_price" name="sidrena_cijena_jedinice_mjere[<?php echo esc_attr( (string) $loop ); ?>]" value="<?php echo esc_attr( wc_format_localized_price( $meta->get_jedinica_cijena( $id ) ) ); ?>" />
 			</p>
+			<?php
+			if ( class_exists( 'Sidrena_Cijena_Lowest_Admin', false ) ) {
+				Sidrena_Cijena_Lowest_Admin::instance()->render_product_card( $id, $loop );
+			}
+			?>
 		</div>
 		<?php
 	}

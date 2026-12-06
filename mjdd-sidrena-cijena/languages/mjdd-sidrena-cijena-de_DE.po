@@ -1,7 +1,12 @@
-# Translation of MJDD Sidrena i bazna cijena.
-# Default source language: Croatian.
-msgid ""
-msgstr "Project-Id-Version: MJDD Sidrena i bazna cijena\nReport-Msgid-Bugs-To: https://mjdd.hr/\nLanguage: de_DE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Domain: mjdd-sidrena-cijena\n"
+
+msgid "%1$s / %2$s dana"
+msgstr "%1$s / %2$s Tage"
+
+msgid "%1$s od %2$s dana"
+msgstr "%1$s von %2$s Tagen"
+
+msgid "%1$s proizvoda ima baznu cijenu, %2$s su još bez nje."
+msgstr "%1$s Produkte haben einen Basispreis, %2$s noch nicht."
 
 msgid "%d proizvoda"
 msgstr "%d Produkte"
@@ -9,26 +14,50 @@ msgstr "%d Produkte"
 msgid "%d stavki"
 msgstr "%d Einträge"
 
-msgid "Adresa"
-msgstr "Adresse"
+msgid "%s bez"
+msgstr "%s ohne"
+
+msgid "%s proizvoda još nema baznu cijenu."
+msgstr "%s Produkte haben noch keinen Basispreis."
+
+msgid "- Bez promjene -"
+msgstr "- Keine Änderung -"
 
 msgid "Adresa prodajnog objekta"
 msgstr "Adresse des Verkaufsorts"
 
+msgid "Akcija"
+msgstr "Aktion"
+
+msgid "Akcija pomiče referencu na zadnji korak. Rasprodaja i sezonsko sniženje drže prvi korak. Brzo kvarljivo koristi cijenu neposredno prije sniženja i krajnji rok."
+msgstr "Eine Aktion verschiebt den Referenzpreis auf die letzte Stufe. Ausverkauf und saisonale Preissenkung behalten die erste Stufe. Schnell verderbliche Ware verwendet den Preis unmittelbar vor der Senkung und das Verbrauchsdatum."
+
 msgid "Akcijska cijena"
 msgstr "Aktionspreis"
+
+msgid "Aktivan je dodatak za najnižu cijenu (%s). Povijest cijena može se uvesti u Sidrenu."
+msgstr "Ein anderes Plugin für den Niedrigstpreis ist aktiv (%s). Die Preishistorie kann in Sidrena importiert werden."
+
+msgid "Aktivan je drugi dodatak za najnižu cijenu: %s. Sidrena ga ne gasi."
+msgstr "Ein anderes Niedrigstpreis-Plugin ist aktiv: %s. Sidrena deaktiviert es nicht."
 
 msgid "Arhiva"
 msgstr "Archiv"
 
+msgid "Arhiva bazne cijene"
+msgstr "Archiv der Basispreise"
+
+msgid "Arhiva cjenika"
+msgstr "Preislistenarchiv"
+
 msgid "Arhiva je prazna."
 msgstr "Das Archiv ist leer."
 
-msgid "Arhiva je prazna. Datoteke se dodaju svakim dnevnim generiranjem nakon 00:00."
-msgstr "Das Archiv ist leer. Dateien werden bei jeder täglichen Generierung nach 00:00 Uhr hinzugefügt."
+msgid "Arhiva je prazna. Objavljeni cjenik se ovdje pojavi čim postoji javna datoteka."
+msgstr "Das Archiv ist leer. Die veröffentlichte Preisliste erscheint hier, sobald eine öffentliche Datei existiert."
 
-msgid "Arhiva sidrene cijene"
-msgstr "Ankerpreis-Archiv"
+msgid "Arhiva ne postoji."
+msgstr "Das Archiv existiert nicht."
 
 msgid "Arhivski cjenik nije mogao biti spremljen."
 msgstr "Die Archiv-Preisliste konnte nicht gespeichert werden."
@@ -36,8 +65,11 @@ msgstr "Die Archiv-Preisliste konnte nicht gespeichert werden."
 msgid "Arhivski cjenik nije pronađen."
 msgstr "Die Archiv-Preisliste wurde nicht gefunden."
 
-msgid "Automatski prikaz sidrenih cijena"
-msgstr "Ankerpreise automatisch anzeigen"
+msgid "Automatski prikaz baznih cijena"
+msgstr "Basispreise automatisch anzeigen"
+
+msgid "Automatski prikaz najniže cijene u zadnjih 30 dana"
+msgstr "Niedrigsten Preis der letzten 30 Tage automatisch anzeigen"
 
 msgid "Automatsko popunjavanje novih proizvoda"
 msgstr "Neue Produkte automatisch ausfüllen"
@@ -51,11 +83,44 @@ msgstr "Barcode"
 msgid "Bazna cijena"
 msgstr "Basispreis"
 
+msgid "Bazna cijena CJM"
+msgstr "Basispreis Grundpreis"
+
+msgid "Bazna cijena CJM dodatak"
+msgstr "Basispreis Grundpreis-Zusatz"
+
+msgid "Bazna cijena datum"
+msgstr "Basispreis-Datum"
+
 msgid "Bazna cijena je maloprodajna cijena koja je za ovaj proizvod vrijedila na navedeni dan. Ističe se uz aktualnu cijenu radi usporedbe. Nije akcijska cijena niti najniža cijena u zadnjih 30 dana."
 msgstr "Der Basispreis ist der Verkaufspreis, der für dieses Produkt am angegebenen Tag galt. Er wird neben dem aktuellen Preis zur Vergleichbarkeit hervorgehoben. Es ist weder ein Aktionspreis noch der niedrigste Preis der letzten 30 Tage."
 
+msgid "Bazna cijena ne upisuje cijene pri aktivaciji. Prazna polja možete popuniti na kartici Postavke: iz redovne cijene (datum ostaje zadani) ili s današnjim datumom."
+msgstr "Basispreis trägt bei der Aktivierung keine Preise ein. Leere Felder können Sie auf der Registerkarte Einstellungen füllen: aus dem regulären Preis (Datum bleibt Standard) oder mit dem heutigen Datum."
+
+msgid "Bazna cijena: u tijeku je spremanje redovnih cijena proizvoda i varijacija. Već unesene bazne cijene neće se prepisati."
+msgstr "Basispreis: Reguläre Preise von Produkten und Varianten werden gespeichert. Bereits eingetragene Basispreise werden nicht überschrieben."
+
+msgid "Bez WooCommercea nema zasebnog webshop cjenika. Svaka poslovnica je prodajni objekt. Roba i usluge su zasebne datoteke. Jedna datoteka po danu: isti dan je prepisuje."
+msgstr "Ohne WooCommerce gibt es keine eigene Webshop-Preisliste. Jede Filiale ist eine Verkaufsstelle. Waren und Dienstleistungen sind getrennte Dateien. Eine Datei pro Tag: Am selben Tag wird sie überschrieben."
+
 msgid "Bez taksonomije"
 msgstr "Ohne Taxonomie"
+
+msgid "Bilješka"
+msgstr "Hinweis"
+
+msgid "Bilježenje je uključeno, a prikaz na trgovini isključen, dok ga sami ne uključite."
+msgstr "Die Aufzeichnung ist eingeschaltet, die Anzeige im Shop ist ausgeschaltet, bis Sie sie selbst einschalten."
+
+msgid "Bilježenje povijesti"
+msgstr "Historienaufzeichnung"
+
+msgid "Bilježenje u tijeku"
+msgstr "Aufzeichnung läuft"
+
+msgid "Bilježi promjene cijene"
+msgstr "Zeichnet Preisänderungen auf"
 
 msgid "Brisanje podataka nije uspjelo. Pojedinosti su u zapisniku poslužitelja."
 msgstr "Das Löschen der Daten ist fehlgeschlagen. Details finden Sie im Server-Protokoll."
@@ -63,11 +128,17 @@ msgstr "Das Löschen der Daten ist fehlgeschlagen. Details finden Sie im Server-
 msgid "Brisanje podataka…"
 msgstr "Daten werden gelöscht…"
 
+msgid "Briše bazne cijene sa svih proizvoda i varijacija, postavke, javni XML i arhivu, zatim deaktivira dodatak. Ovo se ne može poništiti."
+msgstr "Entfernt Basispreise von allen Produkten und Varianten, löscht Einstellungen, öffentliches XML und Archiv und deaktiviert anschließend das Plugin. Dies kann nicht rückgängig gemacht werden."
+
 msgid "Briše ručni cjenik, postavke, javni XML i arhivu, zatim deaktivira dodatak. Ovo se ne može poništiti."
 msgstr "Löscht die manuelle Preisliste, Einstellungen, öffentliches XML und Archiv und deaktiviert anschließend das Plugin. Dies kann nicht rückgängig gemacht werden."
 
-msgid "Briše sidrene cijene sa svih proizvoda i varijacija, postavke, javni XML i arhivu, zatim deaktivira dodatak. Ovo se ne može poništiti."
-msgstr "Entfernt Ankerpreise von allen Produkten und Varianten, löscht Einstellungen, öffentliches XML und Archiv und deaktiviert anschließend das Plugin. Dies kann nicht rückgängig gemacht werden."
+msgid "Brzo kvarljivo"
+msgstr "Schnell verderblich"
+
+msgid "Brzo kvarljivo ima više koraka sniženja. Webshop ne smije postupno snižavati tu robu: %s"
+msgstr "Schnell verderbliche Ware hat mehrere Senkungsstufen. Ein Webshop darf solche Ware nicht schrittweise senken: %s"
 
 msgid "Bulk uvoz"
 msgstr "Massenimport"
@@ -108,29 +179,35 @@ msgstr "Grundpreis (CJM)"
 msgid "Cjenik"
 msgstr "Preisliste"
 
-msgid "Cjenik - sidrena cijena"
-msgstr "Preisliste – Ankerpreis"
+msgid "Cjenik - bazna cijena"
+msgstr "Preisliste - Basispreis"
 
 msgid "Cjenik je objavljen po poslovnici."
 msgstr "Die Preisliste wird pro Filiale veröffentlicht."
 
+msgid "Cjenik je osvježen (HTML i javne datoteke na fiksnoj adresi). Sadržaj cijena nije promijenjen, pa arhiva nije dopunjena — to je u skladu s pravilima o baznoj cijeni."
+msgstr "Die Preisliste wurde aktualisiert (HTML und öffentliche Dateien unter der festen Adresse). Der Preisinhalt hat sich nicht geändert, daher wurde das Archiv nicht ergänzt - das entspricht den Regeln zum Basispreis."
+
 msgid "Cjenik je prazan."
 msgstr "Die Preisliste ist leer."
-
-msgid "Cjenik objavljenih proizvoda i varijacija dostupan je javno na fiksnoj adresi (XML ili CSV). Dnevni cron nakon 00:00 regenerira datoteku i sprema je u 30-dnevnu arhivu pod službenim nazivom, da bude dostupna prije 08:00. Oblik, adresa, oznaka i broj pohrane webshopa unose se na kartici Poslovnice. Uz cijene se uvijek izvoze barkod (GTIN/UPC/EAN/ISBN) i dostupno/nedostupno prema zalihi."
-msgstr "Die Preisliste veröffentlichter Produkte und Varianten ist öffentlich unter einer festen Adresse verfügbar (XML oder CSV). Der tägliche Cron nach 00:00 Uhr regeneriert die Datei und speichert sie im 30-Tage-Archiv unter dem offiziellen Namen, damit sie vor 08:00 Uhr verfügbar ist. Form, Adresse, Kennzeichnung und Speichernummer des Webshops werden auf der Registerkarte Filialen eingegeben. Zu den Preisen werden stets Barcode (GTIN/UPC/EAN/ISBN) und verfügbar/nicht verfügbar gemäß Bestand exportiert."
 
 msgid "Cjenik poslovnice nije uključen."
 msgstr "Die Filial-Preisliste ist nicht aktiviert."
 
+msgid "Cjenik robe i cjenik usluga objavljuju se na fiksnim adresama (XML ili CSV). Jedna datoteka po danu: isti dan je prepisuje, novi dan arhivira prethodnu. Zamijenjena datoteka ostaje u arhivi 15 dana. OIB, razred prodajnog mjesta, adresa, oznaka i broj pohrane unose se na kartici Poslovnice."
+msgstr "Warenpreisliste und Dienstleistungspreisliste werden unter festen Adressen veröffentlicht (XML oder CSV). Eine Datei pro Tag: Am selben Tag wird sie überschrieben, ein neuer Tag archiviert die vorherige. Eine ersetzte Datei bleibt 15 Tage im Archiv. Steuernummer, Klasse der Verkaufsstelle, Adresse, Kennzeichen und Speichernummer werden im Tab Filialen eingegeben."
+
 msgid "Cjenik se priprema. Osvježite stranicu za nekoliko minuta."
 msgstr "Die Preisliste wird vorbereitet. Aktualisieren Sie die Seite in einigen Minuten."
 
-msgid "DISABLE_WP_CRON je uključen, pa 00:05 pokreće system cron koji zove wp-cron.php."
-msgstr "DISABLE_WP_CRON ist aktiviert; um 00:05 Uhr startet der System-Cron, der wp-cron.php aufruft."
+msgid "DISABLE_WP_CRON je uključen, pa provjeru u 10:00 pokreće system cron koji zove wp-cron.php."
+msgstr "DISABLE_WP_CRON ist aktiviert, daher wird die Prüfung um 10:00 von einem System-Cron ausgeführt, der wp-cron.php aufruft."
 
 msgid "Datoteka je prazna."
 msgstr "Die Datei ist leer."
+
+msgid "Datoteka je spremljena, ali nije ušao nijedan proizvod (count 0). Provjerite ima li objavljenih (publish) proizvoda u WooCommerceu i regenerirajte nakon ažuriranja plugina."
+msgstr "Die Datei wurde gespeichert, aber es wurde kein Produkt aufgenommen (count 0). Prüfen Sie, ob es veröffentlichte Produkte in WooCommerce gibt, und generieren Sie nach dem Plugin-Update neu."
 
 msgid "Datoteka je veća od 20 MB."
 msgstr "Die Datei ist größer als 20 MB."
@@ -138,23 +215,26 @@ msgstr "Die Datei ist größer als 20 MB."
 msgid "Datoteka još nije generirana. Kliknite gumb ili otvorite javnu adresu - cjenik će se tada stvoriti."
 msgstr "Die Datei wurde noch nicht generiert. Klicken Sie auf die Schaltfläche oder öffnen Sie die öffentliche Adresse – dann wird die Preisliste erstellt."
 
+msgid "Datoteka nije obrisana."
+msgstr "Die Datei wurde nicht gelöscht."
+
+msgid "Datoteka nije u arhivi."
+msgstr "Die Datei ist nicht im Archiv."
+
 msgid "Datoteka nije valjana."
 msgstr "Die Datei ist ungültig."
 
-msgid "Datum sidrene"
-msgstr "Ankerpreis-Datum"
+msgid "Datum bazne cijene"
+msgstr "Datum des Basispreises"
 
 msgid "Developed by <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Jure Zadravec / MJDD</a>"
 msgstr "Entwickelt von <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Jure Zadravec / MJDD</a>"
 
-msgid "Dnevni cjenici (XML ili CSV), najviše 30 datoteka po poslovnici."
-msgstr "Tägliche Preislisten (XML oder CSV), höchstens 30 Dateien pro Filiale."
+msgid "Dnevni cjenici (XML ili CSV), jedna datoteka po danu."
+msgstr "Tägliche Preislisten (XML oder CSV), eine Datei pro Tag."
 
-msgid "Dnevni cjenici (XML ili CSV), najviše 30 zadnjih datoteka."
-msgstr "Tägliche Preislisten (XML oder CSV), höchstens die letzten 30 Dateien."
-
-msgid "Dnevno generiranje u 00:05 ovisi o WordPress cronu. On se pokreće tek pri sljedećem zahtjevu koji učita PHP, pa na trgovini s malo prometa ili iza cachea cijele stranice feed može zakasniti nakon 08:00. U wp-config.php postavite DISABLE_WP_CRON na true i iz system crona svakih 5 do 15 minuta pozovite wp-cron.php."
-msgstr "Die tägliche Generierung um 00:05 Uhr hängt vom WordPress-Cron ab. Er startet erst bei der nächsten Anfrage, die PHP lädt; bei wenig Traffic oder Full-Page-Cache kann der Feed nach 08:00 Uhr verzögert sein. Setzen Sie in wp-config.php DISABLE_WP_CRON auf true und rufen Sie wp-cron.php aus dem System-Cron alle 5 bis 15 Minuten auf."
+msgid "Do"
+msgstr "Bis"
 
 msgid "Dodaj poslovnicu"
 msgstr "Filiale hinzufügen"
@@ -171,8 +251,11 @@ msgstr "Eintrag hinzufügen"
 msgid "Dodaje se u prefix: Cijena za kg/l"
 msgstr "Wird dem Präfix hinzugefügt: Preis für kg/l"
 
-msgid "Dodatak automatski prikazuje sidrene cijene ispod aktualnih cijena. Ako je isključeno, koristite shortcode [sidrena-cijena] ili [sidrena-cijena id=\"x\"] za prikaz van loopova. Za samo jedan iznos dodajte prikaz=\"redovna\", prikaz=\"akcijska\" ili prikaz=\"sidrena\"."
-msgstr "Das Plugin zeigt Ankerpreise automatisch unter den aktuellen Preisen an. Wenn deaktiviert, verwenden Sie den Shortcode [sidrena-cijena] oder [sidrena-cijena id=\"x\"] zur Anzeige außerhalb von Loops. Für nur einen Betrag fügen Sie prikaz=\"redovna\", prikaz=\"akcijska\" oder prikaz=\"sidrena\" hinzu."
+msgid "Dodatak automatski prikazuje bazne cijene ispod aktualnih cijena. Ako je isključeno, koristite shortcode [sidrena-cijena] ili [bazna-cijena] (i s id=\"x\") za prikaz van loopova. Za samo jedan iznos dodajte prikaz=\"redovna\", prikaz=\"akcijska\", prikaz=\"sidrena\" ili prikaz=\"bazna\"."
+msgstr "Das Plugin zeigt Basispreise automatisch unter den aktuellen Preisen an. Wenn dies ausgeschaltet ist, verwenden Sie den Shortcode [sidrena-cijena] oder [bazna-cijena] (auch mit id=\"x\") für die Anzeige außerhalb der Loops. Für nur einen Betrag fügen Sie prikaz=\"redovna\", prikaz=\"akcijska\", prikaz=\"sidrena\" oder prikaz=\"bazna\" hinzu."
+
+msgid "Dodatak prikazuje najnižu cijenu u zadnjih 30 dana ispod cijene tijekom sniženja, kad povijest to dokazuje. Ako je isključeno, koristite shortcode [sidrena-najniza-cijena] ili [sidrena_najniza_cijena]. id je proizvod ili varijacija (prazno = aktualni proizvod). prikaz=\"iznos\" ispisuje samo iznos, label=\"\" mijenja natpis za taj ispis. Ista postavka je i u kartici Najniža cijena (30 dana)."
+msgstr "Das Plugin zeigt den niedrigsten Preis der letzten 30 Tage unter dem Preis während einer Senkung an, sofern die Historie ihn belegt. Wenn dies ausgeschaltet ist, verwenden Sie den Shortcode [sidrena-najniza-cijena] oder [sidrena_najniza_cijena]. id ist das Produkt oder die Variante (leer = aktuelles Produkt). prikaz=\"iznos\" gibt nur den Betrag aus, label=\"\" ändert die Beschriftung für diese Ausgabe. Dieselbe Einstellung gibt es auch im Tab Niedrigster Preis (30 Tage)."
 
 msgid "Dodatne poslovnice"
 msgstr "Weitere Filialen"
@@ -180,8 +263,11 @@ msgstr "Weitere Filialen"
 msgid "Dodatne stavke"
 msgstr "Zusätzliche Einträge"
 
-msgid "Dok je akcijska cijena aktivna, javni cjenik upisuje akcija. Ovdje upišite drugi naziv (rasprodaja, sezonsko sniženje) ako treba. Prazno polje znači akcija. Bez aktivne akcijske cijene se ne objavljuje."
-msgstr "Solange ein Aktionspreis aktiv ist, schreibt die öffentliche Preisliste Aktion. Tragen Sie hier einen anderen Namen ein (Ausverkauf, Saisonrabatt), falls nötig. Ein leeres Feld bedeutet Aktion. Ohne aktiven Aktionspreis wird nichts veröffentlicht."
+msgid "Dok je akcijska cijena aktivna, javni cjenik u stupcu poseban oblik upisuje DA. Ovdje upišite naziv za HTML tablicu. Bez aktivne akcijske cijene stupac je NE."
+msgstr "Solange ein Aktionspreis aktiv ist, trägt die öffentliche Preisliste in der Spalte Sonderform JA ein. Geben Sie hier die Bezeichnung für die HTML-Tabelle ein. Ohne aktiven Aktionspreis lautet die Spalte NEIN."
+
+msgid "Dok je isključeno, izlog se ne mijenja. Redak se ispisuje samo kad je referenca izračunata, potvrđena ili je riječ o brzo kvarljivoj robi."
+msgstr "Solange dies ausgeschaltet ist, ändert sich der Shop nicht. Die Zeile wird nur angezeigt, wenn der Referenzpreis berechnet, bestätigt oder die Ware schnell verderblich ist."
 
 msgid "Dopušteni su samo CSV i XML."
 msgstr "Nur CSV und XML sind erlaubt."
@@ -201,6 +287,21 @@ msgstr "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
 msgid "Dupliciraj"
 msgstr "Duplizieren"
 
+msgid "Dvije linije najniže cijene: Sidrena i %s. Isključite prikaz najniže cijene u drugom dodatku."
+msgstr "Zwei Niedrigstpreis-Zeilen: Sidrena und %s. Schalten Sie die Niedrigstpreis-Anzeige im anderen Plugin aus."
+
+msgid "E-mail adresa"
+msgstr "E-Mail-Adresse"
+
+msgid "E-mail nije poslan. Prijava nije spremljena."
+msgstr "Die E-Mail wurde nicht gesendet. Die Anmeldung wurde nicht gespeichert."
+
+msgid "Epizoda traje 30 dana. Provjeriti s pravnikom/inspekcijom."
+msgstr "Die Episode dauert 30 Tage. Mit Rechtsanwalt/Inspektion klären."
+
+msgid "Fizička osoba (matični broj)"
+msgstr "Natürliche Person (Personenkennzahl)"
+
 msgid "Format"
 msgstr "Format"
 
@@ -213,11 +314,32 @@ msgstr "Exportformat"
 msgid "Generiraj javni cjenik"
 msgstr "Öffentliche Preisliste generieren"
 
+msgid "Generiranje je stalo. Osvježite stranicu — nastavlja se od istog mjesta."
+msgstr "Die Generierung wurde angehalten. Aktualisieren Sie die Seite - sie wird an derselben Stelle fortgesetzt."
+
+msgid "Generiranje je već u tijeku (red čekanja ili drugi zahtjev). Pričekajte oko minute pa pokušajte ponovno."
+msgstr "Die Generierung läuft bereits (Warteschlange oder andere Anfrage). Warten Sie etwa eine Minute und versuchen Sie es erneut."
+
 msgid "Gotovo. Prazna polja su popunjena današnjim datumom."
 msgstr "Fertig. Leere Felder wurden mit dem heutigen Datum ausgefüllt."
 
 msgid "Gotovo. Prazna polja su popunjena."
 msgstr "Fertig. Leere Felder wurden ausgefüllt."
+
+msgid "Gotovo. Upisano %d stavki (s današnjim datumom gdje je bilo prazno)."
+msgstr "Fertig. %d Einträge geschrieben (mit dem heutigen Datum, wo es leer war)."
+
+msgid "Gotovo. Upisano %d stavki."
+msgstr "Fertig. %d Einträge geschrieben."
+
+msgid "Greška baze podataka: %s"
+msgstr "Datenbankfehler: %s"
+
+msgid "Gumb Generiraj javni cjenik ide u kratkim koracima, s trakom napretka. Osvježenje stranice nastavlja isti posao. Trenutni javni cjenik ulazi u arhivu. Nova stavka s novim brojem pohrane nastaje samo kad se promijene cijene ili sadržaj."
+msgstr "Die Schaltfläche Öffentliche Preisliste generieren arbeitet in kurzen Schritten mit Fortschrittsbalken. Eine Aktualisierung der Seite setzt denselben Auftrag fort. Die aktuelle öffentliche Preisliste wandert ins Archiv. Ein neuer Eintrag mit neuer Speichernummer entsteht nur, wenn sich Preise oder Inhalt ändern."
+
+msgid "Gumb Uključi prikaz pojavljuje se kad barem jedan proizvod ima pokrivenost od 30 dana."
+msgstr "Die Schaltfläche Anzeige einschalten erscheint, sobald mindestens ein Produkt 30 Tage abgedeckt ist."
 
 msgid "HTML cjenik"
 msgstr "HTML-Preisliste"
@@ -225,8 +347,14 @@ msgstr "HTML-Preisliste"
 msgid "HTML cjenik nije mogao biti spremljen."
 msgstr "Die HTML-Preisliste konnte nicht gespeichert werden."
 
+msgid "HTML stranice"
+msgstr "HTML-Seiten"
+
 msgid "HTML:"
 msgstr "HTML:"
+
+msgid "Hvala. Prijava na newsletter je zaprimljena."
+msgstr "Danke. Ihre Newsletter-Anmeldung ist eingegangen."
 
 msgid "ID"
 msgstr "ID"
@@ -237,20 +365,50 @@ msgstr "Interne Kennzeichnung, z. B. P-01 oder 001. Der Bindestrich bleibt. Geht
 msgid "Interna oznaka, npr. WEB ili 001. Crtica ostaje."
 msgstr "Interne Kennzeichnung, z. B. WEB oder 001. Der Bindestrich bleibt."
 
+msgid "Isključeno zaustavlja nove zapise. Postojeća povijest ostaje."
+msgstr "Ausgeschaltet stoppt neue Einträge. Die vorhandene Historie bleibt erhalten."
+
+msgid "Isključi"
+msgstr "Ausschalten"
+
+msgid "Isključi iz javnog cjenika"
+msgstr "Aus der öffentlichen Preisliste ausschließen"
+
+msgid "Ispred bazne cijene"
+msgstr "Vor dem Basispreis"
+
+msgid "Isti cjenik vrijedi za sva prodajna mjesta. Zasebna datoteka poslovnice nije objavljena."
+msgstr "Dieselbe Preisliste gilt für alle Verkaufsstellen. Eine eigene Filialdatei wird nicht veröffentlicht."
+
+msgid "Isti cjenik za sva prodajna mjesta"
+msgstr "Dieselbe Preisliste für alle Verkaufsstellen"
+
 msgid "Isti oblik kao redovna cijena. Objavljuje se uz maloprodajnu cijenu. Prazno ako nije primjenjivo."
 msgstr "Gleiche Form wie der reguläre Preis. Wird neben dem Verkaufspreis veröffentlicht. Leer, wenn nicht zutreffend."
+
+msgid "Isti prekidač je i u kartici Postavke."
+msgstr "Derselbe Schalter befindet sich auch im Tab Einstellungen."
+
+msgid "Iza bazne cijene"
+msgstr "Nach dem Basispreis"
 
 msgid "Izvezi cjenik"
 msgstr "Preisliste exportieren"
 
-msgid "Izvezi proizvode bez sidrene cijene"
-msgstr "Produkte ohne Ankerpreis exportieren"
+msgid "Izvezi proizvode bez bazne cijene"
+msgstr "Produkte ohne Basispreis exportieren"
+
+msgid "Izvor"
+msgstr "Quelle"
+
+msgid "Izvor upita: %s"
+msgstr "Abfragequelle: %s"
 
 msgid "Izvoz cjenika"
 msgstr "Preislisten-Export"
 
-msgid "Izvoz cjenika je isti javni CSV ili XML: vrsta, datum, maloprodajna cijena, marka, naziv posebnog oblika, jedinica mjere, cijena jedinice mjere, sidrena cijena, barkod i dostupnost. Uključeni su samo objavljeni proizvodi. Varijacije su zasebni redovi, a dodatne stavke idu na kraj. Izvoz bez sidrene cijene ostaje interni popis (naziv, SKU, redovna, akcijska i sidrena cijena)."
-msgstr "Der Preislisten-Export ist dieselbe öffentliche CSV oder XML: Art, Datum, Verkaufspreis, Marke, Name des Sonderverkaufsformats, Maßeinheit, Grundpreis, Ankerpreis, Barcode und Verfügbarkeit. Enthalten sind nur veröffentlichte Produkte. Varianten sind separate Zeilen, zusätzliche Einträge stehen am Ende. Der Export ohne Ankerpreis bleibt eine interne Liste (Name, SKU, regulär, Aktions- und Ankerpreis)."
+msgid "Izvoz cjenika je isti javni CSV ili XML: vrsta, datum, maloprodajna cijena, marka, naziv posebnog oblika, jedinica mjere, cijena jedinice mjere, bazna cijena, barkod i dostupnost. Uključeni su samo objavljeni proizvodi. Varijacije su zasebni redovi, a dodatne stavke idu na kraj. Izvoz bez bazne cijene ostaje interni popis (naziv, SKU, redovna, akcijska i bazna cijena)."
+msgstr "Der Preislisten-Export ist dieselbe öffentliche CSV oder XML: Art, Datum, Verkaufspreis, Marke, Name des Sonderverkaufsformats, Maßeinheit, Grundpreis, Basispreis, Barcode und Verfügbarkeit. Enthalten sind nur veröffentlichte Produkte. Varianten sind separate Zeilen, zusätzliche Einträge stehen am Ende. Der Export ohne Basispreis bleibt eine interne Liste (Name, SKU, regulär, Aktions- und Basispreis)."
 
 msgid "Javni cjenici poslovnica su generirani."
 msgstr "Öffentliche Filial-Preislisten wurden generiert."
@@ -264,8 +422,8 @@ msgstr "Öffentliche Preisliste (XML/CSV)"
 msgid "Javni cjenik je generiran."
 msgstr "Die öffentliche Preisliste wurde generiert."
 
-msgid "Javni cjenik još ne postoji."
-msgstr "Die öffentliche Preisliste existiert noch nicht."
+msgid "Javni cjenik je generiran. Stavki: %d."
+msgstr "Die öffentliche Preisliste wurde generiert. Einträge: %d."
 
 msgid "Javni cjenik još nije generiran."
 msgstr "Die öffentliche Preisliste wurde noch nicht generiert."
@@ -282,11 +440,14 @@ msgstr "Die öffentliche Preisliste konnte nicht generiert werden. Prüfen Sie d
 msgid "Javni cjenik nije mogao biti spremljen."
 msgstr "Die öffentliche Preisliste konnte nicht gespeichert werden."
 
+msgid "Javni cjenik nije objavljen."
+msgstr "Die öffentliche Preisliste ist nicht veröffentlicht."
+
 msgid "Javni cjenik se već generira."
 msgstr "Die öffentliche Preisliste wird bereits generiert."
 
-msgid "Javni cjenik webshopa: /sidrena-cijena.xml (ili .csv). Svi objavljeni proizvodi i ručni retci bez oznake poslovnice."
-msgstr "Öffentliche Preisliste des Webshops: /sidrena-cijena.xml (oder .csv). Alle veröffentlichten Produkte und manuelle Zeilen ohne Filialkennzeichnung."
+msgid "Javni cjenik webshopa: /sidrena-cijena-robe.xml i /sidrena-cijena-usluge.xml. /sidrena-cijena.xml ostaje alias."
+msgstr "Öffentliche Preisliste des Webshops: /sidrena-cijena-robe.xml und /sidrena-cijena-usluge.xml. /sidrena-cijena.xml bleibt als Alias."
 
 msgid "Jedinica mjere"
 msgstr "Maßeinheit"
@@ -294,8 +455,8 @@ msgstr "Maßeinheit"
 msgid "Jedinica u javnom cjeniku, npr. kg, l ili kom. Prazno ako proizvod nema cijenu za jedinicu mjere."
 msgstr "Einheit in der öffentlichen Preisliste, z. B. kg, l oder Stk. Leer, wenn das Produkt keinen Grundpreis hat."
 
-msgid "Kad je uključeno, uz sidrenu cijenu pojavljuje se CJM: na Woo proizvodu i varijaciji, i na svakom retku kartice Proizvodi ili Dodatne stavke. Uključite ga na retku i upišite nastavak (npr. \"za kg/l\") pa se prikazuje \"Cijena za kg/l (10.09.2026.)\". Ista mjerna jedinica ide u javni XML/CSV i u HTML tablicu."
-msgstr "Wenn aktiviert, erscheint neben dem Ankerpreis der Grundpreis: beim Woo-Produkt und der Variante sowie in jeder Zeile der Registerkarten Produkte oder Zusätzliche Einträge. Aktivieren Sie ihn in der Zeile und tragen Sie den Zusatz ein (z. B. \"für kg/l\"), dann wird \"Preis für kg/l (10.09.2026.)\" angezeigt. Dieselbe Maßeinheit geht in öffentliches XML/CSV und in die HTML-Tabelle."
+msgid "Kad je uključeno, uz baznu cijenu pojavljuje se CJM: na Woo proizvodu i varijaciji, i na svakom retku kartice Proizvodi ili Dodatne stavke. Uključite ga na retku i upišite nastavak (npr. \"za kg/l\") pa se prikazuje \"Cijena za kg/l (10.09.2026.)\". Ista mjerna jedinica ide u javni XML/CSV i u HTML tablicu."
+msgstr "Wenn dies eingeschaltet ist, erscheint neben dem Basispreis ein Einheitspreis (CJM): am Woo-Produkt und der Variante sowie in jeder Zeile der Karte Produkte oder Zusätzliche Positionen. Schalten Sie ihn in der Zeile ein und geben Sie eine Ergänzung ein (z. B. \"za kg/l\"), dann wird \"Cijena za kg/l (10.09.2026.)\" angezeigt. Dieselbe Maßeinheit kommt in das öffentliche XML/CSV und in die HTML-Tabelle."
 
 msgid "Kako je napisano, npr. prodavaonica, webshop ili servis."
 msgstr "Wie eingegeben, z. B. Verkaufsstelle, Webshop oder Service."
@@ -318,8 +479,29 @@ msgstr "Wird verwendet, wenn das Produkt keinen Begriff in der Taxonomie hat und
 msgid "Koristi se u odabranom formatu na izlogu. Za FMCG (hrana, piće, kozmetika…) na proizvodu upišite 02.05.2025."
 msgstr "Wird im gewählten Format im Schaufenster verwendet. Für FMCG (Lebensmittel, Getränke, Kosmetik …) tragen Sie am Produkt 02.05.2025 ein."
 
+msgid "Košarica je zadano isključena. E-pošta ostaje bez retka."
+msgstr "Der Warenkorb ist standardmäßig ausgeschaltet. E-Mails bleiben ohne die Zeile."
+
+msgid "Krajnji rok uporabe"
+msgstr "Verbrauchsdatum"
+
+msgid "Krajnji rok uporabe: %s"
+msgstr "Verbrauchsdatum: %s"
+
 msgid "Kriteriji"
 msgstr "Kriterien"
+
+msgid "Lista proizvoda"
+msgstr "Produktliste"
+
+msgid "Lowest Price (Igor)"
+msgstr "Lowest Price (Igor)"
+
+msgid "Lowest Price (Igor) / Borko 2.x — price_history"
+msgstr "Lowest Price (Igor) / Borko 2.x — price_history"
+
+msgid "MJDD Sidrena cijena"
+msgstr "MJDD Sidrena cijena"
 
 msgid "Maloprodajna cijena"
 msgstr "Verkaufspreis"
@@ -342,11 +524,47 @@ msgstr "Ändert nur den aktuellen öffentlichen Link und neue Generierungen. Dat
 msgid "Mjerna jedinica"
 msgstr "Maßeinheit"
 
-msgid "Na prelazak miša preko sidrene cijene."
-msgstr "Beim Überfahren des Ankerpreises mit der Maus."
+msgid "Mjesta prikaza"
+msgstr "Anzeigeorte"
 
-msgid "Nacrti pravilnika o baznoj cijeni i o objavi cjenika u savjetovanju su do 13. studenoga 2026. Sljedeća inačica, nakon objave u Narodnim novinama, dodaje neto količinu, stupac bazna_cijena, iznimke i objavu cjenika samo kad se cijena promijeni. Do tada ostaje dnevno generiranje nakon 00:05 i obnova datoteke oko minute nakon promjene cijene, akcije ili zalihe."
-msgstr "Entwürfe der Verordnungen zum Basispreis und zur Preislistenveröffentlichung sind bis 13. November 2026 in der Konsultation. Die nächste Version fügt nach Veröffentlichung im Amtsblatt Nettomenge, Spalte bazna_cijena, Ausnahmen und Preislistenveröffentlichung nur bei Preisänderung hinzu. Bis dahin bleibt tägliche Generierung nach 00:05 Uhr und Aktualisierung der Datei etwa eine Minute nach Änderung von Preis, Aktion oder Bestand."
+msgid "Na izlogu: aktualna cijena, zatim bazna, zatim najniža — ili najniža ispred bazne."
+msgstr "Im Shop: aktueller Preis, dann Basispreis, dann niedrigster Preis - oder niedrigster Preis vor dem Basispreis."
+
+msgid "Na prelazak miša preko bazne cijene."
+msgstr "Beim Überfahren des Basispreises mit der Maus."
+
+msgid "Najmanje 60 dana. Zadano je 400."
+msgstr "Mindestens 60 Tage. Standard ist 400."
+
+msgid "Najniža cijena (30 dana)"
+msgstr "Niedrigster Preis (30 Tage)"
+
+msgid "Najniža cijena (Media X 2.x)"
+msgstr "Niedrigster Preis (Media X 2.x)"
+
+msgid "Najniža cijena u 30 dana"
+msgstr "Niedrigster Preis in 30 Tagen"
+
+msgid "Najniža cijena u zadnjih 30 dana"
+msgstr "Niedrigster Preis der letzten 30 Tage"
+
+msgid "Najniža cijena u zadnjih 30 dana vodi se na svakoj varijaciji."
+msgstr "Der niedrigste Preis der letzten 30 Tage wird für jede Variante geführt."
+
+msgid "Najniža cijena u zadnjih 30 dana:"
+msgstr "Niedrigster Preis der letzten 30 Tage:"
+
+msgid "Naslov stranice arhive"
+msgstr "Titel der Archivseite"
+
+msgid "Naslov stranice cjenika"
+msgstr "Titel der Preislistenseite"
+
+msgid "Naslovi i URL-ovi javne HTML stranice cjenika i arhive. Prazan naslov koristi zadani tekst plugina. Prazan slug koristi zadani put."
+msgstr "Titel und URLs der öffentlichen HTML-Preislisten- und Archivseiten. Ein leerer Titel verwendet den Standardtext des Plugins. Ein leerer Slug verwendet den Standardpfad."
+
+msgid "Natpis"
+msgstr "Beschriftung"
 
 msgid "Natpis uz cijenu je „%1$s”. Kupac ga može zamijeniti s cijenom koju plaća. Zakonski naziv je bazna cijena. Predloženi natpis: %2$s."
 msgstr "Die Beschriftung neben dem Preis lautet „%1$s“. Der Kunde kann sie durch den Preis ersetzen, den er zahlt. Der gesetzliche Name ist Basispreis. Vorgeschlagene Beschriftung: %2$s."
@@ -360,20 +578,89 @@ msgstr "Name"
 msgid "Naziv posebnog oblika prodaje"
 msgstr "Name des Sonderverkaufsformats"
 
+msgid "Ne prikazuj više"
+msgstr "Nicht mehr anzeigen"
+
 msgid "Ne uvozi"
 msgstr "Nicht importieren"
 
 msgid "Nedostupno"
 msgstr "Nicht verfügbar"
 
+msgid "Nema"
+msgstr "Keine"
+
+msgid "Nema aktivnog sniženja."
+msgstr "Keine aktive Senkung."
+
+msgid "Nema dodatnih upozorenja."
+msgstr "Keine weiteren Warnungen."
+
+msgid "Nema povijesti cijena."
+msgstr "Keine Preishistorie."
+
 msgid "Nema proizvoda koji odgovaraju pretrazi."
 msgstr "Keine Produkte entsprechen der Suche."
+
+msgid "Nema proizvoda za provjeru."
+msgstr "Keine Produkte zu prüfen."
+
+msgid "Nema zapisa"
+msgstr "Keine Einträge"
+
+msgid "Nema zapisa u povijesti."
+msgstr "Keine Einträge in der Historie."
 
 msgid "Nemate dozvolu za uvoz."
 msgstr "Sie haben keine Berechtigung zum Import."
 
+msgid "Nemate ovlasti."
+msgstr "Sie haben keine Berechtigung."
+
+msgid "Neoznačeno sniženje"
+msgstr "Nicht gekennzeichnete Senkung"
+
+msgid "Neto količina"
+msgstr "Nettomenge"
+
+msgid "Nije objavljen"
+msgstr "Nicht veröffentlicht"
+
+msgid "Nije pronađeno"
+msgstr "Nicht gefunden"
+
+msgid "Nijedan redak nije spremljen. Za svaku stavku upišite naziv, redovnu i baznu cijenu."
+msgstr "Es wurde keine Zeile gespeichert. Geben Sie für jeden Eintrag Name, regulären Preis und Basispreis ein."
+
 msgid "Nijedna poslovnica nema dodane proizvode. Dodajte proizvode na kartici Poslovnice."
 msgstr "Keine Filiale hat hinzugefügte Produkte. Fügen Sie Produkte auf der Registerkarte Filialen hinzu."
+
+msgid "Nijedna stavka nije upisana, a u bazi još nedostaje bazna cijena na %1$d stavki. Brži SQL put: %2$s. Ako i dalje piše 0, provjerite ima li proizvoda redovnu cijenu u WooCommerceu."
+msgstr "Es wurde kein Eintrag geschrieben, und in der Datenbank fehlt bei %1$d Einträgen noch der Basispreis. Schnellerer SQL-Weg: %2$s. Wenn weiterhin 0 angezeigt wird, prüfen Sie, ob die Produkte in WooCommerce einen regulären Preis haben."
+
+msgid "Novosti, savjeti za WooCommerce i zakonske promjene."
+msgstr "Neuigkeiten, WooCommerce-Tipps und rechtliche Änderungen."
+
+msgid "OIB ili matični broj"
+msgstr "Steuernummer oder Personenkennzahl"
+
+msgid "Objavljen"
+msgstr "Veröffentlicht"
+
+msgid "Objavljen %s."
+msgstr "Veröffentlicht %s."
+
+msgid "Objavljen danas u %s."
+msgstr "Heute um %s veröffentlicht."
+
+msgid "Objavljen jučer u %s."
+msgstr "Gestern um %s veröffentlicht."
+
+msgid "Objavljeni roditelji u bazi (SQL): %d"
+msgstr "Veröffentlichte Eltern in der Datenbank (SQL): %d"
+
+msgid "Oblik prodaje"
+msgstr "Verkaufsform"
 
 msgid "Oblik prodajnog objekta"
 msgstr "Art des Verkaufsorts"
@@ -390,8 +677,29 @@ msgstr "Verarbeitung…"
 msgid "Obrada… %1$s / %2$s"
 msgstr "Verarbeitung… %1$s / %2$s"
 
+msgid "Obrisati ovu datoteku iz arhive?"
+msgstr "Diese Datei aus dem Archiv löschen?"
+
+msgid "Obrisati sve datoteke iz arhive? Važeći javni cjenik ostaje. Radnja se ne može poništiti."
+msgstr "Alle Dateien aus dem Archiv löschen? Die gültige öffentliche Preisliste bleibt erhalten. Dies kann nicht rückgängig gemacht werden."
+
+msgid "Obriši"
+msgstr "Löschen"
+
+msgid "Obriši datoteku"
+msgstr "Datei löschen"
+
+msgid "Obriši sve"
+msgstr "Alle löschen"
+
 msgid "Obriši sve podatke i deaktiviraj"
 msgstr "Alle Daten löschen und deaktivieren"
+
+msgid "Ocijeni plugin"
+msgstr "Plugin bewerten"
+
+msgid "Od"
+msgstr "Von"
 
 msgid "Odaberite CSV ili XML"
 msgstr "CSV oder XML auswählen"
@@ -408,6 +716,9 @@ msgstr "Filiale auswählen"
 msgid "Odaberite poslovnicu u koju se uvozi."
 msgstr "Wählen Sie die Filiale, in die importiert wird."
 
+msgid "Odaberite poslovnicu:"
+msgstr "Wählen Sie eine Filiale:"
+
 msgid "Odaberite stupac za SKU ili ID."
 msgstr "Spalte für SKU oder ID auswählen."
 
@@ -423,14 +734,23 @@ msgstr "Die ausgewählte ID-Spalte existiert nicht in der Datei."
 msgid "Odabrani SKU stupac ne postoji u datoteci."
 msgstr "Die ausgewählte SKU-Spalte existiert nicht in der Datei."
 
-msgid "Omogući mjernu jedinicu uz sidrenu cijenu"
-msgstr "Maßeinheit neben Ankerpreis aktivieren"
+msgid "Odustani"
+msgstr "Abbrechen"
 
-msgid "Ostavi prazno za zadani datum iz postavki. Za hranu, piće, kozmetiku i kućanstvo: 02.05.2025."
-msgstr "Leer lassen für das Standarddatum aus den Einstellungen. Für Lebensmittel, Getränke, Kosmetik und Haushalt: 02.05.2025."
+msgid "Omogući mjernu jedinicu uz baznu cijenu"
+msgstr "Maßeinheit neben Basispreis aktivieren"
 
-msgid "Otkriven je %s. Sidrena cijena radi s njim: jedan redak sidrene cijene, između aktualne cijene i retka „Najniža cijena u zadnjih 30 dana“."
-msgstr "Es wurde %s erkannt. Ankerpreis arbeitet damit: eine Zeile Ankerpreis zwischen dem aktuellen Preis und der Zeile „Niedrigster Preis in den letzten 30 Tagen“."
+msgid "Opozovi"
+msgstr "Widerrufen"
+
+msgid "Ostalo"
+msgstr "Sonstiges"
+
+msgid "Ostavi prazno za zadani datum iz postavki. Za hranu, piće, kozmetiku i kućanstvo: 02.05.2025. Ako je taj dan bio na akciji, upišite najnižu cijenu u 30 dana prije akcije. Dodatak je ne računa."
+msgstr "Leer lassen für das Standarddatum aus den Einstellungen. Für Lebensmittel, Getränke, Kosmetik und Haushaltswaren: 02.05.2025. Wenn dieser Tag in einer Aktion lag, geben Sie den niedrigsten Preis der 30 Tage vor der Aktion ein. Das Plugin berechnet ihn nicht."
+
+msgid "Otkriven je %s. Bazna cijena radi s njim: jedan redak bazne cijene, između aktualne cijene i retka „Najniža cijena u zadnjih 30 dana“."
+msgstr "Es wurde %s erkannt. Basispreis arbeitet damit: eine Zeile Basispreis zwischen dem aktuellen Preis und der Zeile „Niedrigster Preis in den letzten 30 Tagen“."
 
 msgid "Otvori CSV"
 msgstr "CSV öffnen"
@@ -453,11 +773,14 @@ msgstr "Einstellungen öffnen"
 msgid "Ovi retci ispisuju se na dnu HTML cjenika."
 msgstr "Diese Zeilen werden am Ende der HTML-Preisliste ausgegeben."
 
-msgid "Ovo popunjava prazne sidrene cijene trenutnom redovnom cijenom i upisuje današnji datum kao referentni (samo ako datum još nije unesen). Proizvodi koji su postojali na 10.09.2026. trebaju ostati na zadanom datumu. Nastaviti?"
-msgstr "Dies füllt leere Ankerpreise mit dem aktuellen regulären Preis und trägt das heutige Datum als Referenzdatum ein (nur wenn noch kein Datum eingetragen ist). Produkte, die am 10.09.2026 existierten, sollen beim Standarddatum bleiben. Fortfahren?"
+msgid "Ovo je objavljena povijest. Nakon 17. 11. 2026. zadržite datoteke za dane u kojima je obveza vrijedila."
+msgstr "Dies ist die veröffentlichte Historie. Bewahren Sie nach dem 17.11.2026 die Dateien für die Tage auf, an denen die Pflicht galt."
 
-msgid "Ovo će obrisati sve sidrene cijene, ručni cjenik, postavke, javni XML i arhivu, zatim deaktivirati dodatak. Radnja se ne može poništiti. Nastaviti?"
-msgstr "Dies löscht alle Ankerpreise, die manuelle Preisliste, Einstellungen, öffentliches XML und Archiv und deaktiviert anschließend das Plugin. Diese Aktion kann nicht rückgängig gemacht werden. Fortfahren?"
+msgid "Ovo popunjava prazne bazne cijene trenutnom redovnom cijenom i upisuje današnji datum kao referentni (samo ako datum još nije unesen). Proizvodi koji su postojali na 10.09.2026. trebaju ostati na zadanom datumu. Nastaviti?"
+msgstr "Dies füllt leere Basispreise mit dem aktuellen regulären Preis und trägt das heutige Datum als Referenzdatum ein (nur wenn noch kein Datum eingetragen ist). Produkte, die am 10.09.2026 existierten, sollen beim Standarddatum bleiben. Fortfahren?"
+
+msgid "Ovo će obrisati sve bazne cijene, ručni cjenik, postavke, javni XML i arhivu, zatim deaktivirati dodatak. Radnja se ne može poništiti. Nastaviti?"
+msgstr "Dies löscht alle Basispreise, die manuelle Preisliste, Einstellungen, öffentliches XML und Archiv und deaktiviert anschließend das Plugin. Diese Aktion kann nicht rückgängig gemacht werden. Fortfahren?"
 
 msgid "Oznaka prodajnog objekta"
 msgstr "Kennzeichnung des Verkaufsorts"
@@ -471,17 +794,29 @@ msgstr "Plugin-Daten"
 msgid "Pokreni uvoz"
 msgstr "Import starten"
 
+msgid "Pokriveno 30 dana"
+msgstr "30 Tage abgedeckt"
+
+msgid "Pokrivenost od: %s"
+msgstr "Abdeckung ab: %s"
+
+msgid "Pokrivenost ≥ 30 dana (%1$d od %2$d)"
+msgstr "Abdeckung ≥ 30 Tage (%1$d von %2$d)"
+
 msgid "Popuni prazna polja iz redovne cijene"
 msgstr "Leere Felder aus regulärem Preis füllen"
 
-msgid "Popuni prazne sidrene cijene sa današnjim datumom"
-msgstr "Leere Ankerpreise mit heutigem Datum füllen"
+msgid "Popuni prazne bazne cijene sa današnjim datumom"
+msgstr "Leere Basispreise mit heutigem Datum füllen"
 
-msgid "Popuni praznu sidrenu cijenu i datum pri spremanju"
-msgstr "Leeren Ankerpreis und Datum beim Speichern füllen"
+msgid "Popuni praznu baznu cijenu i datum pri spremanju"
+msgstr "Leeren Basispreis und Datum beim Speichern füllen"
 
-msgid "Popunjavanje ide u kratkim koracima, s trakom napretka. Ako poslužitelj prekine zahtjev, dodatak nastavlja sam. Već unesena sidrena cijena se ne prepisuje, pa gumb možete ponovno pritisnuti za preostale artikle. Pojedinačnu cijenu i datum možete i ručno upisati na proizvodu, ispod akcijske cijene."
-msgstr "Das Ausfüllen erfolgt in kurzen Schritten mit Fortschrittsbalken. Bricht der Server die Anfrage ab, setzt das Plugin selbst fort. Bereits eingetragene Ankerpreise werden nicht überschrieben; Sie können die Schaltfläche erneut drücken für verbleibende Artikel. Einzelnen Preis und Datum können Sie auch manuell am Produkt unter dem Aktionspreis eintragen."
+msgid "Popunjavanje ide u kratkim koracima, s trakom napretka. Ako poslužitelj prekine zahtjev, dodatak nastavlja sam. Već unesena bazna cijena se ne prepisuje, pa gumb možete ponovno pritisnuti za preostale artikle. Pojedinačnu cijenu i datum možete i ručno upisati na proizvodu, ispod akcijske cijene."
+msgstr "Das Ausfüllen erfolgt in kurzen Schritten mit Fortschrittsbalken. Bricht der Server die Anfrage ab, setzt das Plugin selbst fort. Bereits eingetragene Basispreise werden nicht überschrieben; Sie können die Schaltfläche erneut drücken für verbleibende Artikel. Einzelnen Preis und Datum können Sie auch manuell am Produkt unter dem Aktionspreis eintragen."
+
+msgid "Popunjavanje je završilo, ali nijedna stavka nije upisana."
+msgstr "Das Auffüllen ist beendet, aber es wurde kein Eintrag geschrieben."
 
 msgid "Popunjavanje praznih polja"
 msgstr "Leere Felder ausfüllen"
@@ -510,6 +845,54 @@ msgstr "Einstellungen"
 msgid "Postavke su spremljene."
 msgstr "Einstellungen wurden gespeichert."
 
+msgid "Potvrda"
+msgstr "Bestätigung"
+
+msgid "Potvrda nije spremljena. Upišite cijenu veću od nule. Vrijedi samo za trenutni početak sniženja."
+msgstr "Die Bestätigung wurde nicht gespeichert. Geben Sie einen Preis größer als null ein. Sie gilt nur für den aktuellen Beginn der Senkung."
+
+msgid "Potvrda vrijedi samo za isti početak sniženja."
+msgstr "Die Bestätigung gilt nur für denselben Beginn der Senkung."
+
+msgid "Potvrdi referentnu cijenu"
+msgstr "Referenzpreis bestätigen"
+
+msgid "Povijest cijena još nije zabilježena."
+msgstr "Die Preishistorie wurde noch nicht aufgezeichnet."
+
+msgid "Povijest cijena se bilježi. Prikaz najniže cijene bit će spreman za %s dana."
+msgstr "Die Preishistorie wird aufgezeichnet. Die Anzeige des niedrigsten Preises ist in %s Tagen bereit."
+
+msgid "Povijest cijena: %1$s od %2$s dana"
+msgstr "Preishistorie: %1$s von %2$s Tagen"
+
+msgid "Povijest ne pokriva cijelih 30 dana prije sniženja."
+msgstr "Die Historie deckt nicht die vollen 30 Tage vor der Senkung ab."
+
+msgid "Povijest pokriva 30 dana."
+msgstr "Die Historie deckt 30 Tage ab."
+
+msgid "Povijest se može uvesti. Dok je prikaz Sidrene isključen, drugi dodatak i dalje ispisuje svoj redak."
+msgstr "Die Historie kann importiert werden. Solange die Sidrena-Anzeige ausgeschaltet ist, gibt das andere Plugin weiterhin seine eigene Zeile aus."
+
+msgid "Početak sniženja"
+msgstr "Beginn der Senkung"
+
+msgid "Početak sniženja: %s"
+msgstr "Beginn der Senkung: %s"
+
+msgid "Početno bilježenje još traje. Gumb Uključi prikaz pojavljuje se kad bilježenje završi i barem jedan proizvod ima pokrivenost od 30 dana."
+msgstr "Die erste Aufzeichnung läuft noch. Die Schaltfläche Anzeige einschalten erscheint, wenn die Aufzeichnung abgeschlossen ist und mindestens ein Produkt 30 Tage abgedeckt ist."
+
+msgid "Pravila privatnosti"
+msgstr "Datenschutzerklärung"
+
+msgid "Pravna osoba (OIB)"
+msgstr "Juristische Person (Steuernummer)"
+
+msgid "Precrtana cijena"
+msgstr "Durchgestrichener Preis"
+
 msgid "Predložak ima zaglavlje, jedan primjer proizvoda i jedan primjer usluge (vrsta, datum, poslovnica)."
 msgstr "Die Vorlage enthält eine Kopfzeile, ein Produktbeispiel und ein Dienstleistungsbeispiel (Art, Datum, Filiale)."
 
@@ -525,8 +908,23 @@ msgstr "Präfix Datum"
 msgid "Pregled"
 msgstr "Vorschau"
 
+msgid "Pregled prije pokretanja: %1$d podobnih stavki (s redovnom cijenom), %2$d već ima baznu cijenu, %3$d još prazno; Woo roditeljskih proizvoda u obradi gumba: %4$d."
+msgstr "Vorschau vor dem Start: %1$d geeignete Einträge (mit regulärem Preis), %2$d haben bereits einen Basispreis, %3$d noch leer; Woo-Elternprodukte in der Verarbeitung der Schaltfläche: %4$d."
+
+msgid "Pregled sniženja obuhvaća %1$d od %2$d otvorenih zapisa (najmanji ID-evi)."
+msgstr "Die Senkungsübersicht umfasst %1$d von %2$d offenen Einträgen (kleinste IDs)."
+
+msgid "Preporučeno uključiti. Zamjenjuje precrtanu redovnu cijenu referentnom i računa postotak od nje. Zadano isključeno, pa nadogradnja ne mijenja izlog. Provjeriti s pravnikom/inspekcijom."
+msgstr "Einschalten empfohlen. Ersetzt den durchgestrichenen regulären Preis durch den Referenzpreis und berechnet den Prozentsatz daraus. Standardmäßig ausgeschaltet, damit ein Update den Shop nicht verändert. Mit Rechtsanwalt/Inspektion klären."
+
 msgid "Prethodna"
 msgstr "Zurück"
+
+msgid "Pretplati se"
+msgstr "Abonnieren"
+
+msgid "Pretplatite se na MJDD newsletter"
+msgstr "Abonnieren Sie den MJDD-Newsletter"
 
 msgid "Pretraži cjenik"
 msgstr "Preisliste durchsuchen"
@@ -537,26 +935,62 @@ msgstr "Name, SKU, Marke oder Barcode suchen…"
 msgid "Preuzmi CSV"
 msgstr "CSV herunterladen"
 
+msgid "Preuzmi CSV cjenik robe"
+msgstr "Waren-Preisliste als CSV herunterladen"
+
+msgid "Preuzmi CSV cjenik usluga"
+msgstr "Dienstleistungs-Preisliste als CSV herunterladen"
+
 msgid "Preuzmi CSV predložak"
 msgstr "CSV-Vorlage herunterladen"
 
 msgid "Preuzmi XML"
 msgstr "XML herunterladen"
 
+msgid "Preuzmi cjenik robe"
+msgstr "Waren-Preisliste herunterladen"
+
+msgid "Preuzmi cjenik usluga"
+msgstr "Dienstleistungs-Preisliste herunterladen"
+
+msgid "Prijava nije poslana. Pokušajte ponovno."
+msgstr "Die Anmeldung wurde nicht gesendet. Versuchen Sie es erneut."
+
+msgid "Prijava zahtijeva privolu."
+msgstr "Die Anmeldung erfordert eine Einwilligung."
+
 msgid "Prijenos datoteke nije uspio."
 msgstr "Datei-Upload ist fehlgeschlagen."
+
+msgid "Prikaz još nije uključen. Pričekajte da početno bilježenje završi i da barem jedan proizvod ima pokrivenost od 30 dana."
+msgstr "Die Anzeige ist noch nicht eingeschaltet. Warten Sie, bis die erste Aufzeichnung beendet ist und mindestens ein Produkt 30 Tage abgedeckt ist."
+
+msgid "Prikaz na izlogu ima smisla kad povijest pokriva 30 dana. Inače se redak ne ispisuje."
+msgstr "Die Anzeige im Shop ist sinnvoll, wenn die Historie 30 Tage abdeckt. Andernfalls wird die Zeile nicht ausgegeben."
 
 msgid "Prikaz na trgovini"
 msgstr "Anzeige im Shop"
 
-msgid "Prikazuje se na prelazak miša preko sidrene cijene."
-msgstr "Wird beim Überfahren des Ankerpreises mit der Maus angezeigt."
+msgid "Prikaz na trgovini je uključen."
+msgstr "Die Anzeige im Shop ist eingeschaltet."
+
+msgid "Prikazano %1$d od %2$d."
+msgstr "%1$d von %2$d angezeigt."
+
+msgid "Prikazuje se na prelazak miša preko bazne cijene."
+msgstr "Wird beim Überfahren des Basispreises mit der Maus angezeigt."
+
+msgid "Prikaži najnižu cijenu u zadnjih 30 dana"
+msgstr "Niedrigsten Preis der letzten 30 Tage anzeigen"
 
 msgid "Prikaži tooltip na izlogu"
 msgstr "Tooltip im Schaufenster anzeigen"
 
-msgid "Primjeri: Bazna cijena (10.09.2026.) ili Bazna cijena 10.09.2026. Ako prefix završava na „na“, dobivate Bazna cijena na 10.09.2026. Možete upisati i Sidrena cijena. Prazan prefix uz „Prefix datum“ ispisuje samo datum i iznos."
-msgstr "Beispiele: Basispreis (10.09.2026.) oder Basispreis 10.09.2026. Endet das Präfix auf „na“, erhalten Sie Basispreis na 10.09.2026. Sie können auch Ankerpreis eintragen. Leeres Präfix mit „Präfix Datum“ gibt nur Datum und Betrag aus."
+msgid "Primjer: /sidrena-cjenik. Nakon promjene slug-a WordPress osvježi permalink pravila pri sljedećem učitavanju admina."
+msgstr "Beispiel: /sidrena-cjenik. Nach einer Slug-Änderung aktualisiert WordPress die Permalink-Regeln beim nächsten Laden des Admin-Bereichs."
+
+msgid "Primjeri: Bazna cijena (10.09.2026.) ili Bazna cijena 10.09.2026. Ako prefix završava na „na“, dobivate Bazna cijena na 10.09.2026. Možete upisati i Bazna cijena. Prazan prefix uz „Prefix datum“ ispisuje samo datum i iznos."
+msgstr "Beispiele: Basispreis (10.09.2026.) oder Basispreis 10.09.2026. Endet das Präfix auf „na“, erhalten Sie Basispreis na 10.09.2026. Sie können auch Basispreis eintragen. Leeres Präfix mit „Präfix Datum“ gibt nur Datum und Betrag aus."
 
 msgid "Privremena datoteka uvoza nije mogla biti spremljena."
 msgstr "Die temporäre Importdatei konnte nicht gespeichert werden."
@@ -564,11 +998,47 @@ msgstr "Die temporäre Importdatei konnte nicht gespeichert werden."
 msgid "Privremeni uvoz nije čitljiv."
 msgstr "Der temporäre Import ist nicht lesbar."
 
+msgid "Probni uvoz"
+msgstr "Testimport"
+
+msgid "Probni uvoz je gotov. Pročitano %1$s, bilo bi uvezeno %2$s, preskočeno %3$s. Ništa nije spremljeno."
+msgstr "Der Testimport ist abgeschlossen. Gelesen %1$s, würden importiert %2$s, übersprungen %3$s. Es wurde nichts gespeichert."
+
+msgid "Probni uvoz u tijeku…"
+msgstr "Testimport läuft…"
+
+msgid "Product Price History (Devnet)"
+msgstr "Product Price History (Devnet)"
+
 msgid "Proizvod"
 msgstr "Produkt"
 
+msgid "Proizvod je u ponudi kraće od 30 dana."
+msgstr "Das Produkt ist seit weniger als 30 Tagen im Angebot."
+
+msgid "Proizvoda s poviješću od 30 dana: %s."
+msgstr "Produkte mit 30 Tagen Historie: %s."
+
+msgid "Proizvoda u povijesti"
+msgstr "Produkte in der Historie"
+
 msgid "Proizvodi"
 msgstr "Produkte"
+
+msgid "Promijenjena je porezna osnovica, referenca se ne prikazuje."
+msgstr "Die Steuerbemessungsgrundlage hat sich geändert, der Referenzpreis wird nicht angezeigt."
+
+msgid "Provjera u 10:00 ovisi o WordPress cronu. On se pokreće tek pri sljedećem zahtjevu koji učita PHP. U wp-config.php postavite DISABLE_WP_CRON na true i iz system crona svakih 5 do 15 minuta pozovite wp-cron.php, da izmjena stigne prije 11:00."
+msgstr "Die Prüfung um 10:00 hängt vom WordPress-Cron ab. Er läuft erst bei der nächsten Anfrage, die PHP lädt. Setzen Sie in wp-config.php DISABLE_WP_CRON auf true und rufen Sie wp-cron.php alle 5 bis 15 Minuten über den System-Cron auf, damit eine Änderung vor 11:00 ankommt."
+
+msgid "Provjeri proizvode"
+msgstr "Produkte prüfen"
+
+msgid "Pročitano %1$s, za unos %2$s, preskočeno %3$s."
+msgstr "Gelesen %1$s, zum Import %2$s, übersprungen %3$s."
+
+msgid "Prva poslovnica je vaš objekt. Webshop adresa se ne objavljuje dok WooCommerce nije uključen."
+msgstr "Die erste Filiale ist Ihre Betriebsstätte. Die Webshop-Adresse wird erst veröffentlicht, wenn WooCommerce aktiv ist."
 
 msgid "Prvo dodajte proizvode u kartici Proizvodi."
 msgstr "Fügen Sie zuerst Produkte auf der Registerkarte Produkte hinzu."
@@ -576,8 +1046,32 @@ msgstr "Fügen Sie zuerst Produkte auf der Registerkarte Produkte hinzu."
 msgid "Radnje"
 msgstr "Aktionen"
 
-msgid "Raste jednom po danu. Ponovno generiranje istog dana ne povećava broj. U naziv ide kako je upisan, npr. 104."
-msgstr "Steigt einmal pro Tag. Erneute Generierung am selben Tag erhöht die Nummer nicht. In den Namen kommt die Eingabe, z. B. 104."
+msgid "Rasprodaja"
+msgstr "Ausverkauf"
+
+msgid "Raste jednom na dan, kad se cjenik robe te poslovnice promijeni."
+msgstr "Wächst einmal am Tag, wenn sich die Warenpreisliste dieser Filiale ändert."
+
+msgid "Raste jednom na dan, kad se cjenik usluga te poslovnice promijeni."
+msgstr "Wächst einmal am Tag, wenn sich die Dienstleistungspreisliste dieser Filiale ändert."
+
+msgid "Raste jednom na dan, kad se taj cjenik stvarno promijeni."
+msgstr "Wächst einmal am Tag, wenn sich diese Preisliste tatsächlich ändert."
+
+msgid "Razred prodajnog mjesta"
+msgstr "Klasse der Verkaufsstelle"
+
+msgid "Red %1$d ima %2$d stupaca, a zaglavlje %3$d. Provjerite razdjelnik i prazna polja (npr. između cijena mora biti dovoljno točaka-zareza)."
+msgstr "Zeile %1$d hat %2$d Spalten, die Kopfzeile aber %3$d. Prüfen Sie das Trennzeichen und leere Felder (z. B. müssen zwischen den Preisen genügend Semikolons stehen)."
+
+msgid "Redak u košarici"
+msgstr "Warenkorbzeile"
+
+msgid "Redaka"
+msgstr "Zeilen"
+
+msgid "Redoslijed"
+msgstr "Reihenfolge"
 
 msgid "Redovna cijena"
 msgstr "Regulärer Preis"
@@ -585,11 +1079,26 @@ msgstr "Regulärer Preis"
 msgid "Redovna maloprodajna cijena na referentni dan (2. 5. 2025. za FMCG, 10. 9. 2026. za ostalo). Unesite je u istom obliku kao redovnu cijenu (s ili bez PDV-a, prema WooCommerce postavci poreza). Ne unosite akcijsku cijenu."
 msgstr "Regulärer Verkaufspreis am Referenztag (2. 5. 2025 für FMCG, 10. 9. 2026 für den Rest). Tragen Sie ihn in derselben Form wie den regulären Preis ein (mit oder ohne MwSt., gemäß WooCommerce-Steuereinstellung). Keinen Aktionspreis eintragen."
 
+msgid "Referenca je cijena neposredno prije sniženja."
+msgstr "Der Referenzpreis ist der Preis unmittelbar vor der Senkung."
+
+msgid "Referenca je izračunata."
+msgstr "Der Referenzpreis wurde berechnet."
+
 msgid "Referentni datum"
 msgstr "Referenzdatum"
 
 msgid "Regeneriraj javni cjenik dnevno nakon 00:00"
 msgstr "Öffentliche Preisliste täglich nach 00:00 Uhr neu generieren"
+
+msgid "Roba"
+msgstr "Waren"
+
+msgid "Roba i usluge idu u zasebne javne datoteke. Virtualni proizvod bez spremljene vrste ide u usluge."
+msgstr "Waren und Dienstleistungen kommen in getrennte öffentliche Dateien. Ein virtuelles Produkt ohne gespeicherte Art kommt zu den Dienstleistungen."
+
+msgid "Roba s greškom"
+msgstr "Waren mit Fehler"
 
 msgid "Ručna marka"
 msgstr "Manuelle Marke"
@@ -603,14 +1112,23 @@ msgstr "SKU nicht gefunden"
 msgid "Sakrij"
 msgstr "Ausblenden"
 
-msgid "Samo prazna polja se pune trenutnom redovnom cijenom. Već unesena sidrena cijena se nikad ne prepisuje. Novi proizvodi se mogu puniti automatski pri spremanju ako je to uključeno u postavkama."
-msgstr "Nur leere Felder werden mit dem aktuellen regulären Preis gefüllt. Bereits eingetragene Ankerpreise werden niemals überschrieben. Neue Produkte können beim Speichern automatisch gefüllt werden, wenn dies in den Einstellungen aktiviert ist."
+msgid "Samo kad za ovu robu morate isticati cijenu za jedinicu mjere. Inače ostavite prazno."
+msgstr "Nur, wenn Sie für diese Ware den Preis je Maßeinheit angeben müssen. Andernfalls leer lassen."
+
+msgid "Samo prazna polja se pune trenutnom redovnom cijenom. Već unesena bazna cijena se nikad ne prepisuje. Novi proizvodi se mogu puniti automatski pri spremanju ako je to uključeno u postavkama."
+msgstr "Nur leere Felder werden mit dem aktuellen regulären Preis gefüllt. Bereits eingetragene Basispreise werden niemals überschrieben. Neue Produkte können beim Speichern automatisch gefüllt werden, wenn dies in den Einstellungen aktiviert ist."
 
 msgid "Samo riječi, bez datuma. Pregled:"
 msgstr "Nur Wörter, ohne Datum. Vorschau:"
 
 msgid "Samo za vas u administraciji. Ne ulazi u naziv datoteke."
 msgstr "Nur für Sie in der Administration. Geht nicht in den Dateinamen ein."
+
+msgid "Sezonsko sniženje"
+msgstr "Saisonale Preissenkung"
+
+msgid "Sezonsko sniženje je izvan rokova (početak 27. 12. ili 1. 7., najviše 60 dana): %s"
+msgstr "Die saisonale Preissenkung liegt außerhalb der Zeiträume (Beginn 27.12. oder 1.7., höchstens 60 Tage): %s"
 
 msgid "Shortcode"
 msgstr "Shortcode"
@@ -621,23 +1139,20 @@ msgstr "Archiv-Shortcode"
 msgid "Shortcode tablice"
 msgstr "Tabellen-Shortcode"
 
-msgid "Sidrena cijena"
-msgstr "Ankerpreis"
+msgid "Shortcode tablice (s oznakom poslovnice)"
+msgstr "Tabellen-Shortcode (mit Filialkennzeichen)"
 
-msgid "Sidrena cijena CJM"
-msgstr "Ankerpreis Grundpreis"
+msgid "Sidrena prikazuje svoj redak. Isključite prikaz najniže cijene u drugom dodatku da se redak ne ponovi."
+msgstr "Sidrena zeigt ihre eigene Zeile an. Schalten Sie die Niedrigstpreis-Anzeige im anderen Plugin aus, damit die Zeile nicht doppelt erscheint."
 
-msgid "Sidrena cijena CJM dodatak"
-msgstr "Ankerpreis Grundpreis-Zusatz"
+msgid "Sidrena vrsta"
+msgstr "Sidrena-Typ"
 
-msgid "Sidrena cijena datum"
-msgstr "Ankerpreis-Datum"
+msgid "Sigurne zadane odluke, dok tumačenje nije potvrđeno (provjeriti s pravnikom/inspekcijom): neoznačeno sniženje redovne cijene otvara epizodu od 30 dana; dodatno sniženje unutar akcije pomiče referencu na novi korak, a rasprodaja i sezonsko sniženje drže prvu; proizvod u ponudi kraće od 30 dana ne dobiva iznos; precrtana cijena i postotak ostaju WooCommerceovi dok se usklađivanje ne uključi. Kuponi za sve kupce nisu u opsegu. E-pošta nema ovaj redak."
+msgstr "Sichere Standardentscheidungen, bis die Auslegung bestätigt ist (mit Rechtsanwalt/Inspektion klären): Eine nicht gekennzeichnete Senkung des regulären Preises eröffnet eine 30-Tage-Episode; eine weitere Senkung innerhalb einer Aktion verschiebt den Referenzpreis auf die neue Stufe, Ausverkauf und saisonale Senkung behalten die erste; ein Produkt, das weniger als 30 Tage im Angebot ist, erhält keinen Betrag; durchgestrichener Preis und Prozentsatz bleiben die von WooCommerce, bis die Angleichung eingeschaltet wird. Gutscheine für alle Kunden sind nicht im Umfang. E-Mails haben diese Zeile nicht."
 
-msgid "Sidrena cijena ne upisuje cijene pri aktivaciji. Prazna polja možete popuniti na kartici Postavke: iz redovne cijene (datum ostaje zadani) ili s današnjim datumom."
-msgstr "Ankerpreis trägt bei der Aktivierung keine Preise ein. Leere Felder können Sie auf der Registerkarte Einstellungen füllen: aus dem regulären Preis (Datum bleibt Standard) oder mit dem heutigen Datum."
-
-msgid "Sidrena cijena: u tijeku je spremanje redovnih cijena proizvoda i varijacija. Već unesene sidrene cijene neće se prepisati."
-msgstr "Ankerpreis: Reguläre Preise von Produkten und Varianten werden gespeichert. Bereits eingetragene Ankerpreise werden nicht überschrieben."
+msgid "Slažem se da MJDD obrađuje moju e-mail adresu radi slanja newslettera."
+msgstr "Ich stimme zu, dass MJDD meine E-Mail-Adresse zum Versand des Newsletters verarbeitet."
 
 msgid "Sljedeća"
 msgstr "Weiter"
@@ -645,14 +1160,41 @@ msgstr "Weiter"
 msgid "Sljedeće automatsko generiranje: %s."
 msgstr "Nächste automatische Generierung: %s."
 
-msgid "Sljedeći broj pohrane"
-msgstr "Nächste Speichernummer"
+msgid "Sljedeći broj pohrane robe"
+msgstr "Nächste Speichernummer für Waren"
 
-msgid "Sljedeći službeni naziv: %s (primjer Ministarstva: prodavaonica_Ilica 150 Zagreb_P-01_104_01.10.2026_07:45). Na Windows poslužitelju vrijeme ide s crtom, 07-45."
-msgstr "Nächster offizieller Name: %s (Beispiel des Ministeriums: prodavaonica_Ilica 150 Zagreb_P-01_104_01.10.2026_07:45). Auf Windows-Servern steht die Uhrzeit mit Bindestrich, 07-45."
+msgid "Sljedeći broj pohrane usluga"
+msgstr "Nächste Speichernummer für Dienstleistungen"
+
+msgid "Sljedeći službeni naziv robe: %s"
+msgstr "Nächster offizieller Warenname: %s"
+
+msgid "Slug arhive"
+msgstr "Archiv-Slug"
+
+msgid "Slug cjenika"
+msgstr "Preislisten-Slug"
 
 msgid "Snimka cijena nije uspjela. Pojedinosti su u zapisniku poslužitelja."
 msgstr "Preissnapshot ist fehlgeschlagen. Details finden Sie im Server-Protokoll."
+
+msgid "Sniženje redovne cijene bez Woo akcije otvara epizodu"
+msgstr "Eine Senkung des regulären Preises ohne Woo-Aktion eröffnet eine Episode"
+
+msgid "Sniženo bez dokazive reference"
+msgstr "Gesenkt ohne belegbaren Referenzpreis"
+
+msgid "Spremanje cjenika ne mijenja javnu datoteku odmah. Promjena ide u red i javna datoteka se prepisuje za otprilike minutu, samo ako se sadržaj promijenio."
+msgstr "Das Speichern der Preisliste ändert die öffentliche Datei nicht sofort. Die Änderung wird in die Warteschlange gestellt und die öffentliche Datei wird in etwa einer Minute neu geschrieben, nur wenn sich der Inhalt geändert hat."
+
+msgid "Spremanje cjenika, uvoz i poslovnice ne mijenjaju javnu datoteku odmah. Promjena cijene ili kataloga stavlja generiranje u red za otprilike minutu. U 10:00 ide još jedna provjera."
+msgstr "Das Speichern der Preisliste, der Import und die Filialen ändern die öffentliche Datei nicht sofort. Eine Preis- oder Katalogänderung stellt die Generierung für etwa eine Minute in die Warteschlange. Um 10:00 läuft eine weitere Prüfung."
+
+msgid "Spremanje javnih datoteka…"
+msgstr "Öffentliche Dateien werden gespeichert…"
+
+msgid "Spremanjem se brišu zasebne javne datoteke svake poslovnice (roba i usluge, XML i CSV). Kopija ostaje u arhivi 15 dana. Ostaje jedna datoteka za sva prodajna mjesta. Isto vrijedi za datoteke iz e-računa."
+msgstr "Beim Speichern werden die separaten öffentlichen Dateien jeder Filiale gelöscht (Waren und Dienstleistungen, XML und CSV). Eine Kopie bleibt 15 Tage im Archiv. Es bleibt eine Datei für alle Verkaufsstellen. Dasselbe gilt für Dateien aus E-Rechnungen."
 
 msgid "Spremi"
 msgstr "Speichern"
@@ -672,20 +1214,47 @@ msgstr "Einstellungen speichern"
 msgid "Spremi stavke"
 msgstr "Einträge speichern"
 
+msgid "Spremljena potvrda: %s"
+msgstr "Gespeicherte Bestätigung: %s"
+
+msgid "Spremnost"
+msgstr "Bereitschaft"
+
+msgid "Stanje usklađenosti"
+msgstr "Konformitätsstatus"
+
 msgid "Starije datoteke"
 msgstr "Ältere Dateien"
+
+msgid "Status"
+msgstr "Status"
 
 msgid "Stranica %1$d od %2$d"
 msgstr "Seite %1$d von %2$d"
 
+msgid "Stranica proizvoda"
+msgstr "Produktseite"
+
 msgid "Stranice cjenika"
 msgstr "Preislistenseiten"
 
-msgid "Svaka poslovnica dobiva adresu /sidrena-cijena-OZNAKA.xml (ili .csv) i vlastitu arhivu od 30 datoteka."
-msgstr "Jede Filiale erhält die Adresse /sidrena-cijena-OZNAKA.xml (oder .csv) und ein eigenes Archiv von 30 Dateien."
+msgid "Svaka poslovnica dobiva /sidrena-cijena-robe-OZNAKA i /sidrena-cijena-usluge-OZNAKA. Arhiva se čuva 15 dana od zamjene."
+msgstr "Jede Filiale erhält /sidrena-cijena-robe-KENNZEICHEN und /sidrena-cijena-usluge-KENNZEICHEN. Das Archiv wird 15 Tage nach dem Ersetzen aufbewahrt."
 
-msgid "Svaki redak postaje stavka javnog cjenika (XML/CSV i HTML). Naziv, redovna cijena i sidrena cijena su obavezni. Vrsta određuje stupce: proizvod ili usluga. Datum ostavite prazan za zadani referentni dan, ili upišite dan prvog uvrštenja. Ako imate više poslovnica, iznad tablice odaberite webshop ili poslovnicu. Dostupnost je padajući izbornik: dostupno ili nedostupno. Prazni retci se ne spremaju. Shortcode [sidrena-cijena id=\"x\"] na bilo kojoj stranici prikazuje cijene iz ovog retka. Za samo jedan iznos dodajte prikaz=\"redovna\", prikaz=\"akcijska\" ili prikaz=\"sidrena\". Cijelu tablicu ubacite shortcodeom [sidrena-cjenik]."
-msgstr "Jede Zeile wird ein Eintrag der öffentlichen Preisliste (XML/CSV und HTML). Name, regulärer Preis und Ankerpreis sind Pflicht. Die Art bestimmt die Spalten: Produkt oder Dienstleistung. Datum leer lassen für den Standard-Referenztag oder den Tag der ersten Aufnahme eintragen. Bei mehreren Filialen wählen Sie über der Tabelle Webshop oder Filiale. Verfügbarkeit ist ein Dropdown: verfügbar oder nicht verfügbar. Leere Zeilen werden nicht gespeichert. Shortcode [sidrena-cijena id=\"x\"] auf einer beliebigen Seite zeigt Preise aus dieser Zeile. Für nur einen Betrag fügen Sie prikaz=\"redovna\", prikaz=\"akcijska\" oder prikaz=\"sidrena\" hinzu. Die gesamte Tabelle mit [sidrena-cjenik] einbinden."
+msgid "Svaki redak mora imati naziv, redovnu i baznu cijenu. Prazni retci se ne spremaju."
+msgstr "Jede Zeile muss Name, regulären Preis und Basispreis enthalten. Leere Zeilen werden nicht gespeichert."
+
+msgid "Svaki redak postaje stavka javnog cjenika (XML/CSV i HTML). Naziv, redovna cijena i bazna cijena su obavezni. Vrsta određuje stupce: proizvod ili usluga. Datum ostavite prazan za zadani referentni dan, ili upišite dan prvog uvrštenja. Ako imate više poslovnica, iznad tablice odaberite webshop ili poslovnicu. Dostupnost je padajući izbornik: dostupno ili nedostupno. Prazni retci se ne spremaju. Shortcode [sidrena-cijena id=\"x\"] na bilo kojoj stranici prikazuje cijene iz ovog retka. Za samo jedan iznos dodajte prikaz=\"redovna\", prikaz=\"akcijska\" ili prikaz=\"sidrena\". Cijelu tablicu ubacite shortcodeom [sidrena-cjenik]."
+msgstr "Jede Zeile wird zu einem Eintrag der öffentlichen Preisliste (XML/CSV und HTML). Name, regulärer Preis und Basispreis sind Pflicht. Die Art bestimmt die Spalten: Produkt oder Dienstleistung. Lassen Sie das Datum leer für den Standard-Referenztag oder geben Sie den Tag der ersten Aufnahme ein. Bei mehreren Filialen wählen Sie über der Tabelle den Webshop oder eine Filiale. Die Verfügbarkeit ist ein Dropdown: verfügbar oder nicht verfügbar. Leere Zeilen werden nicht gespeichert. Der Shortcode [sidrena-cijena id=\"x\"] zeigt auf jeder Seite die Preise aus dieser Zeile. Für nur einen Betrag fügen Sie prikaz=\"redovna\", prikaz=\"akcijska\" oder prikaz=\"sidrena\" hinzu. Die ganze Tabelle fügen Sie mit dem Shortcode [sidrena-cjenik] ein."
+
+msgid "Sve podobne stavke već imaju baznu cijenu - nema praznih polja za popuniti."
+msgstr "Alle geeigneten Einträge haben bereits einen Basispreis - es gibt keine leeren Felder zum Auffüllen."
+
+msgid "Svi proizvodi imaju baznu cijenu (%s)."
+msgstr "Alle Produkte haben einen Basispreis (%s)."
+
+msgid "Tablicu cjenika u stranici ubacite shortcodeom [sidrena-cjenik oznaka=\"…\"] s oznakom poslovnice."
+msgstr "Fügen Sie die Preislistentabelle mit dem Shortcode [sidrena-cjenik oznaka=\"…\"] und dem Filialkennzeichen in eine Seite ein."
 
 msgid "Tekst tooltipa"
 msgstr "Tooltip-Text"
@@ -705,17 +1274,47 @@ msgstr "Derzeit %d Produkte. Öffentliche Seite:"
 msgid "Trenutno %d stavki. Dodaju se na kraj javnog cjenika."
 msgstr "Derzeit %d Einträge. Sie werden ans Ende der öffentlichen Preisliste angefügt."
 
+msgid "Trenutno sniženo"
+msgstr "Derzeit gesenkt"
+
+msgid "Trgovac"
+msgstr "Händler"
+
 msgid "U XML-u nisu pronađeni ponavljajući zapisi proizvoda."
 msgstr "In der XML-Datei wurden keine wiederholten Produktdatensätze gefunden."
+
+msgid "U bazi nema stavki s unesenom redovnom cijenom (_regular_price). Bez redovne cijene bazna se ne može popuniti."
+msgstr "In der Datenbank gibt es keine Einträge mit eingegebenem regulärem Preis (_regular_price). Ohne regulären Preis kann der Basispreis nicht gefüllt werden."
+
+msgid "U bazi: %1$d podobnih stavki, %2$d već ima baznu cijenu, %3$d još prazno; Woo roditeljskih proizvoda u obradi: %4$d."
+msgstr "In der Datenbank: %1$d geeignete Einträge, %2$d haben bereits einen Basispreis, %3$d noch leer; Woo-Elternprodukte in Verarbeitung: %4$d."
 
 msgid "U cjenik ove poslovnice ulaze samo odabrani proizvodi."
 msgstr "In die Preisliste dieser Filiale kommen nur ausgewählte Produkte."
 
+msgid "U naziv ostaje razred prodajnog mjesta, a umjesto adrese i oznake ide ZA_SVA_PRODAJNA_MJESTA. Zasebne datoteke po poslovnici se ne objavljuju."
+msgstr "Im Namen bleibt die Klasse der Verkaufsstelle, und anstelle von Adresse und Kennzeichen steht ZA_SVA_PRODAJNA_MJESTA. Separate Dateien pro Filiale werden nicht veröffentlicht."
+
+msgid "U pregledanom skupu nema sniženog proizvoda bez dokazive reference."
+msgstr "Im geprüften Satz gibt es kein gesenktes Produkt ohne belegbaren Referenzpreis."
+
+msgid "U redu"
+msgstr "In der Warteschlange"
+
 msgid "URL"
 msgstr "URL"
 
-msgid "Uključeno po defaultu. Nakon 00:05 (vremenska zona WordPressa) regenerira se javni cjenik da bude dostupan prije zakonskog roka 08:00, i sprema se u arhivu pod službenim nazivom (max 30 datoteka)."
-msgstr "Standardmäßig aktiviert. Nach 00:05 Uhr (WordPress-Zeitzone) wird die öffentliche Preisliste regeneriert, damit sie vor der gesetzlichen Frist 08:00 Uhr verfügbar ist, und unter offiziellem Namen im Archiv gespeichert (max. 30 Dateien)."
+msgid "Uključen je isti cjenik za sva prodajna mjesta. Zasebne datoteke poslovnica su obrisane. Kopija ostaje u arhivi 15 dana. Javna je samo jedna datoteka."
+msgstr "Dieselbe Preisliste für alle Verkaufsstellen ist eingeschaltet. Die separaten Filialdateien wurden gelöscht. Eine Kopie bleibt 15 Tage im Archiv. Öffentlich ist nur eine Datei."
+
+msgid "Uključeno po defaultu. U 10:00 provjeri je li se cjenik promijenio. Ako jest i dan je nov, prepisuje fiksnu adresu i staru datoteku stavlja u arhivu na 15 dana. Isti dan samo prepisuje tu datoteku. Ako nije, ne radi ništa."
+msgstr "Standardmäßig eingeschaltet. Um 10:00 wird geprüft, ob sich die Preisliste geändert hat. Falls ja und es ein neuer Tag ist, wird die feste Adresse überschrieben und die alte Datei 15 Tage ins Archiv gelegt. Am selben Tag wird nur diese Datei überschrieben. Wenn nicht, geschieht nichts."
+
+msgid "Uključi"
+msgstr "Einschalten"
+
+msgid "Uključi prikaz"
+msgstr "Anzeige einschalten"
 
 msgid "Ukloni"
 msgstr "Entfernen"
@@ -726,23 +1325,62 @@ msgstr "Filiale entfernen"
 msgid "Ulica i mjesto ostaju u nazivu, npr. Ilica 150 Zagreb."
 msgstr "Straße und Ort bleiben im Namen, z. B. Ilica 150 Zagreb."
 
+msgid "Unesite ispravnu e-mail adresu."
+msgstr "Geben Sie eine gültige E-Mail-Adresse ein."
+
+msgid "Upit proizvoda nije vratio nijedan proizvod (simple, variable, external, subscription u statusu objavljeno, skica, na čekanju ili privatno). Gumb ne prolazi kroz druge tipove niti samo varijacije bez roditelja."
+msgstr "Die Produktabfrage hat keine Produkte geliefert (simple, variable, external, subscription mit Status veröffentlicht, Entwurf, ausstehend oder privat). Die Schaltfläche geht weder andere Typen noch Varianten ohne Elternprodukt durch."
+
 msgid "Uploads mapa nije dostupna."
 msgstr "Der uploads-Ordner ist nicht verfügbar."
+
+msgid "Uredi"
+msgstr "Bearbeiten"
+
+msgid "Uskladi precrtanu cijenu i postotak s referencom"
+msgstr "Durchgestrichenen Preis und Prozentsatz an den Referenzpreis angleichen"
+
+msgid "Usklađenost cijena (Media X) — price_history"
+msgstr "Preis-Konformität (Media X) — price_history"
+
+msgid "Usklađenost cijena za WooCommerce (Media X)"
+msgstr "Preis-Konformität für WooCommerce (Media X)"
 
 msgid "Usluga"
 msgstr "Dienstleistung"
 
-msgid "Usluge i proizvodi koji nisu u WooCommerceu (npr. po narudžbi ili razred dostave). Naziv, redovna cijena i sidrena cijena su obavezni. Vrsta određuje stupce javnog cjenika. Datum ostavite prazan za zadani referentni dan, ili upišite dan prvog uvrštenja. Ako imate više poslovnica, iznad tablice odaberite webshop ili poslovnicu - retci idu samo u taj cjenik. Dostupnost je padajući izbornik: dostupno ili nedostupno. Shortcode [sidrena-cijena id=\"dX\"] prikazuje cijene tog retka na stranici. Za samo jedan iznos dodajte prikaz=\"redovna\", prikaz=\"akcijska\" ili prikaz=\"sidrena\"."
-msgstr "Dienstleistungen und Produkte, die nicht in WooCommerce sind (z. B. auf Anfrage oder Versandklasse). Name, regulärer Preis und Ankerpreis sind Pflicht. Die Art bestimmt die Spalten der öffentlichen Preisliste. Datum leer lassen für den Standard-Referenztag oder den Tag der ersten Aufnahme eintragen. Bei mehreren Filialen wählen Sie über der Tabelle Webshop oder Filiale – Zeilen gehen nur in diese Preisliste. Verfügbarkeit ist ein Dropdown: verfügbar oder nicht verfügbar. Shortcode [sidrena-cijena id=\"dX\"] zeigt Preise dieser Zeile auf der Seite. Für nur einen Betrag fügen Sie prikaz=\"redovna\", prikaz=\"akcijska\" oder prikaz=\"sidrena\" hinzu."
+msgid "Usluge"
+msgstr "Dienstleistungen"
+
+msgid "Usluge i proizvodi koji nisu u WooCommerceu (npr. po narudžbi ili razred dostave). Naziv, redovna cijena i bazna cijena su obavezni. Vrsta određuje stupce javnog cjenika. Datum ostavite prazan za zadani referentni dan, ili upišite dan prvog uvrštenja. Ako imate više poslovnica, iznad tablice odaberite webshop ili poslovnicu - retci idu samo u taj cjenik. Dostupnost je padajući izbornik: dostupno ili nedostupno. Shortcode [sidrena-cijena id=\"dX\"] prikazuje cijene tog retka na stranici. Za samo jedan iznos dodajte prikaz=\"redovna\", prikaz=\"akcijska\" ili prikaz=\"sidrena\"."
+msgstr "Dienstleistungen und Produkte, die nicht in WooCommerce sind (z. B. auf Bestellung oder eine Versandklasse). Name, regulärer Preis und Basispreis sind Pflicht. Die Art bestimmt die Spalten der öffentlichen Preisliste. Lassen Sie das Datum leer für den Standard-Referenztag oder geben Sie den Tag der ersten Aufnahme ein. Bei mehreren Filialen wählen Sie über der Tabelle den Webshop oder eine Filiale - die Zeilen gehen nur in diese Preisliste. Die Verfügbarkeit ist ein Dropdown: verfügbar oder nicht verfügbar. Der Shortcode [sidrena-cijena id=\"dX\"] zeigt die Preise dieser Zeile auf einer Seite. Für nur einen Betrag fügen Sie prikaz=\"redovna\", prikaz=\"akcijska\" oder prikaz=\"sidrena\" hinzu."
+
+msgid "Uvezi"
+msgstr "Importieren"
 
 msgid "Uvezi u poslovnicu"
 msgstr "In Filiale importieren"
 
+msgid "Uvoz"
+msgstr "Import"
+
 msgid "Uvoz je gotov."
 msgstr "Import abgeschlossen."
 
+msgid "Uvoz je gotov. Pročitano %1$s, uvezeno %2$s, preskočeno %3$s."
+msgstr "Der Import ist abgeschlossen. Gelesen %1$s, importiert %2$s, übersprungen %3$s."
+
 msgid "Uvoz je istekao. Ponovno učitajte datoteku."
 msgstr "Import abgelaufen. Laden Sie die Datei erneut hoch."
+
+msgid "Uvoz je ponovljiv: isti izvor i isti zapis se ne upisuju dvaput. Probni uvoz ništa ne sprema."
+msgstr "Der Import ist wiederholbar: Dieselbe Quelle und derselbe Eintrag werden nicht doppelt geschrieben. Der Testimport speichert nichts."
+
+msgid "Uvoz nije dovršen. Pokušajte ponovno. Već uvezeni zapisi se ne ponavljaju."
+msgstr "Der Import wurde nicht abgeschlossen. Versuchen Sie es erneut. Bereits importierte Einträge werden nicht wiederholt."
+
+msgid "Uvoz povijesti"
+msgstr "Historienimport"
 
 msgid "Uvoz u tijeku…"
 msgstr "Import läuft…"
@@ -751,22 +1389,22 @@ msgid "Uvoz/Izvoz"
 msgstr "Import/Export"
 
 msgid "Uz aktualnu cijenu ističe se bazna cijena (u odlukama Vlade: dodatna ili sidrena cijena), jasno i odvojeno od cijene koju kupac plaća. Zadani natpis je Bazna cijena. Dodatak je može prikazati automatski ispod cijene ili samo preko shortcodea [sidrena-cijena]."
-msgstr "Neben dem aktuellen Preis wird der Basispreis hervorgehoben (in Regierungsbeschlüssen: zusätzlicher oder Ankerpreis), klar und getrennt vom Preis, den der Kunde zahlt. Standardbeschriftung ist Basispreis. Das Plugin kann ihn automatisch unter dem Preis anzeigen oder nur über den Shortcode [sidrena-cijena]."
+msgstr "Neben dem aktuellen Preis wird der Basispreis angegeben (in den Regierungsbeschlüssen: zusätzliche oder sidrena-Preis), klar und getrennt von dem Preis, den der Kunde zahlt. Die Standardbeschriftung ist Bazna cijena. Das Plugin kann ihn automatisch unter dem Preis oder nur über den Shortcode [sidrena-cijena] anzeigen."
 
 msgid "Uz aktualnu cijenu ističe se bazna cijena (u odlukama Vlade: dodatna ili sidrena cijena). Zadani natpis je Bazna cijena. Unesite stavke u kartici Proizvodi; javna HTML stranica je /sidrena-cjenik, a XML/CSV feed ostaje na /sidrena-cijena.xml ili .csv."
-msgstr "Neben dem aktuellen Preis wird der Basispreis hervorgehoben (in Regierungsbeschlüssen: zusätzlicher oder Ankerpreis). Standardbeschriftung ist Basispreis. Tragen Sie Einträge auf der Registerkarte Produkte ein; die öffentliche HTML-Seite ist /sidrena-cjenik, der XML/CSV-Feed bleibt unter /sidrena-cijena.xml oder .csv."
+msgstr "Neben dem aktuellen Preis wird der Basispreis angegeben (in den Regierungsbeschlüssen: zusätzliche oder sidrena-Preis). Die Standardbeschriftung ist Bazna cijena. Tragen Sie die Positionen im Tab Produkte ein; die öffentliche HTML-Seite ist /sidrena-cjenik, und der XML/CSV-Feed bleibt unter /sidrena-cijena.xml oder .csv."
 
 msgid "Učitaj i mapiraj polja"
 msgstr "Felder laden und zuordnen"
 
-msgid "Učitajte CSV ili XML. Retci se spajaju prvo po SKU-u u odabranoj poslovnici, zatim po ID-u. Ostali se dodaju u taj cjenik. Naziv, redovna i sidrena cijena su obavezni za nove retke. Prazna polja ne brišu postojeće vrijednosti."
-msgstr "Laden Sie CSV oder XML. Zeilen werden zuerst per SKU in der gewählten Filiale, dann per ID zusammengeführt. Übrige werden dieser Preisliste hinzugefügt. Name, regulärer und Ankerpreis sind für neue Zeilen Pflicht. Leere Felder löschen keine bestehenden Werte."
+msgid "Učitajte CSV ili XML. Retci se spajaju prvo po SKU-u u odabranoj poslovnici, zatim po ID-u. Ostali se dodaju u taj cjenik. Naziv, redovna i bazna cijena su obavezni za nove retke. Prazna polja ne brišu postojeće vrijednosti."
+msgstr "Laden Sie CSV oder XML. Zeilen werden zuerst per SKU in der gewählten Filiale, dann per ID zusammengeführt. Übrige werden dieser Preisliste hinzugefügt. Name, regulärer und Basispreis sind für neue Zeilen Pflicht. Leere Felder löschen keine bestehenden Werte."
 
 msgid "Učitajte CSV ili XML. Retci se spajaju prvo po SKU-u, a ako SKU ne nađe proizvod onda po postojećem stupcu ID. Uvoz u webshop ažurira Woo proizvod, uključujući zalihu. Uvoz u drugu poslovnicu upisuje dostupnost samo na tu poslovnicu. Ako ni SKU ni ID ne pogode postojeći proizvod, redak postaje ručna stavka te poslovnice."
 msgstr "Laden Sie CSV oder XML. Zeilen werden zuerst per SKU zusammengeführt; findet SKU kein Produkt, dann über die vorhandene ID-Spalte. Import in den Webshop aktualisiert das Woo-Produkt einschließlich Bestand. Import in eine andere Filiale schreibt Verfügbarkeit nur für diese Filiale. Treffen weder SKU noch ID ein bestehendes Produkt, wird die Zeile ein manueller Eintrag dieser Filiale."
 
-msgid "Važeći cjenik s sidrenom cijenom: %s"
-msgstr "Gültige Preisliste mit Ankerpreis: %s"
+msgid "Važeći cjenik s baznom cijenom: %s"
+msgstr "Gültige Preisliste mit Basispreis: %s"
 
 msgid "Veza je prekinuta. Nastavljam automatski…"
 msgstr "Verbindung unterbrochen. Setze automatisch fort…"
@@ -777,23 +1415,38 @@ msgstr "Art"
 msgid "Webshop"
 msgstr "Webshop"
 
-msgid "Webshop ima vlastiti javni cjenik (XML ili CSV) i 30-dnevnu arhivu. Svaka poslovnica ima zasebnu datoteku: Woo proizvodi koje joj dodate, plus ručne retke (usluge, dostava) s tom oznakom. Dnevni cron nakon 00:00 regenerira webshop i poslovnice. Oblik, adresa, oznaka i broj pohrane unose se na kartici Poslovnice."
-msgstr "Der Webshop hat eine eigene öffentliche Preisliste (XML oder CSV) und ein 30-Tage-Archiv. Jede Filiale hat eine separate Datei: Woo-Produkte, die Sie ihr zuweisen, plus manuelle Zeilen (Dienstleistungen, Versand) mit dieser Kennzeichnung. Der tägliche Cron nach 00:00 Uhr regeneriert Webshop und Filialen. Form, Adresse, Kennzeichnung und Speichernummer werden auf der Registerkarte Filialen eingegeben."
+msgid "Webshop ima zaseban cjenik robe i, ako ima usluga s cijenom, cjenik usluga. Svaka poslovnica ima svoje datoteke. Jedna datoteka po danu: isti dan je prepisuje. Novi dan arhivira prethodnu i ona ostaje 15 dana. Podaci za naziv unose se na kartici Poslovnice."
+msgstr "Der Webshop hat eine eigene Warenpreisliste und, falls er Dienstleistungen mit Preis hat, eine Dienstleistungspreisliste. Jede Filiale hat eigene Dateien. Eine Datei pro Tag: Am selben Tag wird sie überschrieben. Ein neuer Tag archiviert die vorherige, und sie bleibt 15 Tage. Die Angaben für den Namen werden im Tab Filialen eingegeben."
 
-msgid "Webshop je zadana poslovnica: oblik, adresa, oznaka i broj pohrane ulaze u službeni naziv datoteke (NN 101/2026). Dodatne poslovnice dodajte ispod. Svaka dobiva vlastiti javni XML ili CSV i 30-dnevnu arhivu. Ručne stavke (usluge, dostava) dodijelite na prvom tabu odabirom poslovnice iznad tablice. Brisanje poslovnice briše i te stavke."
-msgstr "Der Webshop ist die Standardfiliale: Form, Adresse, Kennzeichnung und Speichernummer gehen in den offiziellen Dateinamen ein (NN 101/2026). Weitere Filialen fügen Sie unten hinzu. Jede erhält eigenes öffentliches XML oder CSV und ein 30-Tage-Archiv. Manuelle Einträge (Dienstleistungen, Versand) weisen Sie auf der ersten Registerkarte zu, indem Sie die Filiale über der Tabelle wählen. Beim Löschen einer Filiale werden auch diese Einträge gelöscht."
+msgid "Webshop je zadana poslovnica. OIB ili matični broj, razred prodajnog mjesta, adresa, oznaka i broj pohrane ulaze u službeni naziv datoteke (NN 132/2026). Roba i usluge su zasebne datoteke. Jedna datoteka po danu: isti dan je prepisuje, a zamijenjena ostaje 15 dana."
+msgstr "Der Webshop ist die Standardfiliale. Steuernummer oder Personenkennzahl, Klasse der Verkaufsstelle, Adresse, Kennzeichen und Speichernummer fließen in den offiziellen Dateinamen ein (NN 132/2026). Waren und Dienstleistungen sind getrennte Dateien. Eine Datei pro Tag: Am selben Tag wird sie überschrieben, und die ersetzte bleibt 15 Tage."
+
+msgid "Woo blokovi"
+msgstr "Woo-Blöcke"
+
+msgid "Woo nije vratio roditeljske proizvode u listu; bazne cijene upisane su SQL putem (%d stavki, isto kao wp sidrena-cijena fill)."
+msgstr "Woo hat keine Elternprodukte in die Liste geliefert; Basispreise wurden per SQL geschrieben (%d Einträge, wie wp sidrena-cijena fill)."
+
+msgid "Woo upit nije vratio nijednog roditeljskog proizvoda (tip, jezik ili filter). Ako gumb i dalje ne upiše ništa, provjerite je li WooCommerce aktivan i pokrenite na poslužitelju: wp sidrena-cijena fill"
+msgstr "Die Woo-Abfrage hat keine Elternprodukte geliefert (Typ, Sprache oder Filter). Wenn die Schaltfläche weiterhin nichts schreibt, prüfen Sie, ob WooCommerce aktiv ist, und führen Sie auf dem Server aus: wp sidrena-cijena fill"
 
 msgid "WooCommerce Lowest Price"
 msgstr "WooCommerce Lowest Price"
 
-msgid "WooCommerce Lowest Price (Igor Kovačić)"
-msgstr "WooCommerce Lowest Price (Igor Kovačić)"
-
-msgid "WooCommerce Lowest Price (Media X %s)"
-msgstr "WooCommerce Lowest Price (Media X %s)"
+msgid "WooCommerce nije aktivan - popunjavanje radi samo na Woo trgovini."
+msgstr "WooCommerce ist nicht aktiv - das Auffüllen funktioniert nur in einem Woo-Shop."
 
 msgid "WooCommerce nije spreman za generiranje cjenika."
 msgstr "WooCommerce ist nicht bereit zur Generierung der Preisliste."
+
+msgid "WooCommerce nije učitan (nedostaje wc_get_products)."
+msgstr "WooCommerce ist nicht geladen (wc_get_products fehlt)."
+
+msgid "WooCommerce upit (publish): %d"
+msgstr "WooCommerce-Abfrage (publish): %d"
+
+msgid "WooCommerce upit (suppress_filters): %d"
+msgstr "WooCommerce-Abfrage (suppress_filters): %d"
 
 msgid "WordPress cron taj posao pokreće tek pri sljedećem PHP zahtjevu."
 msgstr "Der WordPress-Cron startet diesen Job erst bei der nächsten PHP-Anfrage."
@@ -807,8 +1460,11 @@ msgstr "XML ist ungültig."
 msgid "Za WooCommerce proizvode marka u cjeniku je naziv pojma iz odabrane taksonomije (npr. product_brand ili pa_marka). Varijacija bez pojma uzima marku roditelja."
 msgstr "Für WooCommerce-Produkte ist die Marke in der Preisliste der Name des Begriffs aus der gewählten Taxonomie (z. B. product_brand oder pa_marka). Eine Variante ohne Begriff übernimmt die Marke des Elternprodukts."
 
-msgid "Za proizvode i varijacije dodane nakon aktivacije dodatka. Ako su polja prazna, upisuje se trenutna redovna cijena i današnji datum (vremenska zona WordPressa). Već unesena sidrena cijena i datum se ne prepisuju."
-msgstr "Für Produkte und Varianten, die nach Plugin-Aktivierung hinzugefügt wurden. Sind Felder leer, werden aktueller regulärer Preis und heutiges Datum eingetragen (WordPress-Zeitzone). Bereits eingetragene Ankerpreise und Daten werden nicht überschrieben."
+msgid "Za nove stavke mapirajte naziv, redovnu cijenu i baznu cijenu (ne „Ne uvozi“)."
+msgstr "Ordnen Sie bei neuen Einträgen Name, regulären Preis und Anker-/Basispreis zu (nicht „Nicht importieren“)."
+
+msgid "Za proizvode i varijacije dodane nakon aktivacije dodatka. Ako su polja prazna, upisuje se trenutna redovna cijena i današnji datum (vremenska zona WordPressa). Već unesena bazna cijena i datum se ne prepisuju."
+msgstr "Für Produkte und Varianten, die nach Plugin-Aktivierung hinzugefügt wurden. Sind Felder leer, werden aktueller regulärer Preis und heutiges Datum eingetragen (WordPress-Zeitzone). Bereits eingetragene Basispreise und Daten werden nicht überschrieben."
 
 msgid "Za proizvode koji su bili u asortimanu na zadani referentni dan. Datum ostaje zadani iz postavki (npr. 10.09.2026.)."
 msgstr "Für Produkte, die am Standard-Referenztag im Sortiment waren. Das Datum bleibt der Standard aus den Einstellungen (z. B. 10.09.2026.)."
@@ -822,11 +1478,14 @@ msgstr "Für große Kataloge verwenden Sie WP-CLI (deutlich schneller als diese 
 msgid "Zadani referentni datum"
 msgstr "Standard-Referenzdatum"
 
+msgid "Zadano: Najniža cijena u zadnjih 30 dana:"
+msgstr "Standard: Niedrigster Preis der letzten 30 Tage:"
+
 msgid "Zadnje generiranje: %1$s (%2$d proizvoda/varijacija)."
 msgstr "Letzte Generierung: %1$s (%2$d Produkte/Varianten)."
 
-msgid "Zadnje uspješno generiranje (%s) je starije od 26 sati. Javni cjenik možda neće biti spreman prije 08:00."
-msgstr "Die letzte erfolgreiche Generierung (%s) ist älter als 26 Stunden. Die öffentliche Preisliste ist möglicherweise nicht vor 08:00 Uhr bereit."
+msgid "Zadnje uspješno generiranje (%s) je starije od 26 sati. Provjerite cron prije roka u 11:00."
+msgstr "Die letzte erfolgreiche Generierung (%s) ist älter als 26 Stunden. Prüfen Sie den Cron vor der Frist um 11:00."
 
 msgid "Zadnje uspješno generiranje: %s."
 msgstr "Letzte erfolgreiche Generierung: %s."
@@ -834,17 +1493,65 @@ msgstr "Letzte erfolgreiche Generierung: %s."
 msgid "Zadrži sadašnji natpis"
 msgstr "Aktuelle Beschriftung beibehalten"
 
+msgid "Zamijenjeni cjenici, jedna datoteka po danu. Svaka ostaje 15 dana od zamjene."
+msgstr "Ersetzte Preislisten, eine Datei pro Tag. Jede bleibt 15 Tage nach dem Ersetzen erhalten."
+
+msgid "Zastarjelo"
+msgstr "Veraltet"
+
 msgid "ažurirano"
 msgstr "aktualisiert"
+
+msgid "cijena nije viša od aktualne"
+msgstr "Preis ist nicht höher als der aktuelle"
+
+msgid "da"
+msgstr "ja"
 
 msgid "dodano"
 msgstr "hinzugefügt"
 
+msgid "eCijene"
+msgstr "eCijene"
+
+msgid "eCijene — ecijene_price_events"
+msgstr "eCijene — ecijene_price_events"
+
+msgid "i još %d"
+msgstr "und %d weitere"
+
 msgid "ili ispustite datoteku ovdje"
 msgstr "oder Datei hier ablegen"
 
+msgid "izvor nije dostupan"
+msgstr "Quelle nicht verfügbar"
+
+msgid "ne"
+msgstr "nein"
+
+msgid "ne vrijedi za ovaj početak sniženja"
+msgstr "gilt nicht für diesen Beginn der Senkung"
+
+msgid "nepoznat izvor"
+msgstr "unbekannte Quelle"
+
+msgid "nepoznat početak"
+msgstr "unbekannter Beginn"
+
 msgid "od %s"
 msgstr "ab %s"
+
+msgid "pogreška baze"
+msgstr "Datenbankfehler"
+
+msgid "prazan interval"
+msgstr "leeres Intervall"
+
+msgid "prazna cijena"
+msgstr "leerer Preis"
+
+msgid "preklapanje s postojećom poviješću"
+msgstr "Überschneidung mit vorhandener Historie"
 
 msgid "preskočeno"
 msgstr "übersprungen"
@@ -852,9 +1559,32 @@ msgstr "übersprungen"
 msgid "redova"
 msgstr "Zeilen"
 
+msgid "roba"
+msgstr "Waren"
+
+msgid "ručno potvrđeno"
+msgstr "manuell bestätigt"
+
+msgid "sada"
+msgstr "jetzt"
+
+msgid "tablica povijesti nije spremna"
+msgstr "Historientabelle ist nicht bereit"
+
+msgid "usluge"
+msgstr "Dienstleistungen"
+
+msgid "već uvezeno"
+msgstr "bereits importiert"
+
 msgid "za kg/l"
 msgstr "für kg/l"
 
 msgid "Čitanje datoteke…"
 msgstr "Datei wird gelesen…"
 
+msgid "Čuvanje povijesti (dani)"
+msgstr "Historie-Aufbewahrung (Tage)"
+
+msgid "Šaljem…"
+msgstr "Wird gesendet…"
