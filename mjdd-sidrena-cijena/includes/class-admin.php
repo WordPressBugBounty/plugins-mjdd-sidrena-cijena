@@ -105,8 +105,6 @@ class Sidrena_Cijena_Admin {
 		add_action( 'wp_ajax_sidrena_cijena_feed_job', array( $this, 'ajax_feed_job' ) );
 		add_action( 'wp_ajax_sidrena_cijena_archive_delete', array( $this, 'ajax_archive_delete' ) );
 		add_action( 'wp_ajax_sidrena_cijena_archive_delete_all', array( $this, 'ajax_archive_delete_all' ) );
-		add_action( 'admin_init', array( $this, 'handle_prefix_choice' ) );
-		add_action( 'admin_notices', array( $this, 'prefix_notice' ) );
 
 		if ( ! Sidrena_Cijena_Plugin::woocommerce_active() ) {
 			return;
@@ -633,70 +631,6 @@ class Sidrena_Cijena_Admin {
 		echo esc_html__( 'Bazna cijena ne upisuje cijene pri aktivaciji. Prazna polja možete popuniti na kartici Postavke: iz redovne cijene (datum ostaje zadani) ili s današnjim datumom.', 'mjdd-sidrena-cijena' );
 		echo ' <a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Otvori postavke', 'mjdd-sidrena-cijena' ) . '</a>';
 		echo ' · <a href="' . esc_url( $dismiss_url ) . '">' . esc_html__( 'Sakrij', 'mjdd-sidrena-cijena' ) . '</a>';
-		echo '</p></div>';
-	}
-
-	/**
-	 * Confirm replacing a bare "Cijena" label, or remember that the merchant kept it.
-	 */
-	public function handle_prefix_choice() {
-		$use     = isset( $_GET['sidrena_cijena_use_bazna'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$dismiss = isset( $_GET['sidrena_cijena_dismiss_prefix'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-
-		if ( ! $use && ! $dismiss ) {
-			return;
-		}
-
-		if ( ! Sidrena_Cijena_Plugin::current_user_can_manage() ) {
-			return;
-		}
-
-		if ( $use ) {
-			check_admin_referer( 'sidrena_cijena_use_bazna' );
-			Sidrena_Cijena_Settings::instance()->apply_bazna_prefix();
-			delete_option( Sidrena_Cijena_Settings::PREFIX_CHOICE_OPTION );
-		} else {
-			check_admin_referer( 'sidrena_cijena_dismiss_prefix' );
-			$prefix = trim( (string) Sidrena_Cijena_Settings::instance()->get( 'prefix' ) );
-			update_option( Sidrena_Cijena_Settings::PREFIX_CHOICE_OPTION, $prefix, false );
-		}
-
-		wp_safe_redirect( remove_query_arg( array( 'sidrena_cijena_use_bazna', 'sidrena_cijena_dismiss_prefix', '_wpnonce' ) ) );
-		exit;
-	}
-
-	/**
-	 * Offer the statutory label when the shop still shows only "Cijena".
-	 */
-	public function prefix_notice() {
-		if ( ! Sidrena_Cijena_Plugin::current_user_can_manage() ) {
-			return;
-		}
-
-		$prefix = trim( (string) Sidrena_Cijena_Settings::instance()->get( 'prefix' ) );
-		if ( ! Sidrena_Cijena_Settings::is_generic_prefix( $prefix ) ) {
-			return;
-		}
-
-		if ( (string) get_option( Sidrena_Cijena_Settings::PREFIX_CHOICE_OPTION, '' ) === $prefix ) {
-			return;
-		}
-
-		$replacement = Sidrena_Cijena_Settings::bazna_replacement( $prefix );
-		$use_url     = wp_nonce_url( add_query_arg( 'sidrena_cijena_use_bazna', '1' ), 'sidrena_cijena_use_bazna' );
-		$keep_url    = wp_nonce_url( add_query_arg( 'sidrena_cijena_dismiss_prefix', '1' ), 'sidrena_cijena_dismiss_prefix' );
-
-		echo '<div class="notice notice-warning"><p>';
-		echo esc_html(
-			sprintf(
-				/* translators: 1: current prefix, 2: suggested prefix */
-				__( 'Natpis uz cijenu je „%1$s”. Kupac ga može zamijeniti s cijenom koju plaća. Zakonski naziv je bazna cijena. Predloženi natpis: %2$s.', 'mjdd-sidrena-cijena' ),
-				$prefix,
-				$replacement
-			)
-		);
-		echo ' <a href="' . esc_url( $use_url ) . '">' . esc_html( sprintf( /* translators: %s: prefix */ __( 'Postavi „%s”', 'mjdd-sidrena-cijena' ), $replacement ) ) . '</a>';
-		echo ' · <a href="' . esc_url( $keep_url ) . '">' . esc_html__( 'Zadrži sadašnji natpis', 'mjdd-sidrena-cijena' ) . '</a>';
 		echo '</p></div>';
 	}
 

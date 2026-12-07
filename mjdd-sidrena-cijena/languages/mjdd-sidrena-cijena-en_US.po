@@ -2,6 +2,9 @@
 msgid "%1$s / %2$s dana"
 msgstr "%1$s / %2$s days"
 
+msgid "%1$s / %2$s dana"
+msgstr "%1$s / %2$s days"
+
 msgid "%1$s od %2$s dana"
 msgstr "%1$s of %2$s days"
 
@@ -566,9 +569,6 @@ msgstr "Titles and URLs of the public HTML price list and archive pages. An empt
 msgid "Natpis"
 msgstr "Label"
 
-msgid "Natpis uz cijenu je „%1$s”. Kupac ga može zamijeniti s cijenom koju plaća. Zakonski naziv je bazna cijena. Predloženi natpis: %2$s."
-msgstr "The label next to the price is „%1$s”. The customer may replace it with the price they pay. The legal name is base price. Suggested label: %2$s."
-
 msgid "Natrag na %s"
 msgstr "Back to %s"
 
@@ -835,9 +835,6 @@ msgstr "The outlet has no published price list."
 
 msgid "Poslovnice"
 msgstr "Outlets"
-
-msgid "Postavi „%s”"
-msgstr "Set „%s”"
 
 msgid "Postavke"
 msgstr "Settings"
@@ -1292,8 +1289,8 @@ msgstr "In the database: %1$d eligible items, %2$d already have a base price, %3
 msgid "U cjenik ove poslovnice ulaze samo odabrani proizvodi."
 msgstr "Only selected products are included in this outlet's price list."
 
-msgid "U naziv ostaje razred prodajnog mjesta, a umjesto adrese i oznake ide ZA_SVA_PRODAJNA_MJESTA. Zasebne datoteke po poslovnici se ne objavljuju."
-msgstr "The name keeps the point-of-sale class, and ALL_POINTS_OF_SALE replaces the address and label. Separate files per branch are not published."
+msgid "U naziv ide samo ZA_SVA_PRODAJNA_MJESTA, bez razreda prodajnog mjesta, adrese i oznake. Zasebne datoteke po poslovnici se ne objavljuju."
+msgstr "The name contains only ZA_SVA_PRODAJNA_MJESTA, without the sales-place class, address or code. Separate files per outlet are not published."
 
 msgid "U pregledanom skupu nema sniženog proizvoda bez dokazive reference."
 msgstr "There is no reduced product without a provable reference in the reviewed set."
@@ -1489,9 +1486,6 @@ msgstr "The last successful generation (%s) is older than 26 hours. Check cron b
 
 msgid "Zadnje uspješno generiranje: %s."
 msgstr "Last successful generation: %s."
-
-msgid "Zadrži sadašnji natpis"
-msgstr "Keep current label"
 
 msgid "Zamijenjeni cjenici, jedna datoteka po danu. Svaka ostaje 15 dana od zamjene."
 msgstr "Replaced price lists, one file per day. Each stays for 15 days after replacement."

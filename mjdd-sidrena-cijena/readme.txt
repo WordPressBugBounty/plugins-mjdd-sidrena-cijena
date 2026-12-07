@@ -5,7 +5,7 @@ Tags: woocommerce, croatia, bazna cijena, bazna cijena, consumer protection
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,7 +137,7 @@ Bazna cijena settings (WooCommerce submenu, or a top-level menu without Woo).
 The admin and storefront text is Croatian when the site language is Croatian (or when WordPress has no other match). English, German, and Slovenian are included for en_US, en_GB, de_DE, and sl_SI. A saved prefix and tooltip stay as you typed them.
 
 * **Automatic base price (bazna cijena) display** - Woo only; below the current price; when off, only `[sidrena-cijena]` / `[sidrena-cijena id="x"]` remain
-* **Prefix** - words only, e.g. `Bazna cijena` (do not type the date here). `Bazna cijena` is accepted and is not rewritten. If the saved prefix is only `Cijena`, an admin notice offers the statutory label.
+* **Prefix** - words only, e.g. `Bazna cijena` (do not type the date here). Whatever you save is kept as typed (e.g. `Cijena na`); the default for new installs is `Bazna cijena na`.
 * **Date format** - `Prefix (date)` or `Prefix date` (e.g. put `Bazna cijena na` in the prefix). Leave the prefix empty with `Prefix date` to print only the date and the amount, with no colon
 * **Default reference date** - e.g. `10.09.2026.` (used for every product without its own date)
 * **Per-product reference date** - Woo only; leave empty for the default; for FMCG enter `02.05.2025.`
@@ -170,7 +170,7 @@ Goods columns, in this order: `naziv`, `sifra`, `marka`, `neto_kolicina`, `jedin
 
 A price, sale, catalog, or manual-row change queues one rebuild about a minute later. The 10:00 run repeats the same check so a missed overnight change is published before 11:00. The same statutory body does not touch the live file or the archive. A changed body overwrites the stable URL, copies the previous bytes into the archive under the legal name, and advances that kind's storage number. The replaced file stays for 15 days. A visit to a missing file returns 503 and queues one rebuild, with a 15-minute cooldown. Files live in `wp-content/uploads/sidrena-cijena/`.
 
-The legal download name is `{OIB or personal number}_{sales-place class}_{address}_{code}_{ROBE or USLUGE}_{storage}_{YYYYMMDD}_{HHMM}.xml`. One cjenik for every place keeps the class and uses `ZA_SVA_PRODAJNA_MJESTA` instead of the address and code: `{OIB}_{class}_ZA_SVA_PRODAJNA_MJESTA_{ROBE or USLUGE}_{storage}_{YYYYMMDD}_{HHMM}.xml`. Enter the number, class, address, and code on **Poslovnice**. The e-računi extension follows that same checkbox and does not publish a file per store while it is on.
+The legal download name is `{OIB or personal number}_{sales-place class}_{address}_{code}_{ROBE or USLUGE}_{storage}_{YYYYMMDD}_{HHMM}.xml`. One cjenik for every place has no class, address or code, only `ZA_SVA_PRODAJNA_MJESTA`: `{OIB}_ZA_SVA_PRODAJNA_MJESTA_{ROBE or USLUGE}_{storage}_{YYYYMMDD}_{HHMM}.xml`. Enter the number, class, address, and code on **Poslovnice**. The e-računi extension follows that same checkbox and does not publish a file per store while it is on.
 
 **Several outlets.** Each outlet is published at `/sidrena-cijena-robe-001.xml` and `/sidrena-cijena-usluge-001.xml` (or `.csv`). With the same-cjenik option there are no per-outlet files. `/sidrena-cjenik` stays one mixed HTML table. Each outlet HTML page is `https://shop.example/sidrena-cjenik/001/`.
 
@@ -279,6 +279,11 @@ The dashboard widget can include an optional MJDD newsletter sign-up. Nothing is
 Opcionalna prijava na newsletter u widgetu nadzorne ploče šalje unesenu e-mail adresu, URL stranice, naziv stranice, datum i verziju plugina na hello@mjdd.hr tek nakon što korisnik označi privolu. Ništa drugo se ne šalje.
 
 == Changelog ==
+
+= 2.0.1 =
+* Natpis (prefiks) koji upišete u Postavkama ostaje kako ste ga upisali, npr. „Cijena na”; plugin ga više ne prepisuje u „Bazna cijena na”. The prefix you save is kept as typed and is no longer rewritten.
+* Naziv datoteke cjenika kad je uključeno „za sva prodajna mjesta” više ne sadrži razred prodajnog mjesta („webshop”): `OIB_ZA_SVA_PRODAJNA_MJESTA_ROBE_…` (Pravilnik NN 132/2026, br. 1584, čl. 6). The same-cjenik filename no longer contains the sales-place class.
+* WC tested up to 11.3.
 
 = 2.0.0 =
 * Natpisi koje vidi trgovac i kupac koriste zakonski naziv „bazna cijena” (Pravilnik NN 132/2026). Tehnički identifikatori, shortcodeovi [sidrena-cijena] i naredbe wp sidrena ostaju; dodani su aliasi [bazna-cijena] i wp bazna. User-facing labels use the statutory name bazna cijena (NN 132/2026). Identifiers and existing shortcodes/CLI stay; [bazna-cijena] and wp bazna are aliases.
@@ -567,6 +572,9 @@ Opcionalna prijava na newsletter u widgetu nadzorne ploče šalje unesenu e-mail
 * First release.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Fixes the prefix that was reset to „Bazna cijena na” and the „webshop” part in the same-cjenik filename. Ispravlja vraćanje natpisa na „Bazna cijena na” i „webshop” u nazivu datoteke.
 
 = 2.0.0 =
 History recording starts automatically. The 30-day lowest-price line stays off until you enable it on the Najniža cijena tab. Bilježenje povijesti kreće samo. Prikaz najniže cijene ostaje isključen dok ga ne uključite na kartici Najniža cijena.

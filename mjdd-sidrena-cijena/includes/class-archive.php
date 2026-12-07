@@ -56,8 +56,7 @@ class Sidrena_Cijena_Archive {
 		$id       = $settings->trader_token();
 
 		if ( $settings->is_za_sva_prodajna_mjesta() ) {
-			$oblik = $settings->sanitize_file_part( $settings->get( 'file_oblik', 'webshop' ), 'webshop' );
-			$name  = $id . '_' . $oblik . '_ZA_SVA_PRODAJNA_MJESTA_' . $kind . '_' . (string) $seq . '_' . $stamp . '.' . $format;
+			$name = $id . '_ZA_SVA_PRODAJNA_MJESTA_' . $kind . '_' . (string) $seq . '_' . $stamp . '.' . $format;
 
 			return $this->archive_name_for_disk( $name );
 		}

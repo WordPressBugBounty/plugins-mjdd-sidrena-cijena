@@ -71,7 +71,7 @@ defined( 'ABSPATH' ) || exit;
 								__( 'Isti cjenik za sva prodajna mjesta', 'mjdd-sidrena-cijena' )
 							);
 							?>
-							<span class="description"><?php echo esc_html__( 'U naziv ostaje razred prodajnog mjesta, a umjesto adrese i oznake ide ZA_SVA_PRODAJNA_MJESTA. Zasebne datoteke po poslovnici se ne objavljuju.', 'mjdd-sidrena-cijena' ); ?></span>
+							<span class="description"><?php echo esc_html__( 'U naziv ide samo ZA_SVA_PRODAJNA_MJESTA, bez razreda prodajnog mjesta, adrese i oznake. Zasebne datoteke po poslovnici se ne objavljuju.', 'mjdd-sidrena-cijena' ); ?></span>
 						</p>
 						<div id="sidrena-za-sva-notice" class="notice notice-warning inline" <?php echo 'yes' === $settings->get( 'file_za_sva', 'no' ) ? '' : 'hidden'; ?>>
 							<p><?php echo esc_html__( 'Spremanjem se brišu zasebne javne datoteke svake poslovnice (roba i usluge, XML i CSV). Kopija ostaje u arhivi 15 dana. Ostaje jedna datoteka za sva prodajna mjesta. Isto vrijedi za datoteke iz e-računa.', 'mjdd-sidrena-cijena' ); ?></p>

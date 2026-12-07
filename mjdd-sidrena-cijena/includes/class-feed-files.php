@@ -886,7 +886,7 @@ class Sidrena_Cijena_Feed_Files {
 	private function identity_token( $outlet ) {
 		$settings = Sidrena_Cijena_Settings::instance();
 		if ( $settings->is_za_sva_prodajna_mjesta() ) {
-			return $settings->trader_token() . '|ZA_SVA|' . (string) $settings->get( 'file_oblik', '' );
+			return $settings->trader_token() . '|ZA_SVA';
 		}
 
 		if ( is_array( $outlet ) ) {

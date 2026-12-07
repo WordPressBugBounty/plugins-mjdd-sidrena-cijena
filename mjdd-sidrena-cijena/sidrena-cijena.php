@@ -3,7 +3,7 @@
  * Plugin Name: MJDD Sidrena i bazna cijena
  * Plugin URI: https://mjdd.hr/sidrena-cijena/
  * Description: MJDD plugin for the Croatian bazna cijena (bazna cijena) - WooCommerce products or a standalone public pricelist.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: Jure Zadravec / MJDD
  * Author URI: https://mjdd.hr
  * Text Domain: mjdd-sidrena-cijena
@@ -11,14 +11,14 @@
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * WC requires at least: 8.0
- * WC tested up to: 9.3
+ * WC tested up to: 11.3
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SIDRENA_CIJENA_VERSION', '2.0.0' );
+define( 'SIDRENA_CIJENA_VERSION', '2.0.1' );
 define( 'SIDRENA_CIJENA_FILE', __FILE__ );
 define( 'SIDRENA_CIJENA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SIDRENA_CIJENA_URL', plugin_dir_url( __FILE__ ) );

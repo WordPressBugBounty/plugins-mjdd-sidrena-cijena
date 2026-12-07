@@ -2,6 +2,9 @@
 msgid "%1$s / %2$s dana"
 msgstr "%1$s / %2$s dni"
 
+msgid "%1$s / %2$s dana"
+msgstr "%1$s / %2$s dni"
+
 msgid "%1$s od %2$s dana"
 msgstr "%1$s od %2$s dni"
 
@@ -566,9 +569,6 @@ msgstr "Naslovi in URL-ji javne HTML strani cenika in arhiva. Prazen naslov upor
 msgid "Natpis"
 msgstr "Napis"
 
-msgid "Natpis uz cijenu je „%1$s”. Kupac ga može zamijeniti s cijenom koju plaća. Zakonski naziv je bazna cijena. Predloženi natpis: %2$s."
-msgstr "Napis ob ceni je „%1$s”. Kupec ga lahko zamenja s ceno, ki jo plača. Zakonsko ime je bazna cena. Predlagan napis: %2$s."
-
 msgid "Natrag na %s"
 msgstr "Nazaj na %s"
 
@@ -835,9 +835,6 @@ msgstr "Poslovalnica nima objavljenega cenika."
 
 msgid "Poslovnice"
 msgstr "Poslovalnice"
-
-msgid "Postavi „%s”"
-msgstr "Nastavi „%s”"
 
 msgid "Postavke"
 msgstr "Nastavitve"
@@ -1292,8 +1289,8 @@ msgstr "V bazi: %1$d primernih postavk, %2$d jih že ima bazno ceno, %3$d še pr
 msgid "U cjenik ove poslovnice ulaze samo odabrani proizvodi."
 msgstr "V cenik te poslovalnice spadajo le izbrani izdelki."
 
-msgid "U naziv ostaje razred prodajnog mjesta, a umjesto adrese i oznake ide ZA_SVA_PRODAJNA_MJESTA. Zasebne datoteke po poslovnici se ne objavljuju."
-msgstr "V nazivu ostane razred prodajnega mesta, namesto naslova in oznake gre ZA_SVA_PRODAJNA_MJESTA. Ločene datoteke po poslovalnicah se ne objavljajo."
+msgid "U naziv ide samo ZA_SVA_PRODAJNA_MJESTA, bez razreda prodajnog mjesta, adrese i oznake. Zasebne datoteke po poslovnici se ne objavljuju."
+msgstr "Ime vsebuje samo ZA_SVA_PRODAJNA_MJESTA, brez razreda prodajnega mesta, naslova ali oznake. Ločene datoteke po poslovalnicah se ne objavljajo."
 
 msgid "U pregledanom skupu nema sniženog proizvoda bez dokazive reference."
 msgstr "V pregledanem naboru ni znižanega izdelka brez dokazljive reference."
@@ -1489,9 +1486,6 @@ msgstr "Zadnje uspešno ustvarjanje (%s) je starejše od 26 ur. Preverite cron p
 
 msgid "Zadnje uspješno generiranje: %s."
 msgstr "Zadnje uspešno generiranje: %s."
-
-msgid "Zadrži sadašnji natpis"
-msgstr "Obdrži trenutni napis"
 
 msgid "Zamijenjeni cjenici, jedna datoteka po danu. Svaka ostaje 15 dana od zamjene."
 msgstr "Zamenjani ceniki, ena datoteka na dan. Vsak ostane 15 dni po zamenjavi."

@@ -2,6 +2,9 @@
 msgid "%1$s / %2$s dana"
 msgstr "%1$s / %2$s Tage"
 
+msgid "%1$s / %2$s dana"
+msgstr "%1$s / %2$s Tage"
+
 msgid "%1$s od %2$s dana"
 msgstr "%1$s von %2$s Tagen"
 
@@ -566,9 +569,6 @@ msgstr "Titel und URLs der öffentlichen HTML-Preislisten- und Archivseiten. Ein
 msgid "Natpis"
 msgstr "Beschriftung"
 
-msgid "Natpis uz cijenu je „%1$s”. Kupac ga može zamijeniti s cijenom koju plaća. Zakonski naziv je bazna cijena. Predloženi natpis: %2$s."
-msgstr "Die Beschriftung neben dem Preis lautet „%1$s“. Der Kunde kann sie durch den Preis ersetzen, den er zahlt. Der gesetzliche Name ist Basispreis. Vorgeschlagene Beschriftung: %2$s."
-
 msgid "Natrag na %s"
 msgstr "Zurück zu %s"
 
@@ -835,9 +835,6 @@ msgstr "Die Filiale hat keine veröffentlichte Preisliste."
 
 msgid "Poslovnice"
 msgstr "Filialen"
-
-msgid "Postavi „%s”"
-msgstr "„%s“ setzen"
 
 msgid "Postavke"
 msgstr "Einstellungen"
@@ -1292,8 +1289,8 @@ msgstr "In der Datenbank: %1$d geeignete Einträge, %2$d haben bereits einen Bas
 msgid "U cjenik ove poslovnice ulaze samo odabrani proizvodi."
 msgstr "In die Preisliste dieser Filiale kommen nur ausgewählte Produkte."
 
-msgid "U naziv ostaje razred prodajnog mjesta, a umjesto adrese i oznake ide ZA_SVA_PRODAJNA_MJESTA. Zasebne datoteke po poslovnici se ne objavljuju."
-msgstr "Im Namen bleibt die Klasse der Verkaufsstelle, und anstelle von Adresse und Kennzeichen steht ZA_SVA_PRODAJNA_MJESTA. Separate Dateien pro Filiale werden nicht veröffentlicht."
+msgid "U naziv ide samo ZA_SVA_PRODAJNA_MJESTA, bez razreda prodajnog mjesta, adrese i oznake. Zasebne datoteke po poslovnici se ne objavljuju."
+msgstr "Der Name enthält nur ZA_SVA_PRODAJNA_MJESTA, ohne Verkaufsstellenklasse, Adresse oder Code. Separate Dateien pro Filiale werden nicht veröffentlicht."
 
 msgid "U pregledanom skupu nema sniženog proizvoda bez dokazive reference."
 msgstr "Im geprüften Satz gibt es kein gesenktes Produkt ohne belegbaren Referenzpreis."
@@ -1489,9 +1486,6 @@ msgstr "Die letzte erfolgreiche Generierung (%s) ist älter als 26 Stunden. Prü
 
 msgid "Zadnje uspješno generiranje: %s."
 msgstr "Letzte erfolgreiche Generierung: %s."
-
-msgid "Zadrži sadašnji natpis"
-msgstr "Aktuelle Beschriftung beibehalten"
 
 msgid "Zamijenjeni cjenici, jedna datoteka po danu. Svaka ostaje 15 dana od zamjene."
 msgstr "Ersetzte Preislisten, eine Datei pro Tag. Jede bleibt 15 Tage nach dem Ersetzen erhalten."

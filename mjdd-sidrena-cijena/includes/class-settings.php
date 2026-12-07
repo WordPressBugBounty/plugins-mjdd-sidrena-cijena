@@ -139,24 +139,6 @@ class Sidrena_Cijena_Settings {
 			}
 		}
 
-		if ( isset( $stored['prefix'] ) && self::is_generic_prefix( (string) $stored['prefix'] ) ) {
-			$prefix    = trim( (string) $stored['prefix'] );
-			$dismissed = (string) get_option( self::PREFIX_CHOICE_OPTION, '' );
-			if ( $dismissed !== $prefix ) {
-				$stored['prefix'] = self::bazna_replacement( $prefix );
-				$dirty            = true;
-				delete_option( self::PREFIX_CHOICE_OPTION );
-
-				if ( isset( $stored['i18n']['prefix'] ) && is_array( $stored['i18n']['prefix'] ) ) {
-					foreach ( $stored['i18n']['prefix'] as $lang => $value ) {
-						if ( is_string( $value ) && self::is_generic_prefix( $value ) ) {
-							$stored['i18n']['prefix'][ $lang ] = self::bazna_replacement( $value );
-						}
-					}
-				}
-			}
-		}
-
 		if ( isset( $stored['tooltip'] ) && self::PREVIOUS_TOOLTIP === $stored['tooltip'] ) {
 			$stored['tooltip'] = self::DEFAULT_TOOLTIP;
 			$dirty             = true;
@@ -897,58 +879,6 @@ class Sidrena_Cijena_Settings {
 	 */
 	public function preview_separator( $stored_only = true ) {
 		return '' === $this->prefix_words( $stored_only ) ? ' ' : ': ';
-	}
-
-	/**
-	 * True when the label is only "Cijena", which a shopper can mix up with the selling price.
-	 *
-	 * "Bazna cijena" is kept. The merchant confirms a switch to the statutory name.
-	 *
-	 * @param string $prefix Stored prefix.
-	 * @return bool
-	 */
-	public static function is_generic_prefix( $prefix ) {
-		$prefix = trim( (string) $prefix );
-
-		return in_array( $prefix, array( self::GENERIC_PREFIX, self::GENERIC_PREFIX . ' na' ), true );
-	}
-
-	/**
-	 * Statutory label for a generic prefix. A trailing "na" stays, for the plain date format.
-	 *
-	 * @param string $prefix Stored prefix.
-	 * @return string
-	 */
-	public static function bazna_replacement( $prefix ) {
-		$prefix = trim( (string) $prefix );
-		if ( preg_match( '/\bna$/iu', $prefix ) ) {
-			return self::DEFAULT_PREFIX . ' na';
-		}
-
-		return self::DEFAULT_PREFIX;
-	}
-
-	/**
-	 * Replace a generic prefix, and matching translations, with Bazna cijena.
-	 */
-	public function apply_bazna_prefix() {
-		$all  = $this->all();
-		$i18n = ( isset( $all['i18n'] ) && is_array( $all['i18n'] ) ) ? $all['i18n'] : array();
-
-		if ( isset( $i18n['prefix'] ) && is_array( $i18n['prefix'] ) ) {
-			foreach ( $i18n['prefix'] as $lang => $value ) {
-				if ( self::is_generic_prefix( $value ) ) {
-					$i18n['prefix'][ $lang ] = self::bazna_replacement( $value );
-				}
-			}
-		}
-
-		$this->save(
-			array(
-				'prefix' => self::bazna_replacement( isset( $all['prefix'] ) ? $all['prefix'] : '' ),
-				'i18n'   => $i18n,
-			)
-		);
 	}
 
 	/**

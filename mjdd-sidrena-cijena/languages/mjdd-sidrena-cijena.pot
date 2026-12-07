@@ -570,9 +570,6 @@ msgstr ""
 msgid "Natpis"
 msgstr ""
 
-msgid "Natpis uz cijenu je „%1$s”. Kupac ga može zamijeniti s cijenom koju plaća. Zakonski naziv je bazna cijena. Predloženi natpis: %2$s."
-msgstr ""
-
 msgid "Natrag na %s"
 msgstr ""
 
@@ -838,9 +835,6 @@ msgid "Poslovnica nema objavljen cjenik."
 msgstr ""
 
 msgid "Poslovnice"
-msgstr ""
-
-msgid "Postavi „%s”"
 msgstr ""
 
 msgid "Postavke"
@@ -1296,7 +1290,7 @@ msgstr ""
 msgid "U cjenik ove poslovnice ulaze samo odabrani proizvodi."
 msgstr ""
 
-msgid "U naziv ostaje razred prodajnog mjesta, a umjesto adrese i oznake ide ZA_SVA_PRODAJNA_MJESTA. Zasebne datoteke po poslovnici se ne objavljuju."
+msgid "U naziv ide samo ZA_SVA_PRODAJNA_MJESTA, bez razreda prodajnog mjesta, adrese i oznake. Zasebne datoteke po poslovnici se ne objavljuju."
 msgstr ""
 
 msgid "U pregledanom skupu nema sniženog proizvoda bez dokazive reference."
@@ -1492,9 +1486,6 @@ msgid "Zadnje uspješno generiranje (%s) je starije od 26 sati. Provjerite cron 
 msgstr ""
 
 msgid "Zadnje uspješno generiranje: %s."
-msgstr ""
-
-msgid "Zadrži sadašnji natpis"
 msgstr ""
 
 msgid "Zamijenjeni cjenici, jedna datoteka po danu. Svaka ostaje 15 dana od zamjene."
