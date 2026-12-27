@@ -5,7 +5,7 @@ Tags: woocommerce, croatia, bazna cijena, bazna cijena, consumer protection
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -279,6 +279,9 @@ The dashboard widget can include an optional MJDD newsletter sign-up. Nothing is
 Opcionalna prijava na newsletter u widgetu nadzorne ploče šalje unesenu e-mail adresu, URL stranice, naziv stranice, datum i verziju plugina na hello@mjdd.hr tek nakon što korisnik označi privolu. Ništa drugo se ne šalje.
 
 == Changelog ==
+
+= 2.0.2 =
+* Javni XML/CSV i HTML cjenik: naziv varijacije opet uključuje oznaku veličine i kad se kratka oznaka (S, M, L) pojavljuje kao slovo u nazivu proizvoda, npr. „Sova - S”, „Mumije - M”, „Labudovi - L”. Public pricelist variation names keep the size label even when a short size letter also appears in the product title.
 
 = 2.0.1 =
 * Natpis (prefiks) koji upišete u Postavkama ostaje kako ste ga upisali, npr. „Cijena na”; plugin ga više ne prepisuje u „Bazna cijena na”. The prefix you save is kept as typed and is no longer rewritten.
@@ -572,6 +575,9 @@ Opcionalna prijava na newsletter u widgetu nadzorne ploče šalje unesenu e-mail
 * First release.
 
 == Upgrade Notice ==
+
+= 2.0.2 =
+Fixes variation names in the public pricelist when a short size label also appears in the product title. Ispravlja nazive varijacija u javnom cjeniku kad se kratka oznaka veličine pojavljuje i u nazivu proizvoda.
 
 = 2.0.1 =
 Fixes the prefix that was reset to „Bazna cijena na” and the „webshop” part in the same-cjenik filename. Ispravlja vraćanje natpisa na „Bazna cijena na” i „webshop” u nazivu datoteke.

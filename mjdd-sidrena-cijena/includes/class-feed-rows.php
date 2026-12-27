@@ -696,7 +696,7 @@ class Sidrena_Cijena_Feed_Rows {
 			? trim( wp_strip_all_tags( wc_get_formatted_variation( $product, true, false ) ) )
 			: '';
 
-		if ( '' === $suffix || false !== strpos( $base, $suffix ) ) {
+		if ( '' === $suffix ) {
 			return $base;
 		}
 
